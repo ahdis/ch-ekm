@@ -13,7 +13,8 @@ Description: "This CH EKM base profile constrains the Practitioner resource for 
 * address.line ..1 MS
 * address.city 1..1
 * address.postalCode 1..1
-* telecom[email] ..1 MS
+// The email is mandatory: the cantonal offices rely on it to ask the reporting physician questions (#50).
+* telecom[email] 1..1 MS
 * telecom[email].value ^example.label = "CH EKM"
 * telecom[email].value ^example.valueString = "info@domain.ch"
 * telecom[phone] 1..1

@@ -10,7 +10,7 @@ Characteristics: #can-be-target
 * zipCode 1..1 string "Zip code"
 * city 1..1 string "City"
 * phone 1..1 string "Phone"
-* email 0..1 string "Email"
+* email 1..1 string "Email" "Mandatory: the cantonal offices rely on it to ask the reporting physician questions."
 * gln 0..1 string "GLN"
 
 Mapping: TreatingPhysicianPractitionerToPractitioner

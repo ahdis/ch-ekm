@@ -1120,18 +1120,12 @@
                 }
               },
               {
-                "extension": [
-                  {
-                    "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-                    "valueString": "%resource.descendants().where(linkId='physicianEmail').answer.value"
-                  }
-                ],
                 "system": "email",
                 "_value": {
                   "extension": [
                     {
                       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                      "valueString": "$this"
+                      "valueString": "%resource.descendants().where(linkId='physicianEmail').answer.value.first()"
                     }
                   ]
                 }
@@ -7783,6 +7777,7 @@
                     ]
                   },
                   "type": "string",
+                  "required": true,
                   "extension": [
                     {
                       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression",
@@ -8454,6 +8449,6 @@
     }
   ],
   "version": "0.0.1",
-  "date": "2026-11-25T18:11:03+01:00",
+  "date": "2026-12-02T16:37:57+01:00",
   "description": "GENERATED FILE — do not edit by hand. Assembled from the modular questionnaire ChEkmQuestionnaireMpox and its sub-questionnaires via Questionnaire/$assemble (scripts/assemble-questionnaire.sh). Re-run that script after changing any child questionnaire to keep this resource in sync."
 }

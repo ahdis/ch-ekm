@@ -101,11 +101,12 @@ Description: "Modular sub-questionnaire for the 'Treating Physician' section (Pr
 * item[=].item[=].item[=].extension[=].valueExpression.language = #text/fhirpath
 * item[=].item[=].item[=].extension[=].valueExpression.expression = "%user.practitioner.resolve().telecom.where(system='phone').value.first()"
 
-// E-Mail
+// E-Mail — mandatory: the cantonal offices rely on it to ask the reporting physician questions (#50)
 * item[=].item[=].item[+].linkId = "physicianEmail"
 * item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmTreatingPhysicianPractitionerForm#ChEkmTreatingPhysicianPractitionerForm.email"
 * insert RuleSetQrLevel3Text("Email", "E-Mail", "E-mail", "E-mail")
 * item[=].item[=].item[=].type = #string
+* item[=].item[=].item[=].required = true
 * item[=].item[=].item[=].extension[+].url = $sdc-initialExpression
 * item[=].item[=].item[=].extension[=].valueExpression.language = #text/fhirpath
 * item[=].item[=].item[=].extension[=].valueExpression.expression = "%user.practitioner.resolve().telecom.where(system='email').value.first()"

@@ -385,7 +385,7 @@ Pre-population reads a single `%user` launch context — the treating physician'
 | Practitioner | PLZ | `physicianZipCode` | 1..1 | …`.first().postalCode` |
 | Practitioner | Ort | `physicianCity` | 1..1 | …`.first().city` |
 | Practitioner | Telefon | `physicianPhone` | 1..1 | `%user.practitioner.resolve().telecom.where(system='phone').value.first()` |
-| Practitioner | E-Mail | `physicianEmail` | 0..1 | `%user.practitioner.resolve().telecom.where(system='email').value.first()` |
+| Practitioner | E-Mail | `physicianEmail` | 1..1 | `%user.practitioner.resolve().telecom.where(system='email').value.first()` |
 | Practitioner | GLN | `physicianGln` | 0..1 | `%user.practitioner.resolve().identifier.where(system='urn:oid:2.51.1.3').value.first()` |
 | Organization | Name | `orgName` | 1..1 | `%user.organization.resolve().name` |
 | Organization | Abteilung | `orgDepartment` | 0..1 | `%user.organization.resolve().extension.where(url='…/ch-elm-ext-department').valueString` |
@@ -856,7 +856,8 @@ so the consumer navigation `Condition.recorder.practitioner / .organization` res
   (`name[0]` / `address[0]`) scoped to the group (e.g. `…where(linkId='treatingPhysicianPractitioner')`)
   + relative `item.where(linkId=…).answer.value` paths (a standalone value path mis-targets the `_x`
   sibling). Single-valued siblings (`postalCode`, `city`, `family`) take `.first()`.
-- **optional fields** (`identifier[GLN]`/`[BER]`, `telecom[email]`) → **whole-element** context-gated
+- **optional fields** (`identifier[GLN]`/`[BER]`, the Organization's `telecom[email]`; the Practitioner's
+  email is mandatory since #50 and ungated like the phone) → **whole-element** context-gated
   on the answer (same as the Patient AHVN13 identifier): omitted when blank, and the static `system`
   survives when answered.
 - **department** (`ch-elm-ext-department`, a **simple `valueString` extension**) → the **whole

@@ -143,7 +143,7 @@ InstanceOf: ChEkmPatient
 // `treatingPhysicianPractitioner` group. Array primitives (name.given, address.line) use the
 // parent-context idiom (templateExtractContext on name[0]/address[0] scoped to the group, then
 // relative `item.where(linkId=…)` paths) — a standalone value path mis-targets the `_x` sibling
-// (forms-summary §8). Optional fields (GLN, email) are whole-element context-gated so they are
+// (forms-summary §8). Optional fields (GLN) are whole-element context-gated so they are
 // omitted when blank (same idiom as the Patient AHVN13 identifier; static system survives).
 // ---------------------------------------------------------------------------
 Instance: ExtractedTreatingPractitioner
@@ -177,12 +177,10 @@ InstanceOf: ChEkmPractitionerTreatingPhysician
 * telecom[0].system = #phone
 * telecom[0].value.extension[+].url = $sdc-templateExtractValue
 * telecom[0].value.extension[=].valueString = "%resource.descendants().where(linkId='physicianPhone').answer.value.first()"
-// telecom email (optional) -> gated on physicianEmail
-* telecom[1].extension[+].url = $sdc-templateExtractContext
-* telecom[1].extension[=].valueString = "%resource.descendants().where(linkId='physicianEmail').answer.value"
+// telecom email (required since #50, ungated like the phone)
 * telecom[1].system = #email
 * telecom[1].value.extension[+].url = $sdc-templateExtractValue
-* telecom[1].value.extension[=].valueString = "$this"
+* telecom[1].value.extension[=].valueString = "%resource.descendants().where(linkId='physicianEmail').answer.value.first()"
 
 // ---------------------------------------------------------------------------
 // Treating physician — Organization (ChEkmOrganizationTreatingPhysician) from the
