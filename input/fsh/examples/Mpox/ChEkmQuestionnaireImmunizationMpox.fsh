@@ -39,6 +39,6 @@ Description: "Modular sub-questionnaire for the 'Impfstatus' section of the Mpox
 * insert RuleSetQrLevel1ShortText("Immunisation", "Impfstatus", "Vaccination", "Vaccinazione")
 * item[=].type = #group
 
-* insert RuleSetQrImmunizationRow(Smallpox, "Smallpox vaccination — earlier smallpox vaccination programmes", "Pockenimpfung — frühere Pockenimpfprogramme", "Vaccination contre la variole — anciens programmes de vaccination", "Vaccinazione antivaiolosa — precedenti programmi di vaccinazione")
+* insert RuleSetQrImmunizationRow(Smallpox, 67924001, "Smallpox vaccination — earlier smallpox vaccination programmes", "Pockenimpfung — frühere Pockenimpfprogramme", "Vaccination contre la variole — anciens programmes de vaccination", "Vaccinazione antivaiolosa — precedenti programmi di vaccinazione")
 
-* insert RuleSetQrImmunizationRow(Mpox, "Mpox vaccination", "Affenpockenimpfung", "Vaccination contre le mpox", "Vaccinazione contro il vaiolo delle scimmie")
+* insert RuleSetQrImmunizationRow(Mpox, 359814004, "Mpox vaccination", "Affenpockenimpfung", "Vaccination contre le mpox", "Vaccinazione contro il vaiolo delle scimmie")

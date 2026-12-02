@@ -16,6 +16,7 @@ Description: "Logical model for the form section 'Hospitalisation', part of the 
 // `hospitalization` element carries only a data-absent-reason.
 * hospitalisation 0..1 CodeableConcept "Hospitalisation"
 * hospitalisation from ChEkmYesNoUnknown (required)
+* hospitalisation ^meaningWhenMissing = "No Encounter is sent, as for the answer 'no'."
 
 // Hospitalisationsgrund - only asked when the answer above is "yes".
 * reason 0..1 CodeableConcept "Hospitalisationsgrund (Grund der Hospitalisation)"
@@ -32,9 +33,11 @@ Source: ChEkmHospitalisationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-encounter"
 Id: hospitalisation-form-to-encounter
 Title: "Hospitalisation Form to CH EKM Encounter"
-* -> "Encounter" "Maps the form section to the ChEkmEncounter profile"
-* hospitalisation -> "Encounter" "Answered 'yes' (373066001): an Encounter with class = IMP is created and referenced from Composition.encounter and from the diagnosis Condition.encounter. Answered 'no' (373067005): no Encounter is created."
-* hospitalisation -> "Encounter.hospitalization.extension[unknown]" "Answered 'unknown' (261665006): an Encounter is created whose hospitalization element carries nothing but data-absent-reason = asked-unknown"
-* reason -> "Encounter.reasonReference" "Hospitalisationsgrund = the reported pathogen: a reference to the diagnosis Condition of this report"
-* reason -> "Encounter.reasonCode" "Hospitalisationsgrund (reason for the stay) = 'other' (74964007) or 'unknown' (261665006): the answered SNOMED CT qualifier"
-* admissionDate -> "Encounter.period.start" "Eintrittsdatum"
+* -> "%encounter" "Maps the form section to the ChEkmEncounter profile (Composition.encounter)" #text/fhirpath
+* hospitalisation -> "%encounter.class" "Answered 'yes' (373066001): an Encounter with class = IMP, referenced from Composition.encounter and from the diagnosis Condition.encounter. Answered 'no' (373067005): no Encounter" #text/fhirpath
+* hospitalisation -> "%composition.encounter.empty()" "Answered 'no': no Encounter, so this is true" #text/fhirpath
+* hospitalisation -> "%encounter.hospitalization.extension(%dar).value" "Unknown: an Encounter whose hospitalization element carries nothing but data-absent-reason = asked-unknown" #text/fhirpath
+* reason -> "%encounter.reasonReference" "The reported pathogen: a reference to the diagnosis Condition of this report" #text/fhirpath
+* reason -> "%encounter.reasonCode" "'Other' (74964007) or 'unknown' (261665006): the answered SNOMED CT qualifier" #text/fhirpath
+* reason -> "%encounter.reasonCode" "Unknown: the value sct#261665006" #text/fhirpath
+* admissionDate -> "%encounter.period.start" #text/fhirpath

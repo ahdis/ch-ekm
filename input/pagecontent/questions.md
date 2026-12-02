@@ -1,0 +1,27 @@
+This page lists every question of the reporting forms in one table: which diseases ask it, which element of the [logical models](logical.html) defines it, where its answer ends up in the [FHIR document](document.html), and what happens when the answer is "unknown" or when the question is left unanswered.
+
+**Download:** [Excel (ch-ekm-questions.xlsx)](ch-ekm-questions.xlsx) · [CSV (ch-ekm-questions.csv)](ch-ekm-questions.csv). The downloads have the question and section texts in English, German, French and Italian, and one column per disease. The Excel file also lists the shortcuts.
+
+### How to read the table
+
+* **Question**: the question text in English and German, its `linkId` in the [Questionnaires](questionnaire.html), and the condition under which the form asks it, where there is one. The table has one row per `linkId`. A question that several diseases ask has one row, with a tick in each disease's column.
+* **Logical model element**: the element in `Questionnaire.item.definition`. Where a disease has its own model for a section (for example its own manifestation list), the element is given per disease.
+* **FHIRPath**: where an answer is found in the FHIR document. The expressions start at the document Bundle and use the shortcuts below. A question can have more than one target, for example the AHV number or the IDN in the same field, or a vaccination row that is an Immunization for "yes" and an Observation for "no".
+* **Answer "unknown"**: where an answered "unknown" goes, for questions whose form offers it. One rule applies throughout: if the target element can hold a code, "unknown" is the value `sct#261665006` "Unknown", like any other answer. If it cannot (a date, a country code, a free text), the element has no value and carries a [data-absent-reason](https://hl7.org/fhir/R4/extension-data-absent-reason.html) `asked-unknown`. The one exception is the hospitalisation: "unknown" there produces an Encounter whose `hospitalization` carries only a data-absent-reason.
+* **Not answered**: what the document contains when the question is left blank. For most questions nothing is sent. The exceptions are stated, for example a vaccination row without an answer, which is reported as "unknown".
+
+### Where the table comes from
+
+The table is generated. The FHIRPath and the "unknown" and "not answered" texts are the `Mapping` rules of the logical models (language `text/fhirpath`). An answered "unknown" is a rule whose comment starts with `Unknown:`, an unanswered question one whose comment starts with `Not answered:`, and `ElementDefinition.meaningWhenMissing` says what a blank answer means. The logical models' *Mappings* tab shows the same rules.
+
+Every FHIRPath is checked against the extracted example document of each disease (see [Examples](examples.html)): the answers of the example QuestionnaireResponse must be found where the expression points.
+
+<style>
+  .qt-table { font-size: 0.85em; }
+  .qt-table td, .qt-table th { vertical-align: top; }
+  .qt-table code { white-space: normal; word-break: break-word; }
+  .qt-table .qt-note { color: #555; font-size: 0.95em; }
+  .qt-table .qt-section { background-color: #eef3f8; }
+</style>
+
+{% include questions-table.md %}

@@ -30,24 +30,28 @@ Source: ChEkmPersonForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-patient"
 Id: person-to-patient
 Title: "Person Form to CH EKM Patient"
-* -> "Patient" "Maps the form section to the ChEkmPatient profile"
-* surnameInitial -> "Patient.name.family" "Initial of the family name"
-* surname -> "Patient.name.family" "Family name"
-* givennameInitial -> "Patient.name.given" "Initial of the given name"
-* givenname -> "Patient.name.given" "Given name"
-* dateOfBirth -> "Patient.birthDate"
-* ahvn13OrIdn -> "Patient.identifier[AHVN13].value" "OASI number Switzerland (system urn:oid:2.16.756.5.32), when the 13 digits start with 756"
-* ahvn13OrIdn -> "Patient.identifier[IDN].value" "IDN Liechtenstein (system urn:oid:2.16.438.10.20.10.10.1.2.1), for any other 13 digits"
-* nationality -> "Patient.extension[citizenship]" "Nationality via patient-citizenship extension"
-* streetLine -> "Patient.address[home].line" "Street and number; ChEkmPatientInitials forbids it"
-* zipCode -> "Patient.address[home].postalCode" "Zip code"
-* city -> "Patient.address[home].city" "City"
-* country -> "Patient.address[home].country"
-* canton -> "Patient.address[home].state" "Canton abbreviation"
-* phone -> "Patient.telecom.where(system='phone').value" "Phone number; ChEkmPatientInitials forbids telecom"
-* email -> "Patient.telecom.where(system='email').value" "E-mail address; ChEkmPatientInitials forbids telecom"
-* administrativeGender -> "Patient.gender" "Administrative gender"
-* genderIdentity -> "Patient.extension[genderIdentity]" "Gender identity, for the answers trans man / trans woman; 'no' is a ChEkmObservationTransgenderStatus (see mapping person-to-observation-transgender-status)"
+// The map strings are FHIRPath over the document Bundle, using the shortcuts (%patient, %dar, ...)
+// defined on the "Questions" page (scripts/generate-question-table.py). A comment starting with
+// "Unknown:" is the target of an answered "unknown", one starting with "Not answered:" what an
+// unanswered question produces.
+* -> "%patient" "Maps the form section to the ChEkmPatient profile (Composition.subject)" #text/fhirpath
+* surnameInitial -> "%patient.name.family" "Initial of the family name" #text/fhirpath
+* surname -> "%patient.name.family" "Family name" #text/fhirpath
+* givennameInitial -> "%patient.name.given" "Initial of the given name" #text/fhirpath
+* givenname -> "%patient.name.given" "Given name" #text/fhirpath
+* dateOfBirth -> "%patient.birthDate" #text/fhirpath
+* ahvn13OrIdn -> "%patient.identifier.where(system = 'urn:oid:2.16.756.5.32').value" "OASI number Switzerland, when the 13 digits start with 756" #text/fhirpath
+* ahvn13OrIdn -> "%patient.identifier.where(system = 'urn:oid:2.16.438.10.20.10.10.1.2.1').value" "IDN Liechtenstein, for any other 13 digits" #text/fhirpath
+* nationality -> "%patient.extension(%citizenship).extension('code').value" "Nationality via the patient-citizenship extension" #text/fhirpath
+* streetLine -> "%patient.address.where(use = 'home').line" "Street and number; ChEkmPatientInitials forbids it" #text/fhirpath
+* zipCode -> "%patient.address.where(use = 'home').postalCode" #text/fhirpath
+* city -> "%patient.address.where(use = 'home').city" #text/fhirpath
+* country -> "%patient.address.where(use = 'home').country" #text/fhirpath
+* canton -> "%patient.address.where(use = 'home').state" "Canton abbreviation" #text/fhirpath
+* phone -> "%patient.telecom.where(system = 'phone').value" "ChEkmPatientInitials forbids telecom" #text/fhirpath
+* email -> "%patient.telecom.where(system = 'email').value" "ChEkmPatientInitials forbids telecom" #text/fhirpath
+* administrativeGender -> "%patient.gender" "Administrative gender (female / male)" #text/fhirpath
+* genderIdentity -> "%patient.extension(%genderIdentity).extension('value').value" "Gender identity, for the answers trans man / trans woman" #text/fhirpath
 
 // The "Nein" answer of genderIdentity (issue #35): not a gender identity, so not on the Patient.
 Mapping: PersonToObservationTransgenderStatus
@@ -55,5 +59,5 @@ Source: ChEkmPersonForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-observation-transgender-status"
 Id: person-to-observation-transgender-status
 Title: "Person Form to CH EKM Observation Transgender status"
-* -> "Observation" "Only for the answer 'no' to genderIdentity"
-* genderIdentity -> "Observation.value[x]" "The answer 'no' (sct#373067005); the answers trans man / trans woman are Patient.extension[genderIdentity]"
+* -> "%transgenderStatus" "Only for the answer 'no' to genderIdentity" #text/fhirpath
+* genderIdentity -> "%transgenderStatus.value" "The answer 'no' (sct#373067005); the answers trans man / trans woman are the Patient's gender identity" #text/fhirpath

@@ -32,11 +32,11 @@ Source: ChEkmExposureForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-exposure"
 Id: exposure-form-to-exposure
 Title: "Exposure Form to CH EKM Exposure"
-* -> "Observation" "Maps the form section to the ChEkmExposure profile"
-* where.country -> "Observation.extension[exposureAddress].valueAddress.country" "Where - the answered country as an ISO 3166 code (Exposure Address Extension)"
-* where.country -> "Observation.extension[exposureAddress].valueAddress.country.extension[countryCoding]" "Where - the same country as a Coding (iso21090-codedString), Address.country itself being a plain string"
-* where.country -> "Observation.extension[exposureAddress].valueAddress.country.extension[unknown]" "Where - country answered as sct#261665006 'Unknown': no country string is written, the country element carries a data-absent-reason (asked-unknown) instead"
-* where.preciseLocation -> "Observation.extension[exposureAddress].valueAddress.city" "Precise location - the entered free text"
-* where.preciseLocation -> "Observation.extension[exposureAddress].valueAddress.city.extension[unknown]" "Precise location answered as sct#261665006 'Unknown': no city string is written, the city element carries a data-absent-reason (asked-unknown) instead; the answered country is kept alongside it"
-* when.exposureDate -> "Observation.effectiveDateTime" "When - most probable point in time of infection"
-// * when.lastEntryDate -> "Observation.component[dateOfEntry].valueDateTime" "When the point in time of infection is unknown - date of the last entry into Switzerland (sct#161097008 'Date of return from travel')"
+* -> "%exposure" "Maps the form section to the ChEkmExposure profile (Composition.section[social-history])" #text/fhirpath
+* where.country -> "%exposure.extension(%exposureAddress).value.country" "The answered country as an ISO 3166 code" #text/fhirpath
+* where.country -> "%exposure.extension(%exposureAddress).value.country.extension(%codedString).value" "The same country as a Coding (iso21090-codedString), Address.country itself being a plain string" #text/fhirpath
+* where.country -> "%exposure.extension(%exposureAddress).value.country.extension(%dar).value" "Unknown: no country string is written, the country element carries data-absent-reason = asked-unknown" #text/fhirpath
+* where.preciseLocation -> "%exposure.extension(%exposureAddress).value.city" "The entered free text" #text/fhirpath
+* where.preciseLocation -> "%exposure.extension(%exposureAddress).value.city.extension(%dar).value" "Unknown: no city string is written, the city element carries data-absent-reason = asked-unknown; the answered country is kept alongside it" #text/fhirpath
+* when.exposureDate -> "%exposure.effective.ofType(dateTime)" "Most probable point in time of infection" #text/fhirpath
+// * when.lastEntryDate -> "%exposure.component.where(code.coding.code = '161097008').value" "When the point in time of infection is unknown - date of the last entry into Switzerland" #text/fhirpath

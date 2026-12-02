@@ -72,14 +72,18 @@ Characteristics: #can-be-target
 
 Mapping: HepatitisCExposureFormToExposure
 Source: ChEkmHepatitisCExposureForm
-Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-exposure-hepatitisc"
+// There is no Hepatitis C exposure profile yet (the "Wie" is open, TODO.md): the target is the base
+// ChEkmExposure, and the components below are the ones the Gonorrhoea exposure profile defines.
+Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-exposure"
 Id: hepatitisc-exposure-form-to-exposure
 Title: "Exposure Form to CH EKM Exposure"
-* -> "Observation" "Maps the form section to the ChEkmExposureHepatitisC profile"
-* transmission.sexualContactPartner -> "Observation.component[sexualContactPartner].valueCodeableConcept"
-* transmission.relationshipType -> "Observation.component[relationshipType].valueCodeableConcept"
-* transmission.otherTransmission -> "Observation.component[otherTransmission].valueString" "Other transmission route (component code sct#74964007)"
-* transmission.unknown -> "Observation.component[transmissionRoute].valueCodeableConcept" "Ticked: sct#261665006 'Unknown'; the other transmission components are then not emitted"
+* -> "%exposure" "Maps the form section to ChEkmExposure (a Hepatitis C exposure profile does not exist yet)" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = 'sexual-contact-partner').value" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = '409496000').value" "Answered: also the transmission route component (sct#409496000) with the value sct#417564009 'Sexual transmission'" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = 'sexual-contact-partner').value" "Unknown: the value sct#261665006" #text/fhirpath
+* transmission.relationshipType -> "%exposure.component.where(code.coding.code = '228465009').value" #text/fhirpath
+* transmission.otherTransmission -> "%exposure.component.where(code.coding.code = '74964007').value" "Other transmission route (component code sct#74964007)" #text/fhirpath
+* transmission.unknown -> "%exposure.component.where(code.coding.code = '409496000').value.where(coding.code = '261665006')" "Ticked: the value sct#261665006 'Unknown'; the other transmission components are then not emitted" #text/fhirpath
 
 // Two questions of this section have no resource target: the blood-donation question (asked first,
 // before the manifestations) and the Krankheitsverlauf (directly after the Manifestationsbeginn).
@@ -104,14 +108,16 @@ Source: ChEkmHepatitisCManifestationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-condition-hepatitisc"
 Id: hepatitisc-manifestation-to-condition
 Title: "Manifestation Form to CH EKM Condition Hepatitis C"
-* -> "Condition" "Maps the form section to the ChEkmConditionHepatitisC profile; Condition.code is fixed to sct#50711007"
-* manifestation -> "Condition.evidence.code" "Manifestation coded from ChEkmHepatitisCManifestation"
+* -> "%condition" "Maps the form section to the ChEkmConditionHepatitisC profile; Condition.code is fixed to sct#50711007" #text/fhirpath
+* manifestation -> "%condition.evidence.code" "One evidence per ticked manifestation" #text/fhirpath
+* manifestation -> "%condition.evidence.code" "Unknown: the evidence coded sct#261665006, like any other answer" #text/fhirpath
 
 Mapping: HepatitisCManifestationToQuestionnaireResponse
 Source: ChEkmHepatitisCManifestationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-questionnaireresponse-hepatitisc-diseasespecific"
 Id: hepatitisc-manifestation-to-questionnaireresponse
 Title: "Manifestation Form to CH EKM Questionnaire Response Disease-specific Hepatitis C"
-* -> "QuestionnaireResponse" "The disease-specific response (to ChEkmQuestionnaireHepatitisCDiseaseSpecificAssembled), carried in Composition.section[diagnosis].entry[questionnaire-response]"
-* bloodDonation -> "QuestionnaireResponse.item.answer.valueCoding" "The answer of the item with linkId 'blood-donation'"
-* courseOfDisease -> "QuestionnaireResponse.item.answer.valueCoding" "The answers of the item with linkId 'hepatitisc-course-of-disease'"
+* -> "%diseaseSpecificResponse" "The disease-specific response (to ChEkmQuestionnaireHepatitisCDiseaseSpecificAssembled), carried in Composition.section[diagnosis]" #text/fhirpath
+* bloodDonation -> "%diseaseSpecificResponse.repeat(item).where(linkId = 'blood-donation').answer.value" "The answer of the item with linkId 'blood-donation'" #text/fhirpath
+* bloodDonation -> "%diseaseSpecificResponse.repeat(item).where(linkId = 'blood-donation').answer.value" "Unknown: the answer sct#261665006" #text/fhirpath
+* courseOfDisease -> "%diseaseSpecificResponse.repeat(item).where(linkId = 'hepatitisc-course-of-disease').answer.value" "The answers of the item with linkId 'hepatitisc-course-of-disease'" #text/fhirpath

@@ -16,8 +16,9 @@ Source: ChEkmManifestationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-condition"
 Id: manifestation-to-condition
 Title: "Manifestation Form to CH EKM Condition"
-* -> "Condition" "Maps the form section to the ChEkmCondition profile"
-* manifestation -> "Condition.evidence.code" "Manifestation coded from ChEkmManifestation"
-* manifestationOther -> "Condition.evidence.code.text" "Free text for 'other'"
-* manifestationBeginDate -> "Condition.onsetDateTime"
-* manifestationBeginUnknown -> "Condition.onsetDateTime.extension[dataabsentreason]" "data-absent-reason #asked-unknown when the begin date is explicitly not known (and no date is given)"
+* -> "%condition" "Maps the form section to the ChEkmCondition profile (Composition.section[diagnosis])" #text/fhirpath
+* manifestation -> "%condition.evidence.code" "One evidence per ticked manifestation" #text/fhirpath
+* manifestation -> "%condition.evidence.code" "Unknown: the evidence coded sct#261665006, like any other answer" #text/fhirpath
+* manifestationOther -> "%condition.evidence.code.where(coding.code = '74964007').text" "Free text of the evidence coded sct#74964007 'Other'" #text/fhirpath
+* manifestationBeginDate -> "%condition.onset.ofType(dateTime)" #text/fhirpath
+* manifestationBeginUnknown -> "%condition.onset.extension(%dar).value" "Unknown: ticked (and no date given), onsetDateTime has no value and carries data-absent-reason = asked-unknown" #text/fhirpath

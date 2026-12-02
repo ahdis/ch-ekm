@@ -33,16 +33,16 @@ Mapping: LabFormToOrganization
 Source: ChEkmLabForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-organization-lab"
 Title: "Lab Form to CH EKM Organization Lab"
-* -> "Organization" "Maps the form section to the ChEkmOrganizationLab profile, referenced from ChEkmServiceRequest.performer"
-* name -> "Organization.name" "Name"
-* department -> "Organization.extension[department].valueString" "Department (ch-elm-ext-department)"
-* streetLine -> "Organization.address.line" "Address line"
-* zipCode -> "Organization.address.postalCode" "Zip code"
-* city -> "Organization.address.city" "City"
-* phone -> "Organization.telecom[phone].value" "Phone"
-* email -> "Organization.telecom[email].value" "Email"
-* ber -> "Organization.identifier[BER].value" "BER/BUR (system urn:oid:2.16.756.5.45)"
-* gln -> "Organization.identifier[GLN].value" "GLN (system urn:oid:2.51.1.3)"
+* -> "%lab" "Maps the form section to the ChEkmOrganizationLab profile, referenced from ChEkmServiceRequest.performer" #text/fhirpath
+* name -> "%lab.name" #text/fhirpath
+* department -> "%lab.extension(%department).value" "ch-elm-ext-department" #text/fhirpath
+* streetLine -> "%lab.address.line" #text/fhirpath
+* zipCode -> "%lab.address.postalCode" #text/fhirpath
+* city -> "%lab.address.city" #text/fhirpath
+* phone -> "%lab.telecom.where(system = 'phone').value" #text/fhirpath
+* email -> "%lab.telecom.where(system = 'email').value" #text/fhirpath
+* ber -> "%lab.identifier.where(system = 'urn:oid:2.16.756.5.45').value" "BER/BUR" #text/fhirpath
+* gln -> "%lab.identifier.where(system = 'urn:oid:2.51.1.3').value" "GLN" #text/fhirpath
 
 
 // The SAMPLE the laboratory analysed — the other half of the reporting form's "Labor" block, and a
@@ -62,6 +62,6 @@ Mapping: LabSpecimenFormToSpecimen
 Source: ChEkmLabSpecimenForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-specimen"
 Title: "Lab Sample Form to CH EKM Specimen"
-* -> "Specimen" "Maps the sample questions to the ChEkmSpecimen profile, referenced from ChEkmServiceRequest.specimen"
-* collectionDate -> "Specimen.collection.collectedDateTime" "Sample collection date"
-* material -> "Specimen.type" "Material, bound to the CH ELM specimen value set ch-elm-results-complete-spec"
+* -> "%specimen" "Maps the sample questions to the ChEkmSpecimen profile, referenced from ChEkmServiceRequest.specimen" #text/fhirpath
+* collectionDate -> "%specimen.collection.collected.ofType(dateTime)" #text/fhirpath
+* material -> "%specimen.type" "Bound to the CH ELM specimen value set ch-elm-results-complete-spec" #text/fhirpath

@@ -147,9 +147,10 @@ Description: "Modular root questionnaire for the Hepatitis C clinical findings r
 //     infected person, injected/nasal drug use, transfusion(s), healthcare occupation, dialysis,
 //     other, unknown — several with their own follow-up (family/workplace, partner sex, years since
 //     transfusion). Blocking decisions: which list is authoritative; free text vs. coded for
-//     "Andere"; and there is NO `ChEkmExposureHepatitisC` PROFILE — the Mapping in
-//     CHEkmHepatitisCForm.fsh already targets `ch-ekm-exposure-hepatitisc`, which does not exist
-//     (Gonorrhoea and Mpox both have theirs).
+//     "Andere"; and there is NO `ChEkmExposureHepatitisC` PROFILE (Gonorrhoea and Mpox both have
+//     theirs) — until there is, the Mapping in CHEkmHepatitisCForm.fsh targets the base
+//     `ch-ekm-exposure`. Create the profile together with the list: it is the Hepatitis C
+//     transmission-route value set and the follow-up components.
 //     NASURE: discussed — P&P want the order and wording changed and perinatal moved to "Wann"; EPI
 //     want perinatal kept here (one place for exposures; a child is not necessarily perinatal).
 //     Coding proposal from the earlier mapping sheet (not reviewed, kept so it is not lost):

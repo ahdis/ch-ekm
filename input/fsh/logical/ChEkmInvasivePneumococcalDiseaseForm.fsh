@@ -66,9 +66,9 @@ Source: ChEkmInvasivePneumococcalDiseasePersonForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-patient-initials"
 Id: invasivepneumococcaldisease-person-to-patient-initials
 Title: "Person Form to CH EKM Patient Initials"
-* -> "Patient" "Maps the form section to the ChEkmPatientInitials profile"
-* surnameInitial -> "Patient.name.family" "Initial of the family name"
-* givennameInitial -> "Patient.name.given" "Initial of the given name"
+* -> "%patient" "Maps the form section to the ChEkmPatientInitials profile" #text/fhirpath
+* surnameInitial -> "%patient.name.family" "Initial of the family name" #text/fhirpath
+* givennameInitial -> "%patient.name.given" "Initial of the given name" #text/fhirpath
 
 // The answer list is the one ChEkmConditionInvasivePneumococcalDisease binds `evidence.code` to.
 // Whether it or the pre-coordinated ChEkmPneumococcalDiseaseManifestation is authoritative is still
@@ -88,9 +88,10 @@ Source: ChEkmInvasivePneumococcalDiseaseManifestationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-condition-invasivepneumococcaldisease"
 Id: invasivepneumococcaldisease-manifestation-to-condition
 Title: "Manifestation Form to CH EKM Condition Invasive Pneumococcal Disease"
-* -> "Condition" "Maps the form section to the ChEkmConditionInvasivePneumococcalDisease profile; Condition.code is fixed to sct#406617004"
-* manifestation -> "Condition.evidence.code" "Manifestation coded from ChEkmInvasivePneumococcalDiseaseManifestation"
-* manifestationOther -> "Condition.evidence.code.text" "Free text of the evidence coded sct#74964007 'Other'"
+* -> "%condition" "Maps the form section to the ChEkmConditionInvasivePneumococcalDisease profile; Condition.code is fixed to sct#406617004" #text/fhirpath
+* manifestation -> "%condition.evidence.code" "One evidence per ticked manifestation" #text/fhirpath
+* manifestation -> "%condition.evidence.code" "Unknown: the evidence coded sct#261665006, like any other answer" #text/fhirpath
+* manifestationOther -> "%condition.evidence.code.where(coding.code = '74964007').text" "Free text of the evidence coded sct#74964007 'Other'" #text/fhirpath
 
 // The single "Pneumokokkenimpfung" row. The conjugate and the polysaccharide vaccines share it; the
 // answered brand (Prevenar 13, Pneumovax 23, ...) is what tells them apart.
@@ -108,15 +109,16 @@ Source: ChEkmInvasivePneumococcalDiseaseImmunizationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-immunization-invasivepneumococcaldisease"
 Id: invasivepneumococcaldisease-immunization-form-to-immunization
 Title: "Immunization Form to CH EKM Immunization Invasive Pneumococcal Disease"
-* -> "Immunization" "Maps the row answered 'yes' to the ChEkmImmunizationInvasivePneumococcalDisease profile"
-* targetDisease -> "Immunization.protocolApplied.targetDisease" "sct#16814004 Pneumococcal infectious disease"
-* vaccine -> "Immunization.vaccineCode" "A picked Swiss vaccine code or a typed brand name; when nothing was answered, sct#836398006 Streptococcus pneumoniae antigen-containing vaccine product"
+* -> "%vaccination.ofType(Immunization)" "Maps the row answered 'yes' to the ChEkmImmunizationInvasivePneumococcalDisease profile" #text/fhirpath
+* targetDisease -> "%vaccination.ofType(Immunization).protocolApplied.targetDisease" "sct#16814004 Pneumococcal infectious disease" #text/fhirpath
+* vaccine -> "%vaccination.ofType(Immunization).vaccineCode" "A picked Swiss vaccine code, or a typed brand name in vaccineCode.text" #text/fhirpath
+* vaccine -> "%vaccination.ofType(Immunization).vaccineCode" "Not answered: sct#836398006 Streptococcus pneumoniae antigen-containing vaccine product" #text/fhirpath
 
 Mapping: InvasivePneumococcalDiseaseImmunizationFormToVaccinationStatus
 Source: ChEkmInvasivePneumococcalDiseaseImmunizationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-observation-vaccination-status-invasivepneumococcal"
 Id: invasivepneumococcal-immunization-form-to-vaccination-status
 Title: "Immunization Form to CH EKM Vaccination Status Invasive Pneumococcal Disease"
-* -> "Observation" "Maps the row answered 'no' or 'unknown' to the ChEkmObservationVaccinationStatusInvasivePneumococcalDisease profile"
-* targetDisease -> "Observation.component.valueCodeableConcept" "sct#16814004 Pneumococcal infectious disease"
-* vaccine -> "Observation.component.code" "Always sct#836398006 Streptococcus pneumoniae antigen-containing vaccine product"
+* -> "%vaccination.ofType(Observation)" "Maps the row answered 'no' or 'unknown', or not answered, to the ChEkmObservationVaccinationStatusInvasivePneumococcalDisease profile" #text/fhirpath
+* targetDisease -> "%vaccination.ofType(Observation).component.value" "sct#16814004 Pneumococcal infectious disease" #text/fhirpath
+* vaccine -> "%vaccination.ofType(Observation).component.code" "Always sct#836398006 Streptococcus pneumoniae antigen-containing vaccine product" #text/fhirpath

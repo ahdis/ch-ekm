@@ -17,11 +17,13 @@ Description: "Logical model for the form section 'State' (German form: 'Zustand'
 // Whether the person died. A plain flag: the form has no "unknown" answer here, unlike the
 // hospitalisation question - a reporting physician either knows of the death or does not report one.
 * deceased 0..1 boolean "Whether the affected person has died"
+* deceased ^meaningWhenMissing = "No death is reported: Patient.deceased[x] is absent."
 
 // Date of death - only asked when the answer above is true. May be left blank when the death is
 // known but the date is not; that becomes a data-absent-reason on Patient.deceasedDateTime rather
 // than a missing death.
 * deathDate 0..1 dateTime "Date of death"
+* deathDate ^meaningWhenMissing = "With the death reported: Patient.deceasedDateTime has no value and carries data-absent-reason = asked-unknown."
 
 // Was the cause of death the disease this report is about? Only asked when the person died. All
 // three answers - including "unknown" - end up in Observation.valueCodeableConcept; see the
@@ -34,16 +36,18 @@ Source: ChEkmDeathForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-patient"
 Id: death-form-to-patient
 Title: "Death Form to CH EKM Patient"
-* -> "Patient" "Maps the death of the affected person to the ChEkmPatient profile"
-* deceased -> "Patient.deceasedDateTime" "Answered true: deceasedDateTime is present. Not answered: the element is absent and no death is reported"
-* deathDate -> "Patient.deceasedDateTime" "The date of death, when it is known"
-* deathDate -> "Patient.deceasedDateTime.extension[dataabsentreason]" "Death reported without a date: deceasedDateTime has no value and carries data-absent-reason = asked-unknown"
+* -> "%patient" "Maps the death of the affected person to the ChEkmPatient profile" #text/fhirpath
+* deceased -> "%patient.deceased.ofType(dateTime)" "Ticked, with a date of death" #text/fhirpath
+* deceased -> "%patient.deceased.extension(%dar).value" "Ticked, without a date of death: data-absent-reason = asked-unknown" #text/fhirpath
+* deathDate -> "%patient.deceased.ofType(dateTime)" "The date of death" #text/fhirpath
+* deathDate -> "%patient.deceased.extension(%dar).value" "Not answered: deceasedDateTime has no value and carries data-absent-reason = asked-unknown" #text/fhirpath
 
 Mapping: DeathFormToCauseOfDeath
 Source: ChEkmDeathForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-observation-cause-of-death"
 Id: death-form-to-cause-of-death
 Title: "Death Form to CH EKM Observation Cause of Death"
-* -> "Observation" "Maps the cause of death to the ChEkmObservationCauseOfDeath profile"
-* causeOfDeath -> "Observation.valueCodeableConcept" "Answered 'reported pathogen': the disease code of this report. Answered 'other' (74964007) or 'unknown' (261665006): that qualifier verbatim - 'unknown' is an answer, not a dataAbsentReason"
-* causeOfDeath -> "Observation.focus" "Answered 'reported pathogen': a reference to the diagnosis Condition of this report"
+* -> "%causeOfDeath" "Maps the cause of death to the ChEkmObservationCauseOfDeath profile (Composition.section[cause-death])" #text/fhirpath
+* causeOfDeath -> "%causeOfDeath.value" "'Reported pathogen': the disease code of this report; 'other' (74964007): that qualifier" #text/fhirpath
+* causeOfDeath -> "%causeOfDeath.value" "Unknown: the value sct#261665006, not a dataAbsentReason" #text/fhirpath
+* causeOfDeath -> "%causeOfDeath.focus" "'Reported pathogen': a reference to the diagnosis Condition of this report" #text/fhirpath

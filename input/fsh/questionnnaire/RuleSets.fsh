@@ -431,11 +431,15 @@ RuleSet: RuleSetQrGroupTreatingPhysician
 // an en dash instead of a parenthetical.
 //
 // The five questions map one-to-one onto ChEkmImmunizationForm; `targetDisease` is NOT a question
-// (the row heading is the vaccination type), it is supplied by the extraction template.
-RuleSet: RuleSetQrImmunizationRow(suffix, text, text-de-CH, text-fr-CH, text-it-CH)
+// (the row heading is the vaccination type), it is supplied by the extraction template. The row's
+// group carries it as its `code` ({targetDisease}, a SNOMED CT code), so the row can be told apart
+// outside the extraction template too: the question table (scripts/generate-question-table.py) binds
+// %vaccination with it.
+RuleSet: RuleSetQrImmunizationRow(suffix, targetDisease, text, text-de-CH, text-fr-CH, text-it-CH)
 * item[=].item[+].linkId = "immunization{suffix}"
 * insert RuleSetQrLevel2Text({text}, {text-de-CH}, {text-fr-CH}, {text-it-CH})
 * item[=].item[=].type = #group
+* item[=].item[=].code = $sct#{targetDisease}
 
 // 1. "Geimpft?" (vaccinated?) - yes / no / unknown. "Yes" produces a ChEkmImmunization, "no" and
 //    "unknown" a ChEkmObservationVaccinationStatus. Items 2-4 are details OF the

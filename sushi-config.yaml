@@ -163,6 +163,8 @@ pages:
     title: Questionnaires
   logical.md:
     title: Logical Models
+  questions.md:
+    title: Questions
   usecase.md:
     title: Use Case
   examples.md:
@@ -184,6 +186,7 @@ menu:
     FHIR Document: document.html
     Questionnaires: questionnaire.html
     Logical Models: logical.html
+    Questions: questions.html
   Use Case: usecase.html
   Examples: examples.html
   Profiles: profiles.html

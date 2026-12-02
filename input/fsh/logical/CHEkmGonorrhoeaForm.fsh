@@ -58,11 +58,13 @@ Source: ChEkmGonorrhoeaExposureForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-exposure-gonorrhoea"
 Id: gonorrhoea-exposure-form-to-exposure
 Title: "Exposure Form to CH EKM Exposure"
-* -> "Observation" "Maps the form section to the ChEkmExposureGonorrhoea profile"
-* transmission.sexualContactPartner -> "Observation.component[sexualContactPartner].valueCodeableConcept"
-* transmission.relationshipType -> "Observation.component[relationshipType].valueCodeableConcept"
-* transmission.otherTransmission -> "Observation.component[otherTransmission].valueString" "Other transmission route (component code sct#74964007)"
-* transmission.unknown -> "Observation.component[transmissionRoute].valueCodeableConcept" "Ticked: sct#261665006 'Unknown'; the other transmission components are then not emitted"
+* -> "%exposure" "Maps the form section to the ChEkmExposureGonorrhoea profile" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = 'sexual-contact-partner').value" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = '409496000').value" "Answered: also the transmission route component (sct#409496000) with the value sct#417564009 'Sexual transmission'" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = 'sexual-contact-partner').value" "Unknown: the value sct#261665006" #text/fhirpath
+* transmission.relationshipType -> "%exposure.component.where(code.coding.code = '228465009').value" #text/fhirpath
+* transmission.otherTransmission -> "%exposure.component.where(code.coding.code = '74964007').value" "Other transmission route (component code sct#74964007)" #text/fhirpath
+* transmission.unknown -> "%exposure.component.where(code.coding.code = '409496000').value.where(coding.code = '261665006')" "Ticked: the value sct#261665006 'Unknown'; the other transmission components are then not emitted" #text/fhirpath
 
 Logical: ChEkmGonorrhoeaManifestationForm
 Parent: ChEkmManifestationForm

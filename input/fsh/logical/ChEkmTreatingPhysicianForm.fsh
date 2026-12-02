@@ -17,15 +17,15 @@ Mapping: TreatingPhysicianPractitionerToPractitioner
 Source: ChEkmTreatingPhysicianPractitionerForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-practitioner-treating-physician"
 Title: "Treating Physician Practitioner Form to CH EKM Practitioner"
-* -> "Practitioner" "Maps the form section to the ChEkmPractitionerTreatingPhysician profile"
-* givenname -> "Practitioner.name.given" "Given name"
-* surname -> "Practitioner.name.family" "Family name"
-* streetLine -> "Practitioner.address.line" "Work address line"
-* zipCode -> "Practitioner.address.postalCode" "Zip code"
-* city -> "Practitioner.address.city" "City"
-* phone -> "Practitioner.telecom[phone].value" "Phone"
-* email -> "Practitioner.telecom[email].value" "Email"
-* gln -> "Practitioner.identifier[GLN].value" "GLN (system urn:oid:2.51.1.3)"
+* -> "%practitioner" "Maps the form section to the ChEkmPractitionerTreatingPhysician profile (Condition.recorder.practitioner)" #text/fhirpath
+* givenname -> "%practitioner.name.given" #text/fhirpath
+* surname -> "%practitioner.name.family" #text/fhirpath
+* streetLine -> "%practitioner.address.where(use = 'work').line" "Work address line" #text/fhirpath
+* zipCode -> "%practitioner.address.where(use = 'work').postalCode" #text/fhirpath
+* city -> "%practitioner.address.where(use = 'work').city" #text/fhirpath
+* phone -> "%practitioner.telecom.where(system = 'phone').value" #text/fhirpath
+* email -> "%practitioner.telecom.where(system = 'email').value" #text/fhirpath
+* gln -> "%practitioner.identifier.where(system = 'urn:oid:2.51.1.3').value" "GLN" #text/fhirpath
 
 Logical: ChEkmTreatingPhysicianOrganizationForm
 Parent: Base
@@ -47,13 +47,13 @@ Mapping: TreatingPhysicianOrganizationToOrganization
 Source: ChEkmTreatingPhysicianOrganizationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-organization-treating-physician"
 Title: "Treating Physician Organization Form to CH EKM Organization"
-* -> "Organization" "Maps the form section to the ChEkmOrganizationTreatingPhysician profile"
-* name -> "Organization.name" "Name"
-* department -> "Organization.extension[department].valueString" "Department (ch-elm-ext-department extension)"
-* streetLine -> "Organization.address.line" "Address line"
-* zipCode -> "Organization.address.postalCode" "Zip code"
-* city -> "Organization.address.city" "City"
-* phone -> "Organization.telecom[phone].value" "Phone"
-* email -> "Organization.telecom[email].value" "Email"
-* ber -> "Organization.identifier[BER].value" "BER (system urn:oid:2.16.756.5.45)"
-* gln -> "Organization.identifier[GLN].value" "GLN (system urn:oid:2.51.1.3)"
+* -> "%organization" "Maps the form section to the ChEkmOrganizationTreatingPhysician profile (Condition.recorder.organization)" #text/fhirpath
+* name -> "%organization.name" #text/fhirpath
+* department -> "%organization.extension(%department).value" "ch-elm-ext-department" #text/fhirpath
+* streetLine -> "%organization.address.line" #text/fhirpath
+* zipCode -> "%organization.address.postalCode" #text/fhirpath
+* city -> "%organization.address.city" #text/fhirpath
+* phone -> "%organization.telecom.where(system = 'phone').value" #text/fhirpath
+* email -> "%organization.telecom.where(system = 'email').value" #text/fhirpath
+* ber -> "%organization.identifier.where(system = 'urn:oid:2.16.756.5.45').value" "BER/BUR" #text/fhirpath
+* gln -> "%organization.identifier.where(system = 'urn:oid:2.51.1.3').value" "GLN" #text/fhirpath

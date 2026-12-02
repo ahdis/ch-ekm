@@ -8119,6 +8119,12 @@
               "linkId": "immunizationSmallpox",
               "text": "Pockenimpfung — frühere Pockenimpfprogramme",
               "type": "group",
+              "code": [
+                {
+                  "code": "67924001",
+                  "system": "http://snomed.info/sct"
+                }
+              ],
               "item": [
                 {
                   "linkId": "immunizationStatusSmallpox",
@@ -9783,6 +9789,12 @@
               "linkId": "immunizationMpox",
               "text": "Affenpockenimpfung",
               "type": "group",
+              "code": [
+                {
+                  "code": "359814004",
+                  "system": "http://snomed.info/sct"
+                }
+              ],
               "item": [
                 {
                   "linkId": "immunizationStatusMpox",
@@ -11760,6 +11772,6 @@
     }
   ],
   "version": "0.0.1",
-  "date": "2026-12-02T16:37:57+01:00",
+  "date": "2026-12-02T22:01:28+01:00",
   "description": "GENERATED FILE — do not edit by hand. Assembled from the modular questionnaire ChEkmQuestionnaireMpox and its sub-questionnaires via Questionnaire/$assemble (scripts/assemble-questionnaire.sh). Re-run that script after changing any child questionnaire to keep this resource in sync."
 }

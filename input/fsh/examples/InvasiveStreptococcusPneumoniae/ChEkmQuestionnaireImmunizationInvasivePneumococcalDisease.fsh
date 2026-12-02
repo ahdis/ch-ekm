@@ -53,4 +53,4 @@ Description: "Modular sub-questionnaire for the 'Impfstatus' section of the inva
 * insert RuleSetQrLevel1ShortText("Immunisation", "Impfstatus", "Vaccination", "Vaccinazione")
 * item[=].type = #group
 
-* insert RuleSetQrImmunizationRow(Pneumococcal, "Pneumococcal vaccination", "Pneumokokkenimpfung", "Vaccination contre les pneumocoques", "Vaccinazione antipneumococcica")
+* insert RuleSetQrImmunizationRow(Pneumococcal, 16814004, "Pneumococcal vaccination", "Pneumokokkenimpfung", "Vaccination contre les pneumocoques", "Vaccinazione antipneumococcica")

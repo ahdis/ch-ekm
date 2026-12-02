@@ -70,9 +70,9 @@ Source: ChEkmMpoxManifestationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-condition-mpox"
 Id: mpox-manifestation-to-condition
 Title: "Manifestation Form to CH EKM Condition Mpox"
-* -> "Condition" "Maps the form section to the ChEkmConditionMpox profile; Condition.code is fixed to sct#359814004"
-* manifestation -> "Condition.evidence.code" "Manifestation coded from ChEkmMpoxManifestation"
-* manifestationOther -> "Condition.evidence.code.text" "Free text of the evidence coded sct#74964007 'Other'"
+* -> "%condition" "Maps the form section to the ChEkmConditionMpox profile; Condition.code is fixed to sct#359814004" #text/fhirpath
+* manifestation -> "%condition.evidence.code" "One evidence per ticked manifestation" #text/fhirpath
+* manifestationOther -> "%condition.evidence.code.where(coding.code = '74964007').text" "Free text of the evidence coded sct#74964007 'Other'" #text/fhirpath
 
 // Wo and Wann come from ChEkmExposureForm; "Wie" is the same four questions the Gonorrhoea form asks
 // (the shared rule sets of ChEkmQuestionnaireExposureHow, whose item definitions point at
@@ -115,24 +115,30 @@ Source: ChEkmMpoxExposureForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-exposure-mpox"
 Id: mpox-exposure-form-to-exposure
 Title: "Exposure Form to CH EKM Exposure Mpox"
-* -> "Observation" "Maps the form section to the ChEkmExposureMpox profile"
-* transmission.sexualContactPartner -> "Observation.component[sexualContactPartner].valueCodeableConcept"
-* transmission.relationshipType -> "Observation.component[relationshipType].valueCodeableConcept"
-* transmission.contactRoute -> "Observation.component[contactRoute].valueCodeableConcept" "Component code ChEkmExposureComponent#contact-route"
-* transmission.confirmedCaseContact -> "Observation.component[confirmedCaseContact].valueCodeableConcept" "Component code ChEkmExposureComponent#confirmed-case-contact"
-* transmission.otherTransmission -> "Observation.component[otherTransmission].valueString" "Other transmission route (component code sct#74964007)"
-* occupationalActivity -> "Observation.component[occupationalActivity].valueCodeableConcept" "Component code ChEkmExposureComponent#occupational-activity; 'unknown' is the value sct#261665006"
-* transmission.unknown -> "Observation.component[transmissionRoute].valueCodeableConcept" "Ticked: sct#261665006 'Unknown'; the other transmission route components are then not emitted (the contact components are, they are answers of their own)"
+* -> "%exposure" "Maps the form section to the ChEkmExposureMpox profile" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = 'sexual-contact-partner').value" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = '409496000').value" "Answered: also the transmission route component (sct#409496000) with the value sct#417564009 'Sexual transmission'" #text/fhirpath
+* transmission.sexualContactPartner -> "%exposure.component.where(code.coding.code = 'sexual-contact-partner').value" "Unknown: the value sct#261665006" #text/fhirpath
+* transmission.relationshipType -> "%exposure.component.where(code.coding.code = '228465009').value" #text/fhirpath
+* transmission.otherTransmission -> "%exposure.component.where(code.coding.code = '74964007').value" "Other transmission route (component code sct#74964007)" #text/fhirpath
+* transmission.unknown -> "%exposure.component.where(code.coding.code = '409496000').value.where(coding.code = '261665006')" "Ticked: the value sct#261665006 'Unknown'; the other transmission route components are then not emitted (the contact components are, they are answers of their own)" #text/fhirpath
+* transmission.relationshipType -> "%exposure.component.where(code.coding.code = '228465009').value" "Unknown: the value sct#261665006" #text/fhirpath
+* transmission.contactRoute -> "%exposure.component.where(code.coding.code = 'contact-route').value" "Component code ChEkmExposureComponent#contact-route" #text/fhirpath
+* transmission.confirmedCaseContact -> "%exposure.component.where(code.coding.code = 'confirmed-case-contact').value" "Component code ChEkmExposureComponent#confirmed-case-contact" #text/fhirpath
+* transmission.confirmedCaseContact -> "%exposure.component.where(code.coding.code = 'confirmed-case-contact').value" "Unknown: the value sct#261665006" #text/fhirpath
+* occupationalActivity -> "%exposure.component.where(code.coding.code = 'occupational-activity').value" "Component code ChEkmExposureComponent#occupational-activity" #text/fhirpath
+* occupationalActivity -> "%exposure.component.where(code.coding.code = 'occupational-activity').value" "Unknown: the value sct#261665006" #text/fhirpath
 
 Mapping: MpoxExposureFormToQuestionnaireResponse
 Source: ChEkmMpoxExposureForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-questionnaireresponse-mpox-diseasespecific"
 Id: mpox-exposure-form-to-questionnaireresponse
 Title: "Exposure Form to CH EKM Questionnaire Response Disease-specific Mpox"
-* -> "QuestionnaireResponse" "The disease-specific response (to ChEkmQuestionnaireMpoxDiseaseSpecificAssembled), carried in Composition.section[diagnosis].entry[questionnaire-response]"
-* closeContactAfterOnset -> "QuestionnaireResponse.item" "The group with linkId 'close-contact-after-onset'"
-* closeContactAfterOnset.closeContact -> "QuestionnaireResponse.item.answer.valueCoding" "The answer of the item with linkId 'close-contact'"
-* closeContactAfterOnset.note -> "QuestionnaireResponse.item.answer.valueString" "The answer of the item with linkId 'close-contact-note'"
+* -> "%diseaseSpecificResponse" "The disease-specific response (to ChEkmQuestionnaireMpoxDiseaseSpecificAssembled), carried in Composition.section[diagnosis]" #text/fhirpath
+* closeContactAfterOnset -> "%diseaseSpecificResponse.repeat(item).where(linkId = 'close-contact-after-onset')" "The group with linkId 'close-contact-after-onset'" #text/fhirpath
+* closeContactAfterOnset.closeContact -> "%diseaseSpecificResponse.repeat(item).where(linkId = 'close-contact').answer.value" "The answer of the item with linkId 'close-contact'" #text/fhirpath
+* closeContactAfterOnset.closeContact -> "%diseaseSpecificResponse.repeat(item).where(linkId = 'close-contact').answer.value" "Unknown: the answer sct#261665006" #text/fhirpath
+* closeContactAfterOnset.note -> "%diseaseSpecificResponse.repeat(item).where(linkId = 'close-contact-note').answer.value" "The answer of the item with linkId 'close-contact-note'" #text/fhirpath
 
 // One instance per row; the row's target disease is fixed by the extraction template, and this binding
 // keeps it to the two the Mpox form asks about.
@@ -150,15 +156,16 @@ Source: ChEkmMpoxImmunizationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-immunization-mpox"
 Id: mpox-immunization-form-to-immunization
 Title: "Immunization Form to CH EKM Immunization Mpox"
-* -> "Immunization" "Maps a row answered 'yes' to the ChEkmImmunizationMpox profile"
-* targetDisease -> "Immunization.protocolApplied.targetDisease" "sct#67924001 Smallpox or sct#359814004 Mpox"
-* vaccine -> "Immunization.vaccineCode" "A picked Swiss vaccine code or a typed brand name; when nothing was answered, the row's product from ChEkmMpoxVaccineProduct"
+* -> "%vaccination.ofType(Immunization)" "Maps a row answered 'yes' to the ChEkmImmunizationMpox profile" #text/fhirpath
+* targetDisease -> "%vaccination.ofType(Immunization).protocolApplied.targetDisease" "sct#67924001 Smallpox or sct#359814004 Mpox" #text/fhirpath
+* vaccine -> "%vaccination.ofType(Immunization).vaccineCode" "A picked Swiss vaccine code, or a typed brand name in vaccineCode.text" #text/fhirpath
+* vaccine -> "%vaccination.ofType(Immunization).vaccineCode" "Not answered: the row's product from ChEkmMpoxVaccineProduct: sct#1290624003 (smallpox) or sct#1293025000 (mpox, MVA-BN)" #text/fhirpath
 
 Mapping: MpoxImmunizationFormToVaccinationStatus
 Source: ChEkmMpoxImmunizationForm
 Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-observation-vaccination-status-mpox"
 Id: mpox-immunization-form-to-vaccination-status
 Title: "Immunization Form to CH EKM Vaccination Status Mpox"
-* -> "Observation" "Maps a row answered 'no' or 'unknown' to the ChEkmObservationVaccinationStatusMpox profile"
-* targetDisease -> "Observation.component.valueCodeableConcept" "sct#67924001 Smallpox or sct#359814004 Mpox"
-* vaccine -> "Observation.component.code" "Always the row's product: sct#1290624003 (smallpox) or sct#1293025000 (mpox, MVA-BN)"
+* -> "%vaccination.ofType(Observation)" "Maps a row answered 'no' or 'unknown', or not answered, to the ChEkmObservationVaccinationStatusMpox profile" #text/fhirpath
+* targetDisease -> "%vaccination.ofType(Observation).component.value" "sct#67924001 Smallpox or sct#359814004 Mpox" #text/fhirpath
+* vaccine -> "%vaccination.ofType(Observation).component.code" "Always the row's product from ChEkmMpoxVaccineProduct: sct#1290624003 (smallpox) or sct#1293025000 (mpox, MVA-BN)" #text/fhirpath
