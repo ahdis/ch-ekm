@@ -4,7 +4,7 @@
 # The assembly logic is disease-agnostic in scripts/assemble-questionnaire.sh.
 #
 # Publishing to the Forms Server is opt-in: add --upload.
-# Assemble every root at once with scripts/assemble.sh (or ./assemble.sh from the repo root).
+# Assemble every root at once with scripts/assemble.sh.
 #
 # Usage:  ./scripts/assemble-hepatitisc.sh [--upload]
 set -euo pipefail

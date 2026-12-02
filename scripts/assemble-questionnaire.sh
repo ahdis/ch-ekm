@@ -34,8 +34,7 @@
 #   PREVIEW_LANG=fr-CH ./scripts/assemble-questionnaire.sh ChEkmQuestionnaireMpox
 #   EKM_FHIR_BASE=http://localhost:8080/fhir ./scripts/assemble-questionnaire.sh ChEkmQuestionnaireMpox --upload
 #
-# Assemble every root at once with scripts/assemble.sh (also reachable as ./assemble.sh from the
-# repo root), which runs `sushi .` once and then calls this script with --no-sushi per root.
+# Assemble every root at once with scripts/assemble.sh, which runs `sushi .` once and then calls this script with --no-sushi per root.
 #
 set -euo pipefail
 
@@ -44,7 +43,7 @@ cd "$(dirname "$0")/.."
 
 # --upload opts in to step 4 (publishing to the Forms Server); it is off by default so a plain
 # run never touches a live server. --no-upload is still accepted (now a no-op) so older command
-# lines and docs keep working. --no-sushi skips the `sushi .` refresh, for callers (./assemble.sh)
+# lines and docs keep working. --no-sushi skips the `sushi .` refresh, for callers (scripts/assemble.sh)
 # that already ran it once for a batch. Everything else is positional.
 UPLOAD=0
 RUN_SUSHI=1

@@ -6,6 +6,13 @@ The extension http://hl7.org/fhir/StructureDefinition/regex|%
 The repeating element has a pattern. The pattern will apply to all the repeats (this has not been clear to all users)
 None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|%
 
+# The questionnaire tooling ($assemble / $populate / $extract runners, language previews, overview
+# SVGs) lives in scripts/ on purpose; the IG Publisher never runs it. The pattern requires the list to
+# START with scripts/, so a script or program in any other folder still raises the warning. (A % works
+# only at the start and/or end of a line - "ends with" / "starts with" / "contains" - not in the middle,
+# hence no wildcard for the number of scripts.)
+%scripts or programs in sub-folders: scripts/%
+
 # The "Labor: Probe" sample extracts into TWO mutually exclusive ChEkmSpecimen template instances -
 # ExtractedLabSpecimenDated and ...Undated - because ch-ekm-dateTime ("at least YYYY-MM-DD") runs on a
 # valueless collection.collectedDateTime and a single template cannot be both answered and absent

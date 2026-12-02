@@ -14,7 +14,7 @@
 // ChEkmDocumentMpoxTemplate.fsh).
 //
 // NOT A FORM ANYONE FILLS IN. No launch context, no extraction template, no tabs, and therefore
-// not uploaded to the Forms Server by `assemble.sh --upload`.
+// not uploaded to the Forms Server by `scripts/assemble.sh --upload`.
 
 Instance: ChEkmQuestionnaireMpoxDiseaseSpecific
 InstanceOf: Questionnaire

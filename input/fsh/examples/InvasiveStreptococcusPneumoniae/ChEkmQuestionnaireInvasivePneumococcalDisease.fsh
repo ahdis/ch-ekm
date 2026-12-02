@@ -1,7 +1,7 @@
 // Modular ROOT questionnaire for the invasive pneumococcal disease clinical findings report.
 //
 // Built from the SAME disease-agnostic sub-questionnaires Gonorrhoea, Mpox and Hepatitis C assemble
-// (input/fsh/questionnnaire/), so `sushi . && ./assemble.sh` picks it up automatically: the root is
+// (input/fsh/questionnnaire/), so `./scripts/assemble.sh` picks it up automatically: the root is
 // discovered by its `assemble-expectation = assemble-root` extension, no script edit needed.
 //
 // STARTER SCOPE, exactly like the Hepatitis C root. Only the sections whose questions already exist

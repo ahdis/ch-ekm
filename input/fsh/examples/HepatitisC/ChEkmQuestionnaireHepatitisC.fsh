@@ -1,7 +1,7 @@
 // Modular ROOT questionnaire for the Hepatitis C clinical findings report.
 //
 // Built from the SAME disease-agnostic sub-questionnaires Mpox and Gonorrhoea assemble
-// (input/fsh/questionnnaire/), so `sushi . && ./assemble.sh` picks it up automatically: the root is
+// (input/fsh/questionnnaire/), so `./scripts/assemble.sh` picks it up automatically: the root is
 // discovered by its `assemble-expectation = assemble-root` extension, no script edit needed.
 //
 // STARTER SCOPE. Only the sections whose questions already exist as reusable modules AND whose

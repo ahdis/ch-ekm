@@ -16,7 +16,7 @@
 # Everything is local by default. Publishing to the Forms Server
 # (https://smartforms.ahdis.ch/api/fhir) is opt-in with --upload.
 #
-# Usage (./assemble.sh in the repo root is a thin wrapper around this script):
+# Usage:
 #   ./scripts/assemble.sh                     # assemble every root, no upload
 #   ./scripts/assemble.sh --upload            # ... and publish each FORM's language previews to the
 #                                             #     Forms Server (not the assembled one); a root

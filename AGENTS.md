@@ -17,7 +17,9 @@ per disease (Gonorrhoea, Hepatitis C, Invasive Streptococcus Pneumoniae, …).
 - FHIR version: **4.0.1** · status `draft` · version `0.0.1`
 - Dependencies: `ch.fhir.ig.ch-core 6.0.0`, `ch.fhir.ig.ch-term 3.4.x`, `ch.fhir.ig.ch-elm 1.15.x`
   (+ `ch.fhir.ig.ch-lab-report 2.0.0`, declared only so SUSHI sees `ch-elm-patient`'s parent),
-  `hl7.fhir.uv.sdc 4.0.0`. CH Core stays on 6.0.0 because CH ELM builds on it — revisit for all
+  `hl7.fhir.uv.sdc 4.0.0`, and TEMPORARILY `hl7.fhir.uv.tools.r4 1.3.1` (IG Publisher 3.0.8 adds a
+  `path-image-source` parameter its bundled tools 1.3.0 does not know; remove once the Publisher ships
+  1.3.1+, see TODO.md). CH Core stays on 6.0.0 because CH ELM builds on it — revisit for all
   IGs together once CH Core 7.0.0 is published (7.0.0-ballot next to CH ELM's 6.0.0 put every
   `ch-core-*` profile into the package graph twice).
 - CI build: https://build.fhir.org/ig/ahdis/ch-ekm/branches/master/index.html
