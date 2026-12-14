@@ -189,10 +189,11 @@ Description: "Modular root questionnaire for the Hepatitis C clinical findings r
 //     (Gonorrhoea dropped it as already in the lab report; Mpox asks it, issue #42).
 //
 //  5. DOKUMENTIERTE SEROKONVERSION — "ja, zuletzt negative Serologie anti-HCV vor der Diagnose am:
-//     __ / nein / unbekannt". ChEkmComposition already has the slot
-//     (`section[laboratory].entry[seroconversion]`, an unprofiled Observation), but no profile, no
-//     model element and no question exist. Needs the same yes/no/unknown treatment decision as the
-//     Impfstatus rows (issue #29): is "nein"/"unbekannt" an Observation value or no resource at all?
+//     __ / nein / unbekannt". Since Chikungunya (#53) the slot `section[laboratory].entry[seroconversion]`
+//     is profiled (ChEkmObservationSeroconversion: value yes / no / unknown, "unknown" a value), and
+//     the shared module ChEkmQuestionnaireLaboratorySeroconversion + RuleSetSeroconversion.fsh ask and
+//     extract the ja / nein half. Still missing for Hepatitis C: "unbekannt" as an answer option and the
+//     date of the last negative serology, which neither the profile nor the module carries yet.
 //     NASURE: EPI: must stay, with the date (needed to classify cases as acute); P&P: may move
 //     under Krankheitsverlauf.
 //

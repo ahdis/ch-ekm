@@ -40,7 +40,7 @@ This IG uses **two parallel representations** of the report content:
 | `input/fsh/profiles/` | Resource profiles, extensions, invariants |
 | `input/fsh/logical/` | Form logical models (one element per form item) + `Mapping` to profiles |
 | `input/fsh/terminology/` | `CodeSystem`s and `ValueSet`s (+ a `ConceptMap`) |
-| `input/fsh/examples/` | Instance examples, grouped by organism (`Gonorrhoea/`, `HepatitisC/`, `InvasiveStreptococcusPneumoniae/`, `Mpox/`) and shared Patient/Practitioner/Organization examples; the per-disease questionnaire roots and `$extract` templates live here too |
+| `input/fsh/examples/` | Instance examples, grouped by organism (`Chikungunya/`, `Gonorrhoea/`, `HepatitisC/`, `InvasiveStreptococcusPneumoniae/`, `Mpox/`) and shared Patient/Practitioner/Organization examples; the per-disease questionnaire roots and `$extract` templates live here too |
 | `input/fsh/questionnnaire/` | Disease-agnostic SDC sub-questionnaires + `RuleSets.fsh`; `extract/` holds the reusable `$extract` rule sets |
 | `input/fsh/ALIAS.fsh` | All FSH aliases (code systems, extensions, value sets) |
 | `input/pagecontent/` | Narrative IG pages (`index`, `api`, `usecase`, `guidance`, `profiles`, `terminology`, `examples`, `changelog`, `extensions`) |
@@ -59,11 +59,15 @@ This IG uses **two parallel representations** of the report content:
   `category = sct#423876004 "Clinical report"`, `type = sct#722143004 "Infectious disease
   diagnostic study note"`. Author is a `ChEkmPractitionerRole` (treating physician *or*
   broker). Sliced `section`: `diagnosis` (1..1), `laboratory`, `medication`, `immunization`,
-  `risk-factors`, `social-history`, `cause-death`. There is
+  `risk-factors`, `social-history`, `cause-death`, `past-illness`. There is
   deliberately **no** `hospitalization` section — the hospitalisation is `Composition.encounter`
   → `ChEkmEncounter` and nothing else.
   - `section[diagnosis]` → `ChEkmCondition` (+ optional `QuestionnaireResponse`)
-  - `section[laboratory]` → `ChEkmServiceRequest` (+ optional seroconversion Observation)
+  - `section[laboratory]` → `ChEkmServiceRequest` (+ optional `ChEkmObservationSeroconversion`)
+  - `section[past-illness]` (LOINC 11348-0, issue #53) → `ChEkmConditionPreviousIllness`, one per
+    previous illness reported ("Vorangegangene Erkrankung(en)" of the vector-borne forms); `code` the
+    illness (`ChEkmPreviousIllness`, extensible), `onsetDateTime` the year when given. Only "ja" is
+    asked, so there is no "no"/"unknown" shape: an unticked illness produces nothing.
   - `section[social-history]` → `ChEkmExposure` (+ optional `ChEkmObservationTransgenderStatus`)
 
 ### Clinical content
@@ -136,6 +140,12 @@ This IG uses **two parallel representations** of the report content:
     "which vaccination?" identically. The two Observation template instances are static apart from
     `method` (the source of information).
 
+- **`ChEkmObservationSeroconversion`** (← `Observation`, issue #53) — "Dokumentierte Serokonversion".
+  `code = sct#1290194006` "Seroconversion (finding)", `valueCodeableConcept` from `ChEkmYesNoUnknown`
+  (required; "unknown" a value, `dataAbsentReason 0..0`). Referenced from
+  `section[laboratory].entry[seroconversion]`. The Chikungunya form asks ja / nein only (`ChEkmYesNo`);
+  the Hepatitis C variant (+ unbekannt, + date of the last negative serology) is still open.
+
 - **`ChEkmObservationTransgenderStatus`** (← `Observation`) — the "Nein" answer of the form question
   "trans Person" (issue #35). `code = sct#1384187000` "Identifies as transgender" (the parent of both
   trans concepts), `valueCodeableConcept` fixed to `373067005` "No", `dataAbsentReason 0..0`. The two
@@ -183,6 +193,11 @@ its single row: `ChEkmImmunizationInvasivePneumococcalDisease` /
 `ChEkmObservationVaccinationStatusInvasivePneumococcal`, with
 `ChEkmInvasivePneumococcalDiseaseImmunizationTargetDisease` (`sct#16814004`) and
 `ChEkmInvasivePneumococcalDiseaseVaccineProduct` (`sct#836398006`).
+Chikungunya (`profiles/ChEkmChikungunya.fsh`, issue #53) does the same for its five rows:
+`ChEkmImmunizationChikungunya` / `ChEkmObservationVaccinationStatusChikungunya`, bound to the GROUP
+value sets `ChEkmVectorBorneImmunizationTargetDisease` (Chikungunya, Dengue, FSME, Gelbfieber,
+Japanische Enzephalitis) and `ChEkmVectorBorneVaccineProduct` — a later vector-borne disease that asks
+the same rows reuses them for its own profiles.
 
 ### Storing an extracted report
 - **`ChEkmDocumentReference`** (← `CHCoreDocumentReference`) — indexes a stored document Bundle and
@@ -238,6 +253,10 @@ and one element per form item, plus a `Mapping` to the corresponding profile.
   is mandatory (here: the name alone).
 - **`ChEkmLabSpecimenForm`** → `ChEkmSpecimen` (the sample: Entnahmedatum + Material), reached from
   `ChEkmServiceRequest.specimen`. Its own model because only some organisms' forms ask for it.
+- **`ChEkmLabSeroconversionForm`** (in `ChEkmLabForm.fsh`) → `ChEkmObservationSeroconversion`
+  ("Dokumentierte Serokonversion" ja / nein).
+- **`ChEkmPreviousIllnessForm`** → `ChEkmConditionPreviousIllness`: ONE row of "Vorangegangene
+  Erkrankung(en)" (the illness, "ja", the year); a disease instantiates it once per illness it asks.
 - **`CHEkmGonorrhoeaForm`** — the disease-level aggregate: `person`, `exposure`,
   `manifestation`, `treatingPhysician`, each refining the generic form models for
   Gonorrhoea (e.g. `surnameInitial 1..1`, `surname 0..0`; adds the Gonorrhoea
@@ -258,6 +277,11 @@ and one element per form item, plus a `Mapping` to the corresponding profile.
   `ChEkmHospitalisationForm`, `ChEkmDeathForm`, `ChEkmExposureForm` and treating-physician models.
   `ChEkmHepatitisCExposureForm` (a copy of the Gonorrhoea "Wie" block) is NOT in the aggregate — the
   Hepatitis C "Wie" is still open (TODO.md).
+- **`ChEkmChikungunyaForm`** — the disease-level aggregate: its own `person` (full name, no gender
+  identity), `manifestation` and five-row `immunization`, `laboratory` (`ChEkmLabForm`,
+  `ChEkmLabSpecimenForm`, `ChEkmLabSeroconversionForm`), `course` (hospitalisation, death), six
+  `previousIllness` rows (`ChEkmPreviousIllnessForm`), the generic `ChEkmExposureForm` and the
+  treating-physician models.
 
 These logical models are the **master** for building the SDC Questionnaires — see
 [forms-summary.md](forms-summary.md).
@@ -282,7 +306,10 @@ These logical models are the **master** for building the SDC Questionnaires — 
   `ChEkmServiceRequestReason`, `ChEkmOtherNoneUnknown`,
   `ChEkmHepatitisCCourseOfDisease`, `ChEkmYesNoUnknown`, `ChEkmHospitalisationReasonChoice`,
   `ChEkmCauseOfDeathChoice`, `ChEkmMpoxImmunizationTargetDisease`,
-  `ChEkmVaccinationStatusNoUnknown`, `ChEkmMpoxVaccineProduct`, `ChEkmImmunizationInformationSource`
+  `ChEkmVaccinationStatusNoUnknown`, `ChEkmMpoxVaccineProduct`, `ChEkmChikungunyaManifestation`,
+  `ChEkmYesNo` (the seroconversion answers), `ChEkmVectorBorneImmunizationTargetDisease`,
+  `ChEkmVectorBorneVaccineProduct`, `ChEkmPreviousIllness` (the six illnesses of the vector-borne
+  forms), `ChEkmImmunizationInformationSource`
   (HL7 `immunization-origin` `#record` / `#recall`, #49; its de/fr/it labels come from the supplement
   `ChEkmImmunizationOriginLanguageSupplement`). The vaccine brand list and the
   target disease list are NOT redefined here — `ChEkmImmunization` reuses the CH VACD value sets that
@@ -408,18 +435,20 @@ sushi .                                    # FSH -> fsh-generated/
 ./scripts/populate-mpox.sh                 # $populate, incl. the `encounter` launch context
 ./scripts/populate-hepatitisc.sh           # $populate, same three launch contexts as Mpox
 ./scripts/populate-invasivepneumococcaldisease.sh  # $populate, same three launch contexts
+./scripts/populate-chikungunya.sh          # $populate, same three launch contexts
 ./scripts/extract-gonorrhoea.sh            # $extract   -> input/resources/Bundle-ChEkmDocument…-extracted.json (document)
                                            #               + Bundle-ChEkmTransaction…-extracted.json (document + DocumentReference)
 ./scripts/extract-mpox.sh                  # $extract, incl. the conditional Encounter entry
 ./scripts/extract-hepatitisc.sh            # $extract, the CLOSED state of both conditional entries
 ./scripts/extract-invasivepneumococcaldisease.sh  # $extract, hospitalisation "nein" + death without a date
+./scripts/extract-chikungunya.sh           # $extract, + a second run for the CLOSED state of the new blocks
 ```
 
-Four organisms have a modular root today: **Gonorrhoea**, **Mpox**, **Hepatitis C** and **invasive
-pneumococcal disease**. `scripts/assemble.sh` discovers them by the
-`assemble-expectation = assemble-root` extension, so adding a fifth needs no script change.
+Five organisms have a modular root today: **Gonorrhoea**, **Mpox**, **Hepatitis C**, **invasive
+pneumococcal disease** and **Chikungunya**. `scripts/assemble.sh` discovers them by the
+`assemble-expectation = assemble-root` extension, so adding a sixth needs no script change.
 
-Two of them are **starters**: they assemble only the sections whose modules and target profiles
+Three of them are **starters**: they assemble only the sections whose modules and target profiles
 already exist, and everything the reporting form asks on top of that is listed, with the blocking
 decision for each, in an `OPEN QUESTIONS` block at the bottom of the root's FSH file and in TODO.md.
 - **Hepatitis C** (`examples/HepatitisC/ChEkmQuestionnaireHepatitisC.fsh`) — open: Serokonversion,
@@ -448,6 +477,17 @@ decision for each, in an `OPEN QUESTIONS` block at the bottom of the root's FSH 
   the other, one-resource-per-dose shape. Apart from that section it reuses every shared module
   unchanged. NB the naming: the folder is `InvasiveStreptococcusPneumoniae/`, the profiles and
   instances in it are `…InvasivePneumococcalDisease`.
+- **Chikungunya** (`examples/Chikungunya/ChEkmQuestionnaireChikungunya.fsh`, issue #53) — the first
+  form of the **vector-borne group** (Dengue, Zika, West Nile, … share its skeleton). Full name, no
+  gender identity, base `ChEkmExposure` (Wo / Wann, no "Wie"), Labor + Probe + Serokonversion, Verlauf.
+  Two blocks are shared by the whole group rather than per disease:
+  `ChEkmQuestionnairePreviousIllnessVectorBorne` ("Vorangegangene Erkrankung(en)", six fixed rows
+  "ja" + Jahr, `RuleSetQrPreviousIllnessRow`; each ticked row -> one `ChEkmConditionPreviousIllness`
+  in `section[past-illness]`, extraction `RuleSetPreviousIllness.fsh`) and
+  `ChEkmQuestionnaireImmunizationVectorBorne` (five Impfstatus rows; extraction
+  `RuleSetImmunizationEntriesVectorBorne` / `…SectionVectorBorne`, the 4 x 5 instances declared in the
+  disease template, typed by its own profiles). Open: manifestation codes, Keine/Unbekannt (#38),
+  how much of the Labor block, which Impfstatus rows (#51), Exposition (#37, #39).
 
 Sub-questionnaires are disease-agnostic and live in `input/fsh/questionnnaire/`; the per-disease
 root (`input/fsh/examples/<Organism>/ChEkmQuestionnaire<Organism>.fsh`) assembles the ones its form
@@ -456,25 +496,28 @@ sub-questionnaire, so the reuse lives in the FSH rule sets `RuleSetQrImmunizatio
 `RuleSetImmunizationRow` (extraction), each inserted once per vaccination type by a per-disease child
 (`examples/Mpox/ChEkmQuestionnaireImmunizationMpox.fsh` — two rows;
 `examples/InvasiveStreptococcusPneumoniae/ChEkmQuestionnaireImmunizationInvasivePneumococcalDisease.fsh`
-— one). Fixed rows, not a repeating group — see forms-summary.md §8 for why variable cardinality
+— one; `questionnnaire/ChEkmQuestionnaireImmunizationVectorBorne.fsh` — five, shared by the
+vector-borne forms). Fixed rows, not a repeating group — see forms-summary.md §8 for why variable cardinality
 breaks the single-Bundle-template extraction. **One row = one resource carrying the TOTAL dose
 count**, never one resource per dose.
 The **"Labor"** section (`RuleSetQrLaboratory` -> `ChEkmQuestionnaireLaboratory`) is a LEVEL-2
 section (tab) of its own, inserted right after the Diagnose section (issue #42; it used to be nested
 inside Diagnose). The rule set creates the `laboratory` group in the root and the module has no
 wrapping group, so its nine items land directly in that tab; the group's linkId `laboratory` is read
-by the lab address extraction. Hepatitis C, Mpox and invasive pneumococcal disease assemble it,
-Gonorrhoea does not. Its OPT-IN companion
+by the lab address extraction. Hepatitis C, Mpox, invasive pneumococcal disease and Chikungunya
+assemble it, Gonorrhoea does not. Its OPT-IN companion
 `RuleSetQrLaboratorySpecimen` -> `ChEkmQuestionnaireLaboratorySpecimen` adds the two sample questions
 (Entnahmedatum + Material -> `ChEkmSpecimen`) as a "Probe" sub-group of the Labor tab, and is
-assembled by invasive pneumococcal disease only:
+assembled by invasive pneumococcal disease and Chikungunya. A third opt-in,
+`RuleSetQrLaboratorySeroconversion` -> `ChEkmQuestionnaireLaboratorySeroconversion`, adds
+"Dokumentierte Serokonversion" as the last item of the tab (Chikungunya):
 `$assemble` cannot include a child conditionally, so a form that asks more says so with one more
 insert rather than by branching inside a shared module. **"Andere" in a manifestation list always comes with a free text** (issue #40): the form inserts
-`RuleSetQrManifestationOther` right after its `manifestation` item (Mpox and invasive pneumococcal
-disease today), an item enabled while "Andere" (`sct#74964007`) is ticked; the shared
+`RuleSetQrManifestationOther` right after its `manifestation` item (Mpox, invasive pneumococcal
+disease and Chikungunya today), an item enabled while "Andere" (`sct#74964007`) is ticked; the shared
 `RuleSetEvidenceManifestation` writes the text into `code.text` of the evidence coded "Other". The
 text needs that code: a text-only `evidence.code` fails the required binding.
-Mpox, Hepatitis C and invasive pneumococcal disease
+Mpox, Hepatitis C, invasive pneumococcal disease and Chikungunya
 have the **"Verlauf"** section (`RuleSetQrGroupCourse` + `RuleSetQrHospitalisation` +
 `RuleSetQrDeath`); Gonorrhoea has none. That section is also the only one needing a third launch context (`encounter`), which is why
 it is inserted separately (`RuleSetQrLaunchContextEncounter`) rather than from the shared header.

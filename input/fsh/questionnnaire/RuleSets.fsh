@@ -356,6 +356,13 @@ RuleSet: RuleSetQrLaboratory
 RuleSet: RuleSetQrLaboratorySpecimen
 * insert RuleSetQrLevel3SubQuestionnaire("laboratoryspecimengroup", "Laboratory: sample", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireLaboratorySpecimen")
 
+// "Dokumentierte Serokonversion" (issue #53) — a second OPT-IN companion of RuleSetQrLaboratory,
+// inserted after RuleSetQrLaboratorySpecimen by the roots whose form asks it (Chikungunya today).
+// The module is ONE item, so the question lands directly in the "Labor" tab, after "Probe".
+// Targets ChEkmObservationSeroconversion in Composition.section[laboratory].
+RuleSet: RuleSetQrLaboratorySeroconversion
+* insert RuleSetQrLevel3SubQuestionnaire("laboratoryseroconversion", "Laboratory: seroconversion", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireLaboratorySeroconversion")
+
 RuleSet: RuleSetQrGroupExposure
 * insert RuleSetQrLevel2Group("exposure", "Exposure details", "Angaben zur Exposition", "Données relatives à l'exposition", "Dati relativi all'esposizione")
 * insert RuleSetQrLevel2ShortText("Exposure", "Exposition", "Exposition", "Esposizione")
@@ -545,6 +552,13 @@ RuleSet: RuleSetQrGroupImmunizationMpox
 RuleSet: RuleSetQrGroupImmunizationInvasivePneumococcalDisease
 * insert RuleSetQrLevel2SubQuestionnaire("immunization", "Immunisation status", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireImmunizationInvasivePneumococcalDisease")
 
+// The same placeholder for the VECTOR-BORNE forms (issue #53), whose Impfstatus section has the same
+// five rows on every page — hence one shared child (questionnnaire/ChEkmQuestionnaireImmunizationVectorBorne.fsh)
+// rather than one per disease. Assembled shape:
+//   chikungunya-form > immunization > immunizationChikungunya > immunizationStatusChikungunya …
+RuleSet: RuleSetQrGroupImmunizationVectorBorne
+* insert RuleSetQrLevel2SubQuestionnaire("immunization", "Immunisation status", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireImmunizationVectorBorne")
+
 // "Krankheitsverlauf" for Hepatitis C — a LEVEL-3 child of the "Diagnose und Manifestation"
 // section, inserted after RuleSetQrManifestationBeginUnknown, as the last item of that section. Disease-
 // SPECIFIC (the answer list is ChEkmHepatitisCCourseOfDisease), hence the name and the child living
@@ -572,3 +586,44 @@ RuleSet: RuleSetQrOccupationalActivityMpox
 // resource — see ChEkmQuestionnaireMpoxCloseContact.fsh.
 RuleSet: RuleSetQrCloseContactMpox
 * insert RuleSetQrLevel3SubQuestionnaire("closecontact", "Close contact after the onset of the manifestation", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireMpoxCloseContact")
+
+// =================================================================================================
+// "Vorangegangene Erkrankung(en)" (issue #53) — ONE ROW of the previous-illness block, parameterised
+// by illness, the Impfstatus row pattern again (RuleSetQrImmunizationRow): a module inserts it once
+// per illness its form asks about (ChEkmQuestionnairePreviousIllnessVectorBorne: six).
+//
+// The form row is "Dengue-Fieber: ☐ ja, Jahr: ____":
+//   previousIllnessStatus{suffix}  boolean check box "ja"   -> a ChEkmConditionPreviousIllness exists
+//   previousIllnessYear{suffix}    integer, the year        -> Condition.onsetDateTime (YYYY)
+// No "nein" / "unbekannt": a row that is not ticked is not reported. The year is enabled only while
+// "ja" is ticked, so an answered year implies the illness; the extraction relies on that.
+//
+// {code} is the illness (SNOMED CT), carried as the row group's `code` — it identifies the row, the
+// way the target disease identifies a vaccination row, and the question table
+// (scripts/generate-question-table.py) binds %targetDisease with it for %previousIllness.
+// {suffix} is appended to the linkIds so the rows can share one questionnaire; a bare word.
+RuleSet: RuleSetQrPreviousIllnessRow(suffix, code, text, text-de-CH, text-fr-CH, text-it-CH)
+* item[=].item[+].linkId = "previousIllness{suffix}"
+* insert RuleSetQrLevel2Text({text}, {text-de-CH}, {text-fr-CH}, {text-it-CH})
+* item[=].item[=].type = #group
+* item[=].item[=].code = $sct#{code}
+* item[=].item[=].item[+].linkId = "previousIllnessStatus{suffix}"
+* item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness"
+* insert RuleSetQrLevel3Text("Yes", "Ja", "Oui", "Sì")
+* item[=].item[=].item[=].type = #boolean
+* item[=].item[=].item[+].linkId = "previousIllnessYear{suffix}"
+* item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year"
+* insert RuleSetQrLevel3Text("Year", "Jahr", "Année", "Anno")
+* item[=].item[=].item[=].type = #integer
+* item[=].item[=].item[=].extension[+].url = $minValue
+* item[=].item[=].item[=].extension[=].valueInteger = 1900
+* item[=].item[=].item[=].enableWhen[+].question = "previousIllnessStatus{suffix}"
+* item[=].item[=].item[=].enableWhen[=].operator = #=
+* item[=].item[=].item[=].enableWhen[=].answerBoolean = true
+
+// The previous-illness tab of the vector-borne forms: a LEVEL-2 placeholder, like the Impfstatus
+// one — the child's own root group becomes the tab, which is why its tab label (shortText) sits on
+// the child. Assembled shape:
+//   chikungunya-form > previousIllness > previousIllnessDengue > previousIllnessStatusDengue …
+RuleSet: RuleSetQrGroupPreviousIllnessVectorBorne
+* insert RuleSetQrLevel2SubQuestionnaire("previousIllness", "Previous illnesses", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnairePreviousIllnessVectorBorne")

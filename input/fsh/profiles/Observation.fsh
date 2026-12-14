@@ -246,3 +246,31 @@ Description: "This CH EKM base profile constrains the Observation resource for t
 * valueCodeableConcept ^short = "Always sct#373067005 'No' - 'trans man' / 'trans woman' are Patient.extension[genderIdentity]"
 * dataAbsentReason 0..0
 * dataAbsentReason ^short = "Not used: an unanswered question produces no Observation at all"
+
+
+// "Dokumentierte Serokonversion" (issue #53): whether a seroconversion is documented, i.e. a
+// negative serology followed by a positive one. Referenced from Composition.section[laboratory]
+// .entry[seroconversion]. Same answer-as-value shape as ChEkmObservationTransgenderStatus: the
+// finding is the code, the answer the value, and an unanswered question produces no Observation.
+//   code   sct#1290194006 "Seroconversion (finding)"
+//   value  yes / no - and "unknown" as a value, for the Hepatitis C form, which offers it
+//          (ChEkmYesNoUnknown; the Chikungunya form item is bound to ChEkmYesNo)
+// The Hepatitis C form also asks the date of the last negative serology; that is not modelled yet
+// (ChEkmQuestionnaireHepatitisC, OPEN QUESTIONS #5).
+Profile: ChEkmObservationSeroconversion
+Parent: Observation
+Id: ch-ekm-observation-seroconversion
+Title: "CH EKM Observation: Documented seroconversion"
+Description: "This CH EKM profile constrains the Observation resource for the answer to the reporting form question 'Documented seroconversion' (German form: 'Dokumentierte Serokonversion'). Referenced from Composition.section[laboratory]."
+* . ^short = "CH EKM Observation: documented seroconversion"
+* status = #final
+* code = $sct#1290194006 "Seroconversion (finding)"
+* subject 1..1
+* subject only Reference(ChEkmPatient)
+* value[x] 1..1
+* value[x] only CodeableConcept
+* valueCodeableConcept from ChEkmYesNoUnknown (required)
+* valueCodeableConcept MS
+* valueCodeableConcept ^short = "The answer: yes / no (/ unknown)"
+* dataAbsentReason 0..0
+* dataAbsentReason ^short = "Not used: an unanswered question produces no Observation at all"

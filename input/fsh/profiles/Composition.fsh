@@ -41,7 +41,8 @@ Description: "This CH EKM base profile constrains the Composition resource for t
     immunization 0..1 and
     risk-factors 0..1 and
     social-history 0..1 and
-    cause-death 0..1 
+    cause-death 0..1 and
+    past-illness 0..1
 
 // "Diagnosis"
 * section[diagnosis].code = $loinc#29308-4
@@ -64,7 +65,9 @@ Description: "This CH EKM base profile constrains the Composition resource for t
     lab-order 1..1 and
     seroconversion 0..1
 * section[laboratory].entry[lab-order] only Reference(ChEkmServiceRequest)
-* section[laboratory].entry[seroconversion] only Reference(Observation)
+// "Dokumentierte Serokonversion" (issue #53): asked by Chikungunya (ja / nein) and, with a date and
+// "unknown", by Hepatitis C. Unanswered produces no entry.
+* section[laboratory].entry[seroconversion] only Reference(ChEkmObservationSeroconversion)
 
 // NB: there is deliberately NO section[hospitalization] (LOINC 46240-8). A section holding the one
 // Encounter that `Composition.encounter` already references states the same fact twice; the
@@ -126,3 +129,11 @@ Description: "This CH EKM base profile constrains the Composition resource for t
 * section[cause-death].code = $loinc#79378-6 
 * section[cause-death].entry 1..1
 * section[cause-death].entry only Reference(ChEkmObservationCauseOfDeath)
+
+// "History of Past illness Narrative" - the "Vorangegangene Erkrankung(en)" block (issue #53): the
+// previous illnesses the form asks about, each ticked "ja" with an optional year. ONE entry per
+// ticked illness; an illness not ticked produces nothing, so the section is present only when at
+// least one was. Same section code CH IPS uses for its past-illness section.
+* section[past-illness].code = $loinc#11348-0
+* section[past-illness].entry 1..*
+* section[past-illness].entry only Reference(ChEkmConditionPreviousIllness)

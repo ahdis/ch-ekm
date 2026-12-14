@@ -168,7 +168,7 @@ def relationships():
     o.append(t(32, rowE + 17, "Every clinical resource also references the Patient (subject 1..1, Immunization.patient 1..1);", 8.5))
     o.append(t(32, rowE + 29, "those arrows are left out for readability.", 8.5))
     o.append(t(32, rowE + 44, "Broker scenario: author is the broker, Condition.recorder the treating physician's PractitionerRole.", 8.5))
-    o.append(t(32, rowE + 56, "Not shown: the medication and risk-factors sections and the seroconversion Observation.", 8.5))
+    o.append(t(32, rowE + 56, "Not shown: the medication, risk-factors and past-illness sections; the seroconversion Observation.", 8.5))
 
     o.append(t(450, 545, "Base profiles shown · each disease derives its own Document, Composition, Condition, Exposure, …"
                " (e.g. ChEkmConditionGonorrhoea)", 9, anchor="middle"))
@@ -202,11 +202,11 @@ def entry_bar(x, y, w, rtype, profile, dashed=False, h=22):
 
 
 def bundle():
-    o = [HEAD.format(h=570, title="CH EKM FHIR Document: schematic overview of the Bundle")]
+    o = [HEAD.format(h=642, title="CH EKM FHIR Document: schematic overview of the Bundle")]
     o.append(t(450, 28, "Schematic overview of a CH EKM FHIR Document", 18, TITLE, "middle", "bold"))
 
     o.append(comment("Bundle, with a folded corner"))
-    x0, y0, x1, y1 = 20, 44, 880, 540
+    x0, y0, x1, y1 = 20, 44, 880, 612
     o.append(f'  <path d="M{x0 + 8},{y0} H{x1 - 24} L{x1},{y0 + 24} V{y1 - 8} Q{x1},{y1} {x1 - 8},{y1} H{x0 + 8} Q{x0},{y1} {x0},{y1 - 8} V{y0 + 8} Q{x0},{y0} {x0 + 8},{y0} Z" fill="{PALE}" stroke="{DARK}" stroke-width="1.5" filter="url(#sh)"/>')
     o.append(f'  <path d="M{x1 - 24},{y0} V{y0 + 24} H{x1} Z" fill="{LINE}" stroke="{DARK}" stroke-width="1.5" stroke-linejoin="round"/>')
     o.append(f'  <text x="36" y="68" font-size="15" fill="{DARK}"><tspan font-weight="bold">Bundle:</tspan> CH EKM Document</text>')
@@ -214,7 +214,7 @@ def bundle():
     o.append(t(36, 86, "type = document · identifier, timestamp · the Composition comes first, followed by every resource it references", 9, TEXT))
 
     o.append(comment("entry: Composition"))
-    cx, cy, cw, ch = 36, 100, 470, 426
+    cx, cy, cw, ch = 36, 100, 470, 498
     o.append(f'  <rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="6" fill="{BLUE}" filter="url(#sh)"/>')
     o.append(f'  <text x="{cx + 14}" y="{cy + 22}" font-size="13" fill="#ffffff"><tspan font-weight="bold">entry:</tspan> <tspan font-weight="bold">Composition</tspan></text>')
     o.append(t(cx + cw - 14, cy + 22, "ChEkmComposition<Disease>", 8.5, LIGHT, "end", italic=True))
@@ -230,10 +230,11 @@ def bundle():
 
     sections = [
         ("diagnosis", "1..1", ["Condition (Reference)", "QuestionnaireResponse (Reference), if any"]),
-        ("laboratory", "0..1", ["ServiceRequest (Reference) → specimen, performer"]),
+        ("laboratory", "0..1", ["ServiceRequest (Reference) → specimen, performer", "Observation (Reference), seroconversion, if asked"]),
         ("immunization", "0..1", ["Immunization (yes) | Observation (no / unknown), one per answered row"]),
         ("social-history", "0..1", ["Observation (Reference), exposure", "Observation (Reference), trans person: no"]),
         ("cause-death", "0..1", ["Observation (Reference), cause of death"]),
+        ("past-illness", "0..1", ["Condition (Reference), one per previous illness reported"]),
     ]
     y += 4
     for name, card, entries in sections:
@@ -264,6 +265,8 @@ def bundle():
         ("Observation", "ChEkmExposure<Disease>", True),
         ("Observation", "ChEkmObservationTransgenderStatus", True),
         ("Observation", "ChEkmObservationCauseOfDeath", True),
+        ("Observation", "ChEkmObservationSeroconversion", True),
+        ("Condition", "ChEkmConditionPreviousIllness", True),
         ("…", "", True),
     ]
     y = 100
@@ -271,7 +274,7 @@ def bundle():
         o.append(entry_bar(ex, y, ew, rtype, prof, dashed))
         y += 26
 
-    o.append(t(450, 558, "Solid: in every document · dashed: only when the form's answers produce it · "
+    o.append(t(450, 630, "Solid: in every document · dashed: only when the form's answers produce it · "
                "<Disease>: the disease profile, e.g. ChEkmConditionGonorrhoea", 9, anchor="middle"))
     o.append("</svg>\n")
     return "\n".join(o)

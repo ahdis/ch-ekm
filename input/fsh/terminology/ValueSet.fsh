@@ -387,3 +387,89 @@ Description: "This CH EKM value set contains the answers to the 'Source of infor
 
 * $immunization-origin#record "Written Record"
 * $immunization-origin#recall "Parent/Guardian/Patient Recall"
+
+// Chikungunya manifestations (issue #53), in the order of the reporting form. "Andere" comes with
+// the free text "Andere Manifestationen" (RuleSetQrManifestationOther, issue #40). "Keine" and
+// "Unbekannt" are NOT offered, as for Mpox and Hepatitis C: the item repeats, and mixing findings
+// with "none" / "unknown" in one check-box list makes "Fieber + keine" tickable (issue #38).
+// Two codes to confirm (#53): 35678005 is the polyarthralgia "Pain of multiple joints" while the
+// form label says "Polyarthritis", and 131148009 "Bleeding" is broad for "hämorrhagische Zeichen".
+ValueSet: ChEkmChikungunyaManifestation
+Title: "CH EKM Chikungunya Manifestation"
+Description: "This CH EKM value set includes the codes for the manifestation of Chikungunya fever: fever, joint pain, muscle pain, rash, haemorrhagic signs, headache, and 'other' (the manifestation is then described as free text in Condition.evidence.code.text)."
+* ^status = #active
+* ^experimental = false
+
+* $sct#386661006 "Fever (finding)"                                            // Fieber
+* $sct#35678005  "Pain of multiple joints"                                    // Gelenkschmerzen (Polyarthritis)
+* $sct#68962001  "Myalgia (finding)"                                          // Muskelschmerzen
+* $sct#271807003 "Eruption"                                                   // Hautausschlag
+* $sct#131148009 "Bleeding"                                                   // hämorrhagische Zeichen
+* $sct#25064002  "Headache (finding)"                                         // Kopfschmerzen
+* $sct#74964007  "Other (qualifier value)"                                    // Andere -> free text "Andere Manifestationen"
+
+// Yes / No — the answers of a closed question that has no "unknown" on the form, such as
+// "Dokumentierte Serokonversion" (issue #53). The answer value set of the FORM item only: the
+// target element (ChEkmObservationSeroconversion.value) takes ChEkmYesNoUnknown, so a form that
+// does offer "unknown" (Hepatitis C) fits the same profile.
+ValueSet: ChEkmYesNo
+Title: "CH EKM Yes No"
+Description: "This CH EKM value set contains the SNOMED CT qualifiers Yes / No. It is the answer value set of the yes/no form items that do not offer 'unknown'."
+* ^status = #active
+* ^experimental = false
+
+* $sct#373066001 "Yes (qualifier value)"
+* $sct#373067005 "No (qualifier value)"
+
+// The vaccination types the VECTOR-BORNE reporting forms ask about (Immunization.protocolApplied
+// .targetDisease), issue #53. The pages of the vector-borne group (Chikungunya, Dengue, FSME,
+// Gelbfieber, Malaria, West-Nil, Zika, ...) all carry the same five Impfstatus rows, so the list is
+// shared by the group rather than owned by one disease; Chikungunya is the first to use it. All five
+// concepts are in the CH VACD target disease value set.
+ValueSet: ChEkmVectorBorneImmunizationTargetDisease
+Title: "CH EKM Vector-borne Immunization Target Disease"
+Description: "This CH EKM value set contains the vaccination types asked about on the reporting forms of the vector-borne diseases, identified by the disease they target: Chikungunya fever, dengue, tick-borne encephalitis, yellow fever and Japanese encephalitis."
+* ^status = #active
+* ^experimental = false
+
+* $sct#111864006 "Chikungunya fever (disorder)"
+* $sct#38362002  "Dengue (disorder)"
+* $sct#712986001 "Encephalitis caused by tick-borne encephalitis virus (disorder)"
+* $sct#16541001  "Yellow fever (disorder)"
+* $sct#52947006  "Japanese encephalitis virus disease (disorder)"
+
+// The SNOMED CT vaccine products of the five vector-borne rows, in the same order as the target
+// diseases above: ChEkmObservationVaccinationStatus.component.code of a "no" / "unknown" row, and
+// the ChEkmImmunization `vaccineCode` fallback of a "yes" row without a brand. The ANTIGEN-CONTAINING
+// concepts (the Mpox / pneumococcal shape), not the single-antigen or paediatric products: the
+// question does not ask which product was given, the brand does.
+ValueSet: ChEkmVectorBorneVaccineProduct
+Title: "CH EKM Vector-borne Vaccine Product"
+Description: "This CH EKM value set contains the SNOMED CT vaccine products of the five vaccination rows on the reporting forms of the vector-borne diseases: Chikungunya, dengue, tick-borne encephalitis, yellow fever and Japanese encephalitis vaccine."
+* ^status = #active
+* ^experimental = false
+
+* $sct#1345202008 "Chikungunya virus antigen only vaccine product"
+* $sct#840563003  "Dengue virus antigen-containing vaccine product"
+* $sct#836403007  "Tick-borne encephalitis virus antigen-containing vaccine product"
+* $sct#836385002  "Yellow fever virus antigen-containing vaccine product"
+* $sct#836378001  "Japanese encephalitis virus antigen-containing vaccine product"
+
+// "Vorangegangene Erkrankung(en)" (issue #53) — the previous illnesses a reporting form asks about,
+// each as "ja, Jahr". Today the six of the vector-borne forms; they are there because of serological
+// cross-reactivity (flaviviruses, and Hepatitis C as a known source of false positives). The
+// binding of ChEkmConditionPreviousIllness.code is EXTENSIBLE, so a later form with another list
+// adds its codes here. Dengue, Japanese encephalitis and tick-borne encephalitis are in the CH VACD
+// "illnesses undergone" value set as well; West Nile, Hepatitis C and Zika are not.
+ValueSet: ChEkmPreviousIllness
+Title: "CH EKM Previous Illness"
+Description: "This CH EKM value set contains the previous illnesses asked about on the reporting forms ('Vorangegangene Erkrankung(en)'): dengue, Japanese encephalitis, tick-borne encephalitis, West Nile virus disease, hepatitis C and Zika virus disease."
+* ^status = #active
+* ^experimental = false
+
+* $sct#38362002  "Dengue (disorder)"
+* $sct#52947006  "Japanese encephalitis virus disease (disorder)"
+* $sct#712986001 "Encephalitis caused by tick-borne encephalitis virus (disorder)"
+* $sct#417093003 "Disease caused by West Nile virus (disorder)"
+* $sct#50711007  "Viral hepatitis type C (disorder)"
+* $sct#3928002   "Zika virus disease (disorder)"

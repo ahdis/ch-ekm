@@ -438,3 +438,31 @@ Description: "CodeSystem supplement adding draft German, French and Italian (Swi
 * #373067005 ^designation[=].value = "Non"
 * #373067005 ^designation[+].language = #it-CH
 * #373067005 ^designation[=].value = "No"
+
+// Chikungunya manifestations (issue #53) — the three codes of ChEkmChikungunyaManifestation not yet
+// designated above (Fieber, Muskelschmerzen = Myalgie, Kopfschmerzen and Andere already are).
+// The labels are the reporting form's, so 35678005 keeps "(Polyarthritis)" although its SNOMED CT
+// term is the polyarthralgia "Pain of multiple joints" (to confirm, see #53).
+* #35678005 "Pain of multiple joints"
+* #35678005 ^designation[+].language = #de-CH
+* #35678005 ^designation[=].value = "Gelenkschmerzen (Polyarthritis)"
+* #35678005 ^designation[+].language = #fr-CH
+* #35678005 ^designation[=].value = "Douleurs articulaires (polyarthrite)"
+* #35678005 ^designation[+].language = #it-CH
+* #35678005 ^designation[=].value = "Dolori articolari (poliartrite)"
+
+* #271807003 "Eruption"
+* #271807003 ^designation[+].language = #de-CH
+* #271807003 ^designation[=].value = "Hautausschlag"
+* #271807003 ^designation[+].language = #fr-CH
+* #271807003 ^designation[=].value = "Éruption cutanée"
+* #271807003 ^designation[+].language = #it-CH
+* #271807003 ^designation[=].value = "Eruzione cutanea"
+
+* #131148009 "Bleeding"
+* #131148009 ^designation[+].language = #de-CH
+* #131148009 ^designation[=].value = "Hämorrhagische Zeichen"
+* #131148009 ^designation[+].language = #fr-CH
+* #131148009 ^designation[=].value = "Signes hémorragiques"
+* #131148009 ^designation[+].language = #it-CH
+* #131148009 ^designation[=].value = "Segni emorragici"

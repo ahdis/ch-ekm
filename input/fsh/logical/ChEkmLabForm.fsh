@@ -65,3 +65,25 @@ Title: "Lab Sample Form to CH EKM Specimen"
 * -> "%specimen" "Maps the sample questions to the ChEkmSpecimen profile, referenced from ChEkmServiceRequest.specimen" #text/fhirpath
 * collectionDate -> "%specimen.collection.collected.ofType(dateTime)" #text/fhirpath
 * material -> "%specimen.type" "Bound to the CH ELM specimen value set ch-elm-results-complete-spec" #text/fhirpath
+
+// "Dokumentierte Serokonversion" (issue #53) — asked in the Labor section, extracted into a
+// ChEkmObservationSeroconversion in Composition.section[laboratory]. Its own model, like the sample,
+// because only some organisms' forms ask it (Chikungunya ja / nein; Hepatitis C adds "unbekannt" and
+// a date, not modelled yet).
+Logical: ChEkmLabSeroconversionForm
+Parent: Base
+Title: "CH EKM Form: Laboratory - Seroconversion"
+Description: "Logical model for the seroconversion question of the form section 'Laboratory' (German form: 'Labor'): whether a seroconversion is documented. One element per form item."
+Characteristics: #can-be-target
+
+* seroconversion 0..1 CodeableConcept "Documented seroconversion (Dokumentierte Serokonversion): yes / no"
+* seroconversion from ChEkmYesNo (required)
+* seroconversion ^meaningWhenMissing = "Not reported: no seroconversion Observation."
+
+Mapping: LabSeroconversionFormToObservation
+Source: ChEkmLabSeroconversionForm
+Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-observation-seroconversion"
+Title: "Lab Seroconversion Form to CH EKM Observation Seroconversion"
+* -> "%seroconversion" "Maps the question to the ChEkmObservationSeroconversion profile in Composition.section[laboratory]" #text/fhirpath
+* seroconversion -> "%seroconversion.value" "The answer, sct#373066001 Yes or sct#373067005 No" #text/fhirpath
+* seroconversion -> "%seroconversion" "Not answered: no Observation" #text/fhirpath

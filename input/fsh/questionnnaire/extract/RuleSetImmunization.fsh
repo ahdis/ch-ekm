@@ -335,3 +335,47 @@ RuleSet: RuleSetImmunizationSectionInvasivePneumococcalDisease
 * section[=].title = "Immunization section"
 * section[=].code = $loinc#11369-6
 * insert RuleSetImmunizationSectionEntries(Pneumococcal)
+
+
+// The five rows of the VECTOR-BORNE forms (issue #53) - the extraction side of the shared
+// ChEkmQuestionnaireImmunizationVectorBorne. Each disease template declares the 4 x 5 instances
+// (ExtractedImmunization<Row>Dated / ...Undated, ExtractedVaccinationStatus<Row>No / ...Unknown,
+// typed by its own profiles) and inserts these two rule sets; the suffixes are the row suffixes of the
+// questionnaire module.
+RuleSet: RuleSetImmunizationEntriesVectorBorne
+* insert RuleSetImmunizationEntries(Chikungunya)
+* insert RuleSetImmunizationEntries(Dengue)
+* insert RuleSetImmunizationEntries(TickBorneEncephalitis)
+* insert RuleSetImmunizationEntries(YellowFever)
+* insert RuleSetImmunizationEntries(JapaneseEncephalitis)
+
+// Composition.section[immunization] for the vector-borne forms - RuleSetImmunizationSectionMpox with
+// five rows: always present (gate `%resource`), one computed entry per instance, so exactly five of
+// the twenty references survive. Insert it after every static section; only GATED sections may
+// follow it (the past-illness section does).
+RuleSet: RuleSetImmunizationSectionVectorBorne
+* section[+].extension[0].url = $sdc-templateExtractContext
+* section[=].extension[0].valueString = "%resource"
+* section[=].title = "Immunization section"
+* section[=].code = $loinc#11369-6
+* insert RuleSetImmunizationSectionEntries(Chikungunya)
+* insert RuleSetImmunizationSectionEntries(Dengue)
+* insert RuleSetImmunizationSectionEntries(TickBorneEncephalitis)
+* insert RuleSetImmunizationSectionEntries(YellowFever)
+* insert RuleSetImmunizationSectionEntries(JapaneseEncephalitis)
+
+// The 4 x 5 instances, per disease: `RuleSetImmunizationInstancesVectorBorne` cannot declare
+// instances (a rule set holds rules, not Instance blocks), so each template spells them out with
+// RuleSetImmunizationDated / ...Undated / RuleSetVaccinationStatusNo / ...Unknown and the row
+// parameters below (target disease, then the SNOMED CT vaccine product of
+// ChEkmVectorBorneVaccineProduct):
+//   Chikungunya            111864006 "Chikungunya fever (disorder)"
+//                          1345202008 "Chikungunya virus antigen only vaccine product"
+//   Dengue                 38362002 "Dengue (disorder)"
+//                          840563003 "Dengue virus antigen-containing vaccine product"
+//   TickBorneEncephalitis  712986001 "Encephalitis caused by tick-borne encephalitis virus (disorder)"
+//                          836403007 "Tick-borne encephalitis virus antigen-containing vaccine product"
+//   YellowFever            16541001 "Yellow fever (disorder)"
+//                          836385002 "Yellow fever virus antigen-containing vaccine product"
+//   JapaneseEncephalitis   52947006 "Japanese encephalitis virus disease (disorder)"
+//                          836378001 "Japanese encephalitis virus antigen-containing vaccine product"

@@ -125,6 +125,30 @@ resources:
     name: "Hepatitis C (it-CH)"
     description: "Preview of the assembled Hepatitis C questionnaire with option labels in Italian (it-CH). Do not edit by hand."
     exampleBoolean: false
+  Bundle/ChEkmDocumentChikungunya-extracted:
+    name: "CH EKM Bundle: Chikungunya document (extracted)"
+    description: "Chikungunya document Bundle produced by SDC template-based $extract from a filled QuestionnaireResponse via the ChEkmDocumentChikungunyaTemplate (scripts/extract-chikungunya.sh). Do not edit by hand."
+    exampleCanonical: http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-document-chikungunya
+  Bundle/ChEkmTransactionChikungunya-extracted:
+    name: "CH EKM Bundle: Chikungunya extract transaction"
+    description: "The complete SDC $extract output for Chikungunya: a transaction that stores the document Bundle (ChEkmDocumentChikungunya-extracted) and a DocumentReference linking it to the launch patient (QuestionnaireResponse.subject). Produced by scripts/extract-chikungunya.sh. Do not edit by hand."
+    exampleCanonical: http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-extract-transaction
+  Questionnaire/ChEkmQuestionnaireChikungunyaAssembled:
+    name: "Chikungunya (assembled)"
+    description: "Assembled (flattened) Chikungunya questionnaire, generated from the modular questionnaire ChEkmQuestionnaireChikungunya via Questionnaire/$assemble (scripts/assemble-chikungunya.sh). Do not edit by hand."
+    exampleBoolean: false
+  Questionnaire/ChEkmQuestionnaireChikungunya-de-CH:
+    name: "Chikungunya (de-CH)"
+    description: "Preview of the assembled Chikungunya questionnaire with option labels in German (de-CH). Do not edit by hand."
+    exampleBoolean: false
+  Questionnaire/ChEkmQuestionnaireChikungunya-fr-CH:
+    name: "Chikungunya (fr-CH)"
+    description: "Preview of the assembled Chikungunya questionnaire with option labels in French (fr-CH). Do not edit by hand."
+    exampleBoolean: false
+  Questionnaire/ChEkmQuestionnaireChikungunya-it-CH:
+    name: "Chikungunya (it-CH)"
+    description: "Preview of the assembled Chikungunya questionnaire with option labels in Italian (it-CH). Do not edit by hand."
+    exampleBoolean: false
   Bundle/ChEkmDocumentInvasivePneumococcalDisease-extracted:
     name: "CH EKM Bundle: Invasive pneumococcal disease document (extracted)"
     description: "Invasive pneumococcal disease document Bundle produced by SDC template-based $extract from a filled QuestionnaireResponse via the ChEkmDocumentInvasivePneumococcalDiseaseTemplate (scripts/extract-invasivepneumococcaldisease.sh). Do not edit by hand."

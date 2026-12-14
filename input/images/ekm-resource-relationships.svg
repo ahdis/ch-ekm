@@ -155,6 +155,6 @@
   <text x="32" y="471" font-size="8.5" fill="#555555">Every clinical resource also references the Patient (subject 1..1, Immunization.patient 1..1);</text>
   <text x="32" y="483" font-size="8.5" fill="#555555">those arrows are left out for readability.</text>
   <text x="32" y="498" font-size="8.5" fill="#555555">Broker scenario: author is the broker, Condition.recorder the treating physician's PractitionerRole.</text>
-  <text x="32" y="510" font-size="8.5" fill="#555555">Not shown: the medication and risk-factors sections and the seroconversion Observation.</text>
+  <text x="32" y="510" font-size="8.5" fill="#555555">Not shown: the medication, risk-factors and past-illness sections; the seroconversion Observation.</text>
   <text x="450" y="545" text-anchor="middle" font-size="9" fill="#555555">Base profiles shown · each disease derives its own Document, Composition, Condition, Exposure, … (e.g. ChEkmConditionGonorrhoea)</text>
 </svg>

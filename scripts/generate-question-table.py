@@ -52,7 +52,8 @@ LANGS = ['de-CH', 'fr-CH', 'it-CH']
 UNKNOWN = '261665006'
 
 # The shortcuts the Mapping rules are written with. FHIRPath over the document Bundle; a shortcut may
-# use the ones above it. %targetDisease is set per question: the code of its vaccination row's group.
+# use the ones above it. %targetDisease is set per question: the code of its row's group (a vaccination
+# row: the target disease; a previous-illness row: the illness).
 SHORTCUTS = OrderedDict([
     ('composition', ("Bundle.entry.resource.ofType(Composition)", "The Composition of the document")),
     ('patient', ("%composition.subject.resolve()", "The affected person")),
@@ -71,6 +72,8 @@ SHORTCUTS = OrderedDict([
                         "The laboratory request (section[laboratory])")),
     ('lab', ("%serviceRequest.performer.resolve()", "The analysing laboratory")),
     ('specimen', ("%serviceRequest.specimen.resolve()", "The sample")),
+    ('seroconversion', ("%composition.section.where(code.coding.code = '30954-2').entry.resolve().ofType(Observation).where(code.coding.code = '1290194006')",
+                        "The documented seroconversion (section[laboratory])")),
     ('physicianRole', ("%condition.recorder.resolve()",
                        "The treating physician's PractitionerRole (also when a broker is the author)")),
     ('practitioner', ("%physicianRole.practitioner.resolve()", "The treating physician")),
@@ -80,6 +83,9 @@ SHORTCUTS = OrderedDict([
                      "The entry of section[immunization] for the question's vaccination row: an Immunization ('yes') "
                      "or a vaccination status Observation ('no', 'unknown', not answered). %targetDisease is the "
                      "code of the row's group in the form")),
+    ('previousIllness', ("%composition.section.where(code.coding.code = '11348-0').entry.resolve().where(code.coding.code contains %targetDisease)",
+                         "The previous illness of the question's row (section[past-illness]); %targetDisease is the "
+                         "code of the row's group in the form, i.e. the illness")),
 ])
 CONSTANTS = OrderedDict([
     ('dar', 'http://hl7.org/fhir/StructureDefinition/data-absent-reason'),
