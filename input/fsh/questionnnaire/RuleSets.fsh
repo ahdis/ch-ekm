@@ -603,27 +603,29 @@ RuleSet: RuleSetQrCloseContactMpox
 // (scripts/generate-question-table.py) binds %targetDisease with it for %previousIllness.
 // {suffix} is appended to the linkIds so the rows can share one questionnaire; a bare word.
 RuleSet: RuleSetQrPreviousIllnessRow(suffix, code, text, text-de-CH, text-fr-CH, text-it-CH)
-* item[=].item[+].linkId = "previousIllness{suffix}"
+// ONE row, FLAT in the tab (no group card per illness): the yes/no question is labelled with the
+// illness itself ("Dengue-Fieber  ( ) Ja  ( ) Nein"), and "Jahr" follows directly, shown once "Ja"
+// is ticked. Both items carry the illness as `code`, which the question table reads as
+// %targetDisease; the extraction template supplies it as Condition.code.
+* item[=].item[+].linkId = "previousIllnessStatus{suffix}"
+* item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness"
 * insert RuleSetQrLevel2Text({text}, {text-de-CH}, {text-fr-CH}, {text-it-CH})
-* item[=].item[=].type = #group
+* item[=].item[=].type = #boolean
 * item[=].item[=].code = $sct#{code}
-* item[=].item[=].item[+].linkId = "previousIllnessStatus{suffix}"
-* item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness"
-* insert RuleSetQrLevel3Text("Yes", "Ja", "Oui", "Sì")
-* item[=].item[=].item[=].type = #boolean
-* item[=].item[=].item[+].linkId = "previousIllnessYear{suffix}"
-* item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year"
-* insert RuleSetQrLevel3Text("Year", "Jahr", "Année", "Anno")
-* item[=].item[=].item[=].type = #integer
-* item[=].item[=].item[=].extension[+].url = $minValue
-* item[=].item[=].item[=].extension[=].valueInteger = 1900
-* item[=].item[=].item[=].enableWhen[+].question = "previousIllnessStatus{suffix}"
-* item[=].item[=].item[=].enableWhen[=].operator = #=
-* item[=].item[=].item[=].enableWhen[=].answerBoolean = true
+* item[=].item[+].linkId = "previousIllnessYear{suffix}"
+* item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year"
+* insert RuleSetQrLevel2Text("Year", "Jahr", "Année", "Anno")
+* item[=].item[=].type = #integer
+* item[=].item[=].code = $sct#{code}
+* item[=].item[=].extension[+].url = $minValue
+* item[=].item[=].extension[=].valueInteger = 1900
+* item[=].item[=].enableWhen[+].question = "previousIllnessStatus{suffix}"
+* item[=].item[=].enableWhen[=].operator = #=
+* item[=].item[=].enableWhen[=].answerBoolean = true
 
 // The previous-illness tab of the vector-borne forms: a LEVEL-2 placeholder, like the Impfstatus
 // one — the child's own root group becomes the tab, which is why its tab label (shortText) sits on
 // the child. Assembled shape:
-//   chikungunya-form > previousIllness > previousIllnessDengue > previousIllnessStatusDengue …
+//   chikungunya-form > previousIllness > previousIllnessStatusDengue, previousIllnessYearDengue, …
 RuleSet: RuleSetQrGroupPreviousIllnessVectorBorne
 * insert RuleSetQrLevel2SubQuestionnaire("previousIllness", "Previous illnesses", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnairePreviousIllnessVectorBorne")

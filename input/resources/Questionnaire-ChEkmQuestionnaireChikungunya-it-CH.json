@@ -7996,230 +7996,224 @@
           "type": "group",
           "item": [
             {
-              "linkId": "previousIllnessDengue",
+              "linkId": "previousIllnessStatusDengue",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
               "text": "Dengue",
-              "type": "group",
+              "type": "boolean",
+              "code": [
+                {
+                  "code": "38362002",
+                  "system": "http://snomed.info/sct"
+                }
+              ]
+            },
+            {
+              "linkId": "previousIllnessYearDengue",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
+              "text": "Anno",
+              "type": "integer",
               "code": [
                 {
                   "code": "38362002",
                   "system": "http://snomed.info/sct"
                 }
               ],
-              "item": [
+              "extension": [
                 {
-                  "linkId": "previousIllnessStatusDengue",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
-                  "text": "Sì",
-                  "type": "boolean"
-                },
+                  "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+                  "valueInteger": 1900
+                }
+              ],
+              "enableWhen": [
                 {
-                  "linkId": "previousIllnessYearDengue",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
-                  "text": "Anno",
-                  "type": "integer",
-                  "extension": [
-                    {
-                      "url": "http://hl7.org/fhir/StructureDefinition/minValue",
-                      "valueInteger": 1900
-                    }
-                  ],
-                  "enableWhen": [
-                    {
-                      "question": "previousIllnessStatusDengue",
-                      "operator": "=",
-                      "answerBoolean": true
-                    }
-                  ]
+                  "question": "previousIllnessStatusDengue",
+                  "operator": "=",
+                  "answerBoolean": true
                 }
               ]
             },
             {
-              "linkId": "previousIllnessJapaneseEncephalitis",
+              "linkId": "previousIllnessStatusJapaneseEncephalitis",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
               "text": "Encefalite giapponese",
-              "type": "group",
+              "type": "boolean",
+              "code": [
+                {
+                  "code": "52947006",
+                  "system": "http://snomed.info/sct"
+                }
+              ]
+            },
+            {
+              "linkId": "previousIllnessYearJapaneseEncephalitis",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
+              "text": "Anno",
+              "type": "integer",
               "code": [
                 {
                   "code": "52947006",
                   "system": "http://snomed.info/sct"
                 }
               ],
-              "item": [
+              "extension": [
                 {
-                  "linkId": "previousIllnessStatusJapaneseEncephalitis",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
-                  "text": "Sì",
-                  "type": "boolean"
-                },
+                  "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+                  "valueInteger": 1900
+                }
+              ],
+              "enableWhen": [
                 {
-                  "linkId": "previousIllnessYearJapaneseEncephalitis",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
-                  "text": "Anno",
-                  "type": "integer",
-                  "extension": [
-                    {
-                      "url": "http://hl7.org/fhir/StructureDefinition/minValue",
-                      "valueInteger": 1900
-                    }
-                  ],
-                  "enableWhen": [
-                    {
-                      "question": "previousIllnessStatusJapaneseEncephalitis",
-                      "operator": "=",
-                      "answerBoolean": true
-                    }
-                  ]
+                  "question": "previousIllnessStatusJapaneseEncephalitis",
+                  "operator": "=",
+                  "answerBoolean": true
                 }
               ]
             },
             {
-              "linkId": "previousIllnessTickBorneEncephalitis",
+              "linkId": "previousIllnessStatusTickBorneEncephalitis",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
               "text": "Encefalite da zecche",
-              "type": "group",
+              "type": "boolean",
+              "code": [
+                {
+                  "code": "712986001",
+                  "system": "http://snomed.info/sct"
+                }
+              ]
+            },
+            {
+              "linkId": "previousIllnessYearTickBorneEncephalitis",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
+              "text": "Anno",
+              "type": "integer",
               "code": [
                 {
                   "code": "712986001",
                   "system": "http://snomed.info/sct"
                 }
               ],
-              "item": [
+              "extension": [
                 {
-                  "linkId": "previousIllnessStatusTickBorneEncephalitis",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
-                  "text": "Sì",
-                  "type": "boolean"
-                },
+                  "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+                  "valueInteger": 1900
+                }
+              ],
+              "enableWhen": [
                 {
-                  "linkId": "previousIllnessYearTickBorneEncephalitis",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
-                  "text": "Anno",
-                  "type": "integer",
-                  "extension": [
-                    {
-                      "url": "http://hl7.org/fhir/StructureDefinition/minValue",
-                      "valueInteger": 1900
-                    }
-                  ],
-                  "enableWhen": [
-                    {
-                      "question": "previousIllnessStatusTickBorneEncephalitis",
-                      "operator": "=",
-                      "answerBoolean": true
-                    }
-                  ]
+                  "question": "previousIllnessStatusTickBorneEncephalitis",
+                  "operator": "=",
+                  "answerBoolean": true
                 }
               ]
             },
             {
-              "linkId": "previousIllnessWestNile",
+              "linkId": "previousIllnessStatusWestNile",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
               "text": "Febbre del Nilo occidentale",
-              "type": "group",
+              "type": "boolean",
+              "code": [
+                {
+                  "code": "417093003",
+                  "system": "http://snomed.info/sct"
+                }
+              ]
+            },
+            {
+              "linkId": "previousIllnessYearWestNile",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
+              "text": "Anno",
+              "type": "integer",
               "code": [
                 {
                   "code": "417093003",
                   "system": "http://snomed.info/sct"
                 }
               ],
-              "item": [
+              "extension": [
                 {
-                  "linkId": "previousIllnessStatusWestNile",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
-                  "text": "Sì",
-                  "type": "boolean"
-                },
+                  "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+                  "valueInteger": 1900
+                }
+              ],
+              "enableWhen": [
                 {
-                  "linkId": "previousIllnessYearWestNile",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
-                  "text": "Anno",
-                  "type": "integer",
-                  "extension": [
-                    {
-                      "url": "http://hl7.org/fhir/StructureDefinition/minValue",
-                      "valueInteger": 1900
-                    }
-                  ],
-                  "enableWhen": [
-                    {
-                      "question": "previousIllnessStatusWestNile",
-                      "operator": "=",
-                      "answerBoolean": true
-                    }
-                  ]
+                  "question": "previousIllnessStatusWestNile",
+                  "operator": "=",
+                  "answerBoolean": true
                 }
               ]
             },
             {
-              "linkId": "previousIllnessHepatitisC",
+              "linkId": "previousIllnessStatusHepatitisC",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
               "text": "Epatite C",
-              "type": "group",
+              "type": "boolean",
+              "code": [
+                {
+                  "code": "50711007",
+                  "system": "http://snomed.info/sct"
+                }
+              ]
+            },
+            {
+              "linkId": "previousIllnessYearHepatitisC",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
+              "text": "Anno",
+              "type": "integer",
               "code": [
                 {
                   "code": "50711007",
                   "system": "http://snomed.info/sct"
                 }
               ],
-              "item": [
+              "extension": [
                 {
-                  "linkId": "previousIllnessStatusHepatitisC",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
-                  "text": "Sì",
-                  "type": "boolean"
-                },
+                  "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+                  "valueInteger": 1900
+                }
+              ],
+              "enableWhen": [
                 {
-                  "linkId": "previousIllnessYearHepatitisC",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
-                  "text": "Anno",
-                  "type": "integer",
-                  "extension": [
-                    {
-                      "url": "http://hl7.org/fhir/StructureDefinition/minValue",
-                      "valueInteger": 1900
-                    }
-                  ],
-                  "enableWhen": [
-                    {
-                      "question": "previousIllnessStatusHepatitisC",
-                      "operator": "=",
-                      "answerBoolean": true
-                    }
-                  ]
+                  "question": "previousIllnessStatusHepatitisC",
+                  "operator": "=",
+                  "answerBoolean": true
                 }
               ]
             },
             {
-              "linkId": "previousIllnessZika",
+              "linkId": "previousIllnessStatusZika",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
               "text": "Infezione da virus Zika",
-              "type": "group",
+              "type": "boolean",
+              "code": [
+                {
+                  "code": "3928002",
+                  "system": "http://snomed.info/sct"
+                }
+              ]
+            },
+            {
+              "linkId": "previousIllnessYearZika",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
+              "text": "Anno",
+              "type": "integer",
               "code": [
                 {
                   "code": "3928002",
                   "system": "http://snomed.info/sct"
                 }
               ],
-              "item": [
+              "extension": [
                 {
-                  "linkId": "previousIllnessStatusZika",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness",
-                  "text": "Sì",
-                  "type": "boolean"
-                },
+                  "url": "http://hl7.org/fhir/StructureDefinition/minValue",
+                  "valueInteger": 1900
+                }
+              ],
+              "enableWhen": [
                 {
-                  "linkId": "previousIllnessYearZika",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year",
-                  "text": "Anno",
-                  "type": "integer",
-                  "extension": [
-                    {
-                      "url": "http://hl7.org/fhir/StructureDefinition/minValue",
-                      "valueInteger": 1900
-                    }
-                  ],
-                  "enableWhen": [
-                    {
-                      "question": "previousIllnessStatusZika",
-                      "operator": "=",
-                      "answerBoolean": true
-                    }
-                  ]
+                  "question": "previousIllnessStatusZika",
+                  "operator": "=",
+                  "answerBoolean": true
                 }
               ]
             }
@@ -18352,6 +18346,6 @@
     }
   ],
   "version": "0.0.1",
-  "date": "2026-12-14T17:55:28+01:00",
+  "date": "2026-12-15T17:00:10+01:00",
   "description": "GENERATED FILE — do not edit by hand. Assembled from the modular questionnaire ChEkmQuestionnaireChikungunya and its sub-questionnaires via Questionnaire/$assemble (scripts/assemble-questionnaire.sh). Re-run that script after changing any child questionnaire to keep this resource in sync."
 }

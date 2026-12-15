@@ -108,14 +108,12 @@ Description: "Example Chikungunya QuestionnaireResponse used as input to SDC tem
 // --- Vorangegangene Erkrankung(en) ---
 // Dengue in 2019, Zika without a year; the other four rows are not ticked and carry no answer.
 * item[0].item[4].linkId = "previousIllness"
-* item[0].item[4].item[0].linkId = "previousIllnessDengue"
-* item[0].item[4].item[0].item[0].linkId = "previousIllnessStatusDengue"
-* item[0].item[4].item[0].item[0].answer.valueBoolean = true
-* item[0].item[4].item[0].item[1].linkId = "previousIllnessYearDengue"
-* item[0].item[4].item[0].item[1].answer.valueInteger = 2019
-* item[0].item[4].item[1].linkId = "previousIllnessZika"
-* item[0].item[4].item[1].item[0].linkId = "previousIllnessStatusZika"
-* item[0].item[4].item[1].item[0].answer.valueBoolean = true
+* item[0].item[4].item[0].linkId = "previousIllnessStatusDengue"
+* item[0].item[4].item[0].answer.valueBoolean = true
+* item[0].item[4].item[1].linkId = "previousIllnessYearDengue"
+* item[0].item[4].item[1].answer.valueInteger = 2019
+* item[0].item[4].item[2].linkId = "previousIllnessStatusZika"
+* item[0].item[4].item[2].answer.valueBoolean = true
 
 // --- Impfstatus ---
 * item[0].item[5].linkId = "immunization"

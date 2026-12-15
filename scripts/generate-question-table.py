@@ -52,8 +52,8 @@ LANGS = ['de-CH', 'fr-CH', 'it-CH']
 UNKNOWN = '261665006'
 
 # The shortcuts the Mapping rules are written with. FHIRPath over the document Bundle; a shortcut may
-# use the ones above it. %targetDisease is set per question: the code of its row's group (a vaccination
-# row: the target disease; a previous-illness row: the illness).
+# use the ones above it. %targetDisease is set per question: its own `code`, else the code of its
+# row's group (a vaccination row: the target disease; a previous-illness item: the illness).
 SHORTCUTS = OrderedDict([
     ('composition', ("Bundle.entry.resource.ofType(Composition)", "The Composition of the document")),
     ('patient', ("%composition.subject.resolve()", "The affected person")),
@@ -85,7 +85,7 @@ SHORTCUTS = OrderedDict([
                      "code of the row's group in the form")),
     ('previousIllness', ("%composition.section.where(code.coding.code = '11348-0').entry.resolve().where(code.coding.code contains %targetDisease)",
                          "The previous illness of the question's row (section[past-illness]); %targetDisease is the "
-                         "code of the row's group in the form, i.e. the illness")),
+                         "illness, the `code` of the question in the form")),
 ])
 CONSTANTS = OrderedDict([
     ('dar', 'http://hl7.org/fhir/StructureDefinition/data-absent-reason'),
@@ -263,7 +263,7 @@ def build_rows(diseases, models):
                 'item': it, 'info': info,
                 'required': bool(it.get('required')),
                 'enableWhen': enable_when(entry, d['items']),
-                'targetDisease': ((group.get('code') or [{}])[0]).get('code'),
+                'targetDisease': ((it.get('code') or group.get('code') or [{}])[0]).get('code'),
                 'texts': {'en': it.get('text', '')} | {l: d['texts'][l].get(link, {}).get('item', {}).get('text', '') for l in LANGS},
                 'section': {'en': (sec or {}).get('text', '')} | {
                     l: d['texts'][l].get((sec or {}).get('linkId'), {}).get('item', {}).get('text', '') for l in LANGS},
