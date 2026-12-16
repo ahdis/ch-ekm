@@ -1,7 +1,7 @@
 // Logical model for ONE row of the form block "Vorangegangene Erkrankung(en)" (issue #53):
 //   Dengue-Fieber: ☐ ja, Jahr: ____
 // A form instantiates it once per illness it asks about (the vector-borne forms: six). The illness
-// itself is not a question — it is the row heading, carried as the `code` of the row's group in the
+// itself is not a question — it is the row heading, carried as the `code` of the row's items in the
 // questionnaire and supplied by the extraction template — exactly like `targetDisease` of
 // ChEkmImmunizationForm.
 //
@@ -16,7 +16,8 @@ Characteristics: #can-be-target
 
 * illness 1..1 CodeableConcept "The previous illness this row asks about"
 * illness from ChEkmPreviousIllness (extensible)
-* previousIllness 0..1 boolean "Had the illness (ja)"
+* previousIllness 0..1 CodeableConcept "Had the illness (ja): a single tick box, 'yes' only"
+* previousIllness from ChEkmYes (required)
 * previousIllness ^meaningWhenMissing = "Not reported: no Condition for this illness."
 * year 0..1 integer "Year of the illness (Jahr)"
 * year ^meaningWhenMissing = "If the illness is ticked: Condition.onsetDateTime is absent."

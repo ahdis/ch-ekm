@@ -50,6 +50,9 @@ OUT_REPORT = os.path.join(ROOT, 'temp', 'question-table-report.md')
 EVALUATOR = os.path.join(ROOT, 'scripts', 'extract', 'evaluate-fhirpath.cjs')
 LANGS = ['de-CH', 'fr-CH', 'it-CH']
 UNKNOWN = '261665006'
+# A single "Ja" tick box (a `choice` bound to ChEkmYes, e.g. the previous illnesses) is checked like a
+# ticked boolean: the answer is the code for "yes", the FHIRPath finds the resource it produces.
+YES_TICK_BOX_VS = 'http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmYes'
 
 # The shortcuts the Mapping rules are written with. FHIRPath over the document Bundle; a shortcut may
 # use the ones above it. %targetDisease is set per question: its own `code`, else the code of its
@@ -431,7 +434,8 @@ def run_check(diseases, rows):
             exp = expected_values(answers.get(link, []))
             if exp and exp != {'false'}:
                 unknown_hits = set().union(*[result_values(res) for k, _, res in per_rule if k == 'unknown']) if per_rule else set()
-                if exp == {'true'} and got:
+                ticked = exp == {'true'} or (exp == {'373066001'} and p['item'].get('answerValueSet') == YES_TICK_BOX_VS)
+                if ticked and got:
                     status, note = 'match', 'ticked, present'
                 elif exp & got:
                     status, note = 'match', ', '.join(sorted(exp & got))

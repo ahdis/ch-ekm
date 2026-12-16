@@ -485,7 +485,7 @@
                 "extension": [
                   {
                     "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-                    "valueString": "%resource.where(descendants().where(linkId.startsWith('previousIllnessStatus')).answer.value.where($this = true).exists())"
+                    "valueString": "%resource.where(descendants().where(linkId.startsWith('previousIllnessStatus')).answer.value.ofType(Coding).where(code = '373066001').exists())"
                   }
                 ],
                 "title": "History of past illness section",
@@ -503,7 +503,7 @@
                     "extension": [
                       {
                         "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusDengue').answer.value.where($this = true).first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessDengue'))"
+                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusDengue').answer.value.ofType(Coding).where(code = '373066001').first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessDengue'))"
                       }
                     ]
                   },
@@ -512,7 +512,7 @@
                     "extension": [
                       {
                         "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusJapaneseEncephalitis').answer.value.where($this = true).first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessJapaneseEncephalitis'))"
+                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusJapaneseEncephalitis').answer.value.ofType(Coding).where(code = '373066001').first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessJapaneseEncephalitis'))"
                       }
                     ]
                   },
@@ -521,7 +521,7 @@
                     "extension": [
                       {
                         "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusTickBorneEncephalitis').answer.value.where($this = true).first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessTickBorneEncephalitis'))"
+                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusTickBorneEncephalitis').answer.value.ofType(Coding).where(code = '373066001').first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessTickBorneEncephalitis'))"
                       }
                     ]
                   },
@@ -530,7 +530,7 @@
                     "extension": [
                       {
                         "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusWestNile').answer.value.where($this = true).first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessWestNile'))"
+                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusWestNile').answer.value.ofType(Coding).where(code = '373066001').first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessWestNile'))"
                       }
                     ]
                   },
@@ -539,7 +539,7 @@
                     "extension": [
                       {
                         "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusHepatitisC').answer.value.where($this = true).first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessHepatitisC'))"
+                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusHepatitisC').answer.value.ofType(Coding).where(code = '373066001').first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessHepatitisC'))"
                       }
                     ]
                   },
@@ -548,7 +548,7 @@
                     "extension": [
                       {
                         "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusZika').answer.value.where($this = true).first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessZika'))"
+                        "valueString": "%resource.descendants().where(linkId='previousIllnessStatusZika').answer.value.ofType(Coding).where(code = '373066001').first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllnessZika'))"
                       }
                     ]
                   }
@@ -3364,7 +3364,7 @@
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusDengue').answer.value.where($this = true).exists(), true, {})"
+              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusDengue').answer.value.ofType(Coding).where(code = '373066001').exists(), true, {})"
             }
           ],
           "fullUrl": "http://test.fhir.ch/r4/Condition/ExtractedPreviousIllnessDengue",
@@ -3405,7 +3405,7 @@
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusJapaneseEncephalitis').answer.value.where($this = true).exists(), true, {})"
+              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusJapaneseEncephalitis').answer.value.ofType(Coding).where(code = '373066001').exists(), true, {})"
             }
           ],
           "fullUrl": "http://test.fhir.ch/r4/Condition/ExtractedPreviousIllnessJapaneseEncephalitis",
@@ -3446,7 +3446,7 @@
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusTickBorneEncephalitis').answer.value.where($this = true).exists(), true, {})"
+              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusTickBorneEncephalitis').answer.value.ofType(Coding).where(code = '373066001').exists(), true, {})"
             }
           ],
           "fullUrl": "http://test.fhir.ch/r4/Condition/ExtractedPreviousIllnessTickBorneEncephalitis",
@@ -3487,7 +3487,7 @@
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusWestNile').answer.value.where($this = true).exists(), true, {})"
+              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusWestNile').answer.value.ofType(Coding).where(code = '373066001').exists(), true, {})"
             }
           ],
           "fullUrl": "http://test.fhir.ch/r4/Condition/ExtractedPreviousIllnessWestNile",
@@ -3528,7 +3528,7 @@
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusHepatitisC').answer.value.where($this = true).exists(), true, {})"
+              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusHepatitisC').answer.value.ofType(Coding).where(code = '373066001').exists(), true, {})"
             }
           ],
           "fullUrl": "http://test.fhir.ch/r4/Condition/ExtractedPreviousIllnessHepatitisC",
@@ -3569,7 +3569,7 @@
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusZika').answer.value.where($this = true).exists(), true, {})"
+              "valueString": "iif(%resource.descendants().where(linkId='previousIllnessStatusZika').answer.value.ofType(Coding).where(code = '373066001').exists(), true, {})"
             }
           ],
           "fullUrl": "http://test.fhir.ch/r4/Condition/ExtractedPreviousIllnessZika",
@@ -6539,7 +6539,25 @@
                   }
                 ]
               },
-              "type": "boolean",
+              "type": "choice",
+              "answerValueSet": "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmYes",
+              "_answerValueSet": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/tools/StructureDefinition/binding-parameter",
+                    "extension": [
+                      {
+                        "url": "name",
+                        "valueCode": "useSupplement"
+                      },
+                      {
+                        "url": "expression",
+                        "valueString": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
+                      }
+                    ]
+                  }
+                ]
+              },
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
@@ -6624,7 +6642,10 @@
                 {
                   "question": "previousIllnessStatusDengue",
                   "operator": "=",
-                  "answerBoolean": true
+                  "answerCoding": {
+                    "code": "373066001",
+                    "system": "http://snomed.info/sct"
+                  }
                 }
               ]
             },
@@ -6675,7 +6696,25 @@
                   }
                 ]
               },
-              "type": "boolean",
+              "type": "choice",
+              "answerValueSet": "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmYes",
+              "_answerValueSet": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/tools/StructureDefinition/binding-parameter",
+                    "extension": [
+                      {
+                        "url": "name",
+                        "valueCode": "useSupplement"
+                      },
+                      {
+                        "url": "expression",
+                        "valueString": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
+                      }
+                    ]
+                  }
+                ]
+              },
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
@@ -6760,7 +6799,10 @@
                 {
                   "question": "previousIllnessStatusJapaneseEncephalitis",
                   "operator": "=",
-                  "answerBoolean": true
+                  "answerCoding": {
+                    "code": "373066001",
+                    "system": "http://snomed.info/sct"
+                  }
                 }
               ]
             },
@@ -6811,7 +6853,25 @@
                   }
                 ]
               },
-              "type": "boolean",
+              "type": "choice",
+              "answerValueSet": "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmYes",
+              "_answerValueSet": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/tools/StructureDefinition/binding-parameter",
+                    "extension": [
+                      {
+                        "url": "name",
+                        "valueCode": "useSupplement"
+                      },
+                      {
+                        "url": "expression",
+                        "valueString": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
+                      }
+                    ]
+                  }
+                ]
+              },
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
@@ -6896,7 +6956,10 @@
                 {
                   "question": "previousIllnessStatusTickBorneEncephalitis",
                   "operator": "=",
-                  "answerBoolean": true
+                  "answerCoding": {
+                    "code": "373066001",
+                    "system": "http://snomed.info/sct"
+                  }
                 }
               ]
             },
@@ -6947,7 +7010,25 @@
                   }
                 ]
               },
-              "type": "boolean",
+              "type": "choice",
+              "answerValueSet": "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmYes",
+              "_answerValueSet": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/tools/StructureDefinition/binding-parameter",
+                    "extension": [
+                      {
+                        "url": "name",
+                        "valueCode": "useSupplement"
+                      },
+                      {
+                        "url": "expression",
+                        "valueString": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
+                      }
+                    ]
+                  }
+                ]
+              },
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
@@ -7032,7 +7113,10 @@
                 {
                   "question": "previousIllnessStatusWestNile",
                   "operator": "=",
-                  "answerBoolean": true
+                  "answerCoding": {
+                    "code": "373066001",
+                    "system": "http://snomed.info/sct"
+                  }
                 }
               ]
             },
@@ -7083,7 +7167,25 @@
                   }
                 ]
               },
-              "type": "boolean",
+              "type": "choice",
+              "answerValueSet": "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmYes",
+              "_answerValueSet": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/tools/StructureDefinition/binding-parameter",
+                    "extension": [
+                      {
+                        "url": "name",
+                        "valueCode": "useSupplement"
+                      },
+                      {
+                        "url": "expression",
+                        "valueString": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
+                      }
+                    ]
+                  }
+                ]
+              },
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
@@ -7168,7 +7270,10 @@
                 {
                   "question": "previousIllnessStatusHepatitisC",
                   "operator": "=",
-                  "answerBoolean": true
+                  "answerCoding": {
+                    "code": "373066001",
+                    "system": "http://snomed.info/sct"
+                  }
                 }
               ]
             },
@@ -7219,7 +7324,25 @@
                   }
                 ]
               },
-              "type": "boolean",
+              "type": "choice",
+              "answerValueSet": "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmYes",
+              "_answerValueSet": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/tools/StructureDefinition/binding-parameter",
+                    "extension": [
+                      {
+                        "url": "name",
+                        "valueCode": "useSupplement"
+                      },
+                      {
+                        "url": "expression",
+                        "valueString": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
+                      }
+                    ]
+                  }
+                ]
+              },
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
@@ -7304,7 +7427,10 @@
                 {
                   "question": "previousIllnessStatusZika",
                   "operator": "=",
-                  "answerBoolean": true
+                  "answerCoding": {
+                    "code": "373066001",
+                    "system": "http://snomed.info/sct"
+                  }
                 }
               ]
             }
@@ -11159,6 +11285,6 @@
     }
   ],
   "version": "0.0.1",
-  "date": "2026-12-16T12:01:14+01:00",
+  "date": "2026-12-16T14:42:24+01:00",
   "description": "GENERATED FILE — do not edit by hand. Assembled from the modular questionnaire ChEkmQuestionnaireChikungunya and its sub-questionnaires via Questionnaire/$assemble (scripts/assemble-questionnaire.sh). Re-run that script after changing any child questionnaire to keep this resource in sync."
 }

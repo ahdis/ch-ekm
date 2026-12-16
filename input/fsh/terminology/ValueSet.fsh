@@ -421,6 +421,19 @@ Description: "This CH EKM value set contains the SNOMED CT qualifiers Yes / No. 
 * $sct#373066001 "Yes (qualifier value)"
 * $sct#373067005 "No (qualifier value)"
 
+// "Ja" ALONE — the answer of single tick boxes labelled "ja", where the form offers no "nein"
+// (the previous illnesses, issue #53). A `choice` item with ONE option and the check-box control
+// shows its label next to the box (Smart Forms hides a boolean check-box's own label), the same idiom
+// as ChEkmUnknown for the "Unbekannt" box under Manifestationsbeginn. de/fr/it from the SNOMED CT
+// supplement.
+ValueSet: ChEkmYes
+Title: "CH EKM Yes"
+Description: "This CH EKM value set contains only the SNOMED CT 'Yes' concept. It is the answer value set of single 'yes' tick boxes on the reporting forms, where 'no' is not offered (previous illnesses)."
+* ^status = #active
+* ^experimental = false
+
+* $sct#373066001 "Yes (qualifier value)"
+
 // The vaccination types the VECTOR-BORNE reporting forms ask about (Immunization.protocolApplied
 // .targetDisease), issue #53. The pages of the vector-borne group (Chikungunya, Dengue, FSME,
 // Gelbfieber, Malaria, West-Nil, Zika, ...) all carry the same five Impfstatus rows, so the list is

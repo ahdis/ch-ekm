@@ -600,7 +600,7 @@ RuleSet: RuleSetQrCloseContactMpox
 // per illness its form asks about (ChEkmQuestionnairePreviousIllnessVectorBorne: six).
 //
 // The form row is "Dengue-Fieber: ☐ ja, Jahr: ____":
-//   previousIllnessStatus{suffix}  boolean check box "ja"   -> a ChEkmConditionPreviousIllness exists
+//   previousIllnessStatus{suffix}  check box "Ja"          -> a ChEkmConditionPreviousIllness exists
 //   previousIllnessYear{suffix}    integer, the year        -> Condition.onsetDateTime (YYYY)
 // No "nein" / "unbekannt": a row that is not ticked is not reported. The year is enabled only while
 // "ja" is ticked, so an answered year implies the illness; the extraction relies on that.
@@ -610,18 +610,25 @@ RuleSet: RuleSetQrCloseContactMpox
 // (scripts/generate-question-table.py) binds %targetDisease with it for %previousIllness.
 // {suffix} is appended to the linkIds so the rows can share one questionnaire; a bare word.
 RuleSet: RuleSetQrPreviousIllnessRow(suffix, code, text, text-de-CH, text-fr-CH, text-it-CH)
-// ONE row, FLAT in the tab (no group card per illness): a single tick box labelled with the illness
-// itself ("Dengue-Fieber  [ ]"), and "Jahr" follows directly, shown once the box is ticked. Both
-// items carry the illness as `code`, which the question table reads as %targetDisease; the
-// extraction template supplies it as Condition.code.
-// The `check-box` item control makes Smart Forms draw ONE box instead of "( ) Ja ( ) Nein" radio
-// buttons, so the form offers no "nein" it would then drop. The illness stays in the label column
-// (the box's own label is screen-reader only). Unticking a box stores `false`, which the extraction
-// treats like an unanswered row: only `true` produces a Condition.
+// ONE row, FLAT in the tab (no group card per illness): the illness in the label column and ONE tick
+// box labelled "Ja" ("Dengue-Fieber  [ ] Ja"), like the "Ja" of the Impfstatus rows; "Jahr" follows
+// directly, shown once the box is ticked. Both items carry the illness as `code`, which the question
+// table reads as %targetDisease; the extraction template supplies it as Condition.code.
+// A `choice` with ONE option (ChEkmYes, sct#373066001) and the `check-box` control, not a boolean:
+// Smart Forms draws a boolean either as "( ) Ja ( ) Nein" radio buttons (a "nein" the extraction
+// would drop) or, with check-box, as a bare box whose label is screen-reader only. The one-option
+// choice shows "Ja" / "Oui" / "Sì" next to the box (the ChEkmQuestionnaireManifestationBeginUnknown
+// idiom). Unticking removes the answer; only the ticked "Ja" produces a Condition.
 * item[=].item[+].linkId = "previousIllnessStatus{suffix}"
 * item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness"
 * insert RuleSetQrLevel2Text({text}, {text-de-CH}, {text-fr-CH}, {text-it-CH})
-* item[=].item[=].type = #boolean
+* item[=].item[=].type = #choice
+* item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmYes"
+* item[=].item[=].answerValueSet.extension[+].url = $binding-parameter
+* item[=].item[=].answerValueSet.extension[=].extension[+].url = "name"
+* item[=].item[=].answerValueSet.extension[=].extension[=].valueCode = #useSupplement
+* item[=].item[=].answerValueSet.extension[=].extension[+].url = "expression"
+* item[=].item[=].answerValueSet.extension[=].extension[=].valueString = "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
 * item[=].item[=].extension[+].url = $questionnaire-itemControl
 * item[=].item[=].extension[=].valueCodeableConcept = $item-control#check-box
 * item[=].item[=].code = $sct#{code}
@@ -634,7 +641,7 @@ RuleSet: RuleSetQrPreviousIllnessRow(suffix, code, text, text-de-CH, text-fr-CH,
 * item[=].item[=].extension[=].valueInteger = 1900
 * item[=].item[=].enableWhen[+].question = "previousIllnessStatus{suffix}"
 * item[=].item[=].enableWhen[=].operator = #=
-* item[=].item[=].enableWhen[=].answerBoolean = true
+* item[=].item[=].enableWhen[=].answerCoding = $sct#373066001
 
 // The previous-illness tab of the vector-borne forms: a LEVEL-2 placeholder, like the Impfstatus
 // one — the child's own root group becomes the tab, which is why its tab label (shortText) sits on

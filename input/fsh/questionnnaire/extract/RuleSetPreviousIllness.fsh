@@ -51,7 +51,7 @@ Usage: #inline
 // conditional entries. IDENTITY VALUE on fullUrl, load-bearing as always.
 RuleSet: RuleSetPreviousIllnessEntry(suffix)
 * entry[+].extension[0].url = $sdc-templateExtractContext
-* entry[=].extension[0].valueString = "iif(%resource.descendants().where(linkId='previousIllnessStatus{suffix}').answer.value.where($this = true).exists(), true, {})"
+* entry[=].extension[0].valueString = "iif(%resource.descendants().where(linkId='previousIllnessStatus{suffix}').answer.value.ofType(Coding).where(code = '373066001').exists(), true, {})"
 * entry[=].fullUrl = "http://test.fhir.ch/r4/Condition/ExtractedPreviousIllness{suffix}"
 * entry[=].fullUrl.extension[0].url = $sdc-templateExtractValue
 * entry[=].fullUrl.extension[0].valueString = "'http://test.fhir.ch/r4/Condition/ExtractedPreviousIllness{suffix}'"
@@ -70,14 +70,14 @@ RuleSet: RuleSetPreviousIllnessEntriesVectorBorne
 RuleSet: RuleSetPreviousIllnessSectionEntry(suffix)
 * section[=].entry[+].reference = "Condition/ExtractedPreviousIllness{suffix}"
 * section[=].entry[=].extension[0].url = $sdc-templateExtractValue
-* section[=].entry[=].extension[0].valueString = "%resource.descendants().where(linkId='previousIllnessStatus{suffix}').answer.value.where($this = true).first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllness{suffix}'))"
+* section[=].entry[=].extension[0].valueString = "%resource.descendants().where(linkId='previousIllnessStatus{suffix}').answer.value.ofType(Coding).where(code = '373066001').first().select(%factory.withProperty(%factory.create(Reference), 'reference', 'Condition/ExtractedPreviousIllness{suffix}'))"
 
 // Composition.section[past-illness] — GATED on "at least one illness ticked" (the section needs at
 // least one entry), and therefore inserted after every static section; it goes last, after the
 // always-present Impfstatus section.
 RuleSet: RuleSetPreviousIllnessSectionVectorBorne
 * section[+].extension[0].url = $sdc-templateExtractContext
-* section[=].extension[0].valueString = "%resource.where(descendants().where(linkId.startsWith('previousIllnessStatus')).answer.value.where($this = true).exists())"
+* section[=].extension[0].valueString = "%resource.where(descendants().where(linkId.startsWith('previousIllnessStatus')).answer.value.ofType(Coding).where(code = '373066001').exists())"
 * section[=].title = "History of past illness section"
 * section[=].code = $loinc#11348-0
 * insert RuleSetPreviousIllnessSectionEntry(Dengue)

@@ -308,7 +308,7 @@ These logical models are the **master** for building the SDC Questionnaires — 
   `ChEkmHepatitisCCourseOfDisease`, `ChEkmYesNoUnknown`, `ChEkmHospitalisationReasonChoice`,
   `ChEkmCauseOfDeathChoice`, `ChEkmMpoxImmunizationTargetDisease`,
   `ChEkmVaccinationStatusNoUnknown`, `ChEkmMpoxVaccineProduct`, `ChEkmChikungunyaManifestation`,
-  `ChEkmYesNo` (the seroconversion answers), `ChEkmVectorBorneImmunizationTargetDisease`,
+  `ChEkmYesNo` (the seroconversion answers), `ChEkmYes` ("ja" alone: the one option of the previous-illness tick boxes), `ChEkmVectorBorneImmunizationTargetDisease`,
   `ChEkmVectorBorneVaccineProduct`, `ChEkmPreviousIllness` (the six illnesses of the vector-borne
   forms), `ChEkmImmunizationInformationSource`
   (HL7 `immunization-origin` `#record` / `#recall`, #49; its de/fr/it labels come from the supplement
