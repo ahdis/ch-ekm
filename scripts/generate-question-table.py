@@ -624,8 +624,8 @@ def write_md(rows, diseases):
             if len(groups) == 1:
                 return render(next(iter(groups)))
             return '<br/>'.join(f"<i>{md_cell(', '.join(labels[k] for k in keys))}</i>: {render(v)}" for v, keys in groups.items())
-        q = (f"{md_cell(p0['texts']['en'])}<br/><span class='qt-note'>{md_cell(p0['texts']['de-CH'])}</span>"
-             f"<br/><code>{md_cell(row['linkId'])}</code>")
+        # English only on the page; the CSV / Excel downloads carry the texts in all four languages.
+        q = f"{md_cell(p0['texts']['en'])}<br/><code>{md_cell(row['linkId'])}</code>"
         asked = per(s['asked'], lambda v: md_cell(v) if v else '')
         if asked.strip():
             q += f"<br/><span class='qt-note'>Asked when: {asked}</span>"
