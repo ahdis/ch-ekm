@@ -36,6 +36,9 @@ Every FHIRPath is checked against the extracted example document of each disease
      row low; the inset shadow draws the header's bottom border, which a collapsed table border would
      leave behind. */
   .qt-table thead th { position: sticky; top: 0; z-index: 2; background-color: #fff; box-shadow: inset 0 -2px 0 #888; }
+  /* The disease headers are turned by rotate(180deg), which turns their shadow too: draw it at the
+     TOP of the unrotated box so that it ends up at the bottom, in line with the other headers. */
+  .qt-table thead th:nth-child(n+6) { box-shadow: inset 0 2px 0 #888; }
 </style>
 
 {% include questions-table.md %}
