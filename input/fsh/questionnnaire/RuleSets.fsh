@@ -356,9 +356,16 @@ RuleSet: RuleSetQrLaboratory
 RuleSet: RuleSetQrLaboratorySpecimen
 * insert RuleSetQrLevel3SubQuestionnaire("laboratoryspecimengroup", "Laboratory: sample", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireLaboratorySpecimen")
 
-// "Dokumentierte Serokonversion" (issue #53) — a second OPT-IN companion of RuleSetQrLaboratory,
-// inserted after RuleSetQrLaboratorySpecimen by the roots whose form asks it (Chikungunya today).
-// The module is ONE item, so the question lands directly in the "Labor" tab, after "Probe".
+// The Entnahmedatum WITHOUT the Material — the alternative to RuleSetQrLaboratorySpecimen, for the
+// forms that ask the date only (Chikungunya). Insert one or the other, never both: they share the
+// linkId `specimenCollectionDate`. The module is ONE item, so the date lands directly in the "Labor"
+// tab, with no "Probe" sub-heading.
+RuleSet: RuleSetQrLaboratorySpecimenCollectionDate
+* insert RuleSetQrLevel3SubQuestionnaire("laboratoryspecimencollectiondate", "Laboratory: sample collection date", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireLaboratorySpecimenCollectionDate")
+
+// "Dokumentierte Serokonversion" (issue #53) — another OPT-IN companion of RuleSetQrLaboratory,
+// inserted after the sample questions by the roots whose form asks it (Chikungunya today).
+// The module is ONE item, so the question lands directly in the "Labor" tab, after the sample.
 // Targets ChEkmObservationSeroconversion in Composition.section[laboratory].
 RuleSet: RuleSetQrLaboratorySeroconversion
 * insert RuleSetQrLevel3SubQuestionnaire("laboratoryseroconversion", "Laboratory: seroconversion", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireLaboratorySeroconversion")

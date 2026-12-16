@@ -67,11 +67,12 @@ Description: "Modular root questionnaire for the Chikungunya fever clinical find
 
 // --- Labor ---------------------------------------------------------------------------------------
 // The draft asks "Labor: Name/Tel." and "Entnahmedatum" in the Diagnose block; here, as on every
-// form, the Labor is a tab of its own right after Diagnose (issue #42). The shared module asks the
-// name (required) and the phone among its nine fields; "Probe" adds the Entnahmedatum — and the
-// optional Material, which the draft does not ask (OPEN QUESTIONS #3).
+// form, the Labor is a tab of its own right after Diagnose (issue #42). Decided for Chikungunya: the
+// Labor block, the Entnahmedatum and the Serokonversion, but NOT the Material. The shared module
+// asks the name (required) and the phone among its nine fields; the date comes from the date-only
+// sample module, directly in the tab without a "Probe" heading.
 * insert RuleSetQrLaboratory
-* insert RuleSetQrLaboratorySpecimen
+* insert RuleSetQrLaboratorySpecimenCollectionDate
 // "Dokumentierte Serokonversion" ja / nein — the last question of the Labor tab.
 * insert RuleSetQrLaboratorySeroconversion
 
@@ -119,10 +120,8 @@ Description: "Modular root questionnaire for the Chikungunya fever clinical find
 //  2. "KEINE" / "UNBEKANNT" in the manifestation list — on the draft, not offered here, as for Mpox
 //     and Hepatitis C: the item repeats, so "Fieber + keine" would be tickable (issue #38).
 //
-//  3. LABOR. The draft asks "Name/Tel." and "Entnahmedatum"; the shared modules ask the nine
-//     laboratory fields (name required) and, in "Probe", the optional Material on top. Whether
-//     Chikungunya keeps the Labor block at all is decided per pathogen (cross-cutting topic
-//     "Laborangaben"; for Malaria and Gelbfieber the idea is to move test details to the lab report).
+//  3. LABOR — DECIDED: the Labor block (the shared nine fields, name required), the Entnahmedatum
+//     and the Serokonversion; no Material (ChEkmQuestionnaireLaboratorySpecimenCollectionDate).
 //
 //  4. IMPFSTATUS, WHICH ROWS? The draft lists five rows and asks for each whether it is relevant for
 //     Chikungunya; nobody has commented yet. All five are assembled (decided for the starter, #53).

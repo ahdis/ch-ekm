@@ -9,7 +9,9 @@
 // row at all and mentions "Labor: Material" only in its un-mapped "Questionnaire" wish-list block.
 // SDC's $assemble cannot include a sub-questionnaire conditionally, so "shared module + opt-in
 // second module" is how a root says "my form asks these too": one extra `insert
-// RuleSetQrLaboratorySpecimen` right after `RuleSetQrLaboratory`.
+// RuleSetQrLaboratorySpecimen` right after `RuleSetQrLaboratory`. A form that asks the Entnahmedatum
+// but not the Material (Chikungunya) inserts ChEkmQuestionnaireLaboratorySpecimenCollectionDate
+// instead, which has the same `specimenCollectionDate` item and nothing else.
 //
 // Assembled INTO the `laboratory` section group (the "Labor" tab), after the nine laboratory fields,
 // so on screen the "Probe" sub-heading reads as a continuation of the Labor block — which is where

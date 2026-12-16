@@ -114,7 +114,7 @@
     },
     {
       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assembledFrom",
-      "valueCanonical": "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireLaboratorySpecimen|0.0.1"
+      "valueCanonical": "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireLaboratorySpecimenCollectionDate|0.0.1"
     },
     {
       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assembledFrom",
@@ -5581,8 +5581,9 @@
               "type": "string"
             },
             {
-              "linkId": "specimen",
-              "text": "Sample",
+              "linkId": "specimenCollectionDate",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmLabSpecimenForm#ChEkmLabSpecimenForm.collectionDate",
+              "text": "Sample collection date",
               "_text": {
                 "extension": [
                   {
@@ -5594,7 +5595,7 @@
                       },
                       {
                         "url": "content",
-                        "valueString": "Probe"
+                        "valueString": "Entnahmedatum"
                       }
                     ]
                   },
@@ -5607,7 +5608,7 @@
                       },
                       {
                         "url": "content",
-                        "valueString": "Échantillon"
+                        "valueString": "Date du prélèvement"
                       }
                     ]
                   },
@@ -5620,131 +5621,13 @@
                       },
                       {
                         "url": "content",
-                        "valueString": "Campione"
+                        "valueString": "Data del prelievo"
                       }
                     ]
                   }
                 ]
               },
-              "type": "group",
-              "item": [
-                {
-                  "linkId": "specimenCollectionDate",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmLabSpecimenForm#ChEkmLabSpecimenForm.collectionDate",
-                  "text": "Sample collection date",
-                  "_text": {
-                    "extension": [
-                      {
-                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                        "extension": [
-                          {
-                            "url": "lang",
-                            "valueCode": "de-CH"
-                          },
-                          {
-                            "url": "content",
-                            "valueString": "Entnahmedatum"
-                          }
-                        ]
-                      },
-                      {
-                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                        "extension": [
-                          {
-                            "url": "lang",
-                            "valueCode": "fr-CH"
-                          },
-                          {
-                            "url": "content",
-                            "valueString": "Date du prélèvement"
-                          }
-                        ]
-                      },
-                      {
-                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                        "extension": [
-                          {
-                            "url": "lang",
-                            "valueCode": "it-CH"
-                          },
-                          {
-                            "url": "content",
-                            "valueString": "Data del prelievo"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "type": "date"
-                },
-                {
-                  "linkId": "specimenType",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmLabSpecimenForm#ChEkmLabSpecimenForm.material",
-                  "text": "Material",
-                  "_text": {
-                    "extension": [
-                      {
-                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                        "extension": [
-                          {
-                            "url": "lang",
-                            "valueCode": "de-CH"
-                          },
-                          {
-                            "url": "content",
-                            "valueString": "Material"
-                          }
-                        ]
-                      },
-                      {
-                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                        "extension": [
-                          {
-                            "url": "lang",
-                            "valueCode": "fr-CH"
-                          },
-                          {
-                            "url": "content",
-                            "valueString": "Matériel"
-                          }
-                        ]
-                      },
-                      {
-                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                        "extension": [
-                          {
-                            "url": "lang",
-                            "valueCode": "it-CH"
-                          },
-                          {
-                            "url": "content",
-                            "valueString": "Materiale"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "type": "choice",
-                  "answerValueSet": "http://fhir.ch/ig/ch-elm/ValueSet/ch-elm-results-complete-spec",
-                  "_answerValueSet": {
-                    "extension": [
-                      {
-                        "url": "http://hl7.org/fhir/tools/StructureDefinition/binding-parameter",
-                        "extension": [
-                          {
-                            "url": "name",
-                            "valueCode": "useSupplement"
-                          },
-                          {
-                            "url": "expression",
-                            "valueString": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "date"
             },
             {
               "linkId": "seroconversion",
@@ -11276,6 +11159,6 @@
     }
   ],
   "version": "0.0.1",
-  "date": "2026-12-16T09:08:47+01:00",
+  "date": "2026-12-16T12:01:14+01:00",
   "description": "GENERATED FILE — do not edit by hand. Assembled from the modular questionnaire ChEkmQuestionnaireChikungunya and its sub-questionnaires via Questionnaire/$assemble (scripts/assemble-questionnaire.sh). Re-run that script after changing any child questionnaire to keep this resource in sync."
 }

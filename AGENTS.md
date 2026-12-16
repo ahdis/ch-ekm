@@ -279,7 +279,8 @@ and one element per form item, plus a `Mapping` to the corresponding profile.
   Hepatitis C "Wie" is still open (TODO.md).
 - **`ChEkmChikungunyaForm`** — the disease-level aggregate: its own `person` (full name, no gender
   identity), `manifestation` and five-row `immunization`, `laboratory` (`ChEkmLabForm`,
-  `ChEkmLabSpecimenForm`, `ChEkmLabSeroconversionForm`), `course` (hospitalisation, death), six
+  `ChEkmChikungunyaLabSpecimenForm` — the Entnahmedatum only, `material 0..0` —,
+  `ChEkmLabSeroconversionForm`), `course` (hospitalisation, death), six
   `previousIllness` rows (`ChEkmPreviousIllnessForm`), the generic `ChEkmExposureForm` and the
   treating-physician models.
 
@@ -479,7 +480,8 @@ decision for each, in an `OPEN QUESTIONS` block at the bottom of the root's FSH 
   instances in it are `…InvasivePneumococcalDisease`.
 - **Chikungunya** (`examples/Chikungunya/ChEkmQuestionnaireChikungunya.fsh`, issue #53) — the first
   form of the **vector-borne group** (Dengue, Zika, West Nile, … share its skeleton). Full name, no
-  gender identity, base `ChEkmExposure` (Wo / Wann, no "Wie"), Labor + Probe + Serokonversion, Verlauf.
+  gender identity, base `ChEkmExposure` (Wo / Wann, no "Wie"), Labor + Entnahmedatum (no Material) +
+  Serokonversion, Verlauf.
   Two blocks are shared by the whole group rather than per disease:
   `ChEkmQuestionnairePreviousIllnessVectorBorne` ("Vorangegangene Erkrankung(en)", six fixed rows
   "ja" + Jahr, `RuleSetQrPreviousIllnessRow`; each ticked row -> one `ChEkmConditionPreviousIllness`
@@ -487,7 +489,7 @@ decision for each, in an `OPEN QUESTIONS` block at the bottom of the root's FSH 
   `ChEkmQuestionnaireImmunizationVectorBorne` (five Impfstatus rows; extraction
   `RuleSetImmunizationEntriesVectorBorne` / `…SectionVectorBorne`, the 4 x 5 instances declared in the
   disease template, typed by its own profiles). Open: manifestation codes, Keine/Unbekannt (#38),
-  how much of the Labor block, which Impfstatus rows (#51), Exposition (#37, #39).
+  which Impfstatus rows (#51), Exposition (#37, #39).
 
 Sub-questionnaires are disease-agnostic and live in `input/fsh/questionnnaire/`; the per-disease
 root (`input/fsh/examples/<Organism>/ChEkmQuestionnaire<Organism>.fsh`) assembles the ones its form
@@ -508,7 +510,10 @@ by the lab address extraction. Hepatitis C, Mpox, invasive pneumococcal disease 
 assemble it, Gonorrhoea does not. Its OPT-IN companion
 `RuleSetQrLaboratorySpecimen` -> `ChEkmQuestionnaireLaboratorySpecimen` adds the two sample questions
 (Entnahmedatum + Material -> `ChEkmSpecimen`) as a "Probe" sub-group of the Labor tab, and is
-assembled by invasive pneumococcal disease and Chikungunya. A third opt-in,
+assembled by invasive pneumococcal disease. Its date-only alternative
+`RuleSetQrLaboratorySpecimenCollectionDate` -> `ChEkmQuestionnaireLaboratorySpecimenCollectionDate`
+puts the Entnahmedatum alone directly in the tab (Chikungunya: no Material); same linkId
+`specimenCollectionDate`, so the extraction is shared — insert one or the other. A third opt-in,
 `RuleSetQrLaboratorySeroconversion` -> `ChEkmQuestionnaireLaboratorySeroconversion`, adds
 "Dokumentierte Serokonversion" as the last item of the tab (Chikungunya):
 `$assemble` cannot include a child conditionally, so a form that asks more says so with one more

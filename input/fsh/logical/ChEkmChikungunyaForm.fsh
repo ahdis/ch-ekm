@@ -2,10 +2,10 @@
 // ChEkmQuestionnaireChikungunya.
 //
 // Source: the NASURE draft of the Chikungunya form (December 2026). Only the sections where this
-// form differs from the generic models get their own sub-form (Person, Manifestation, the Impfstatus
-// rows); Labor (incl. sample and seroconversion), Verlauf, the previous illnesses, Exposition and
-// the treating physician reuse the generic models unchanged, exactly as the questionnaire reuses the
-// shared sub-questionnaires.
+// form differs from the generic models get their own sub-form (Person, Manifestation, the sample
+// without the material, the Impfstatus rows); the laboratory, the seroconversion, Verlauf, the
+// previous illnesses, Exposition and the treating physician reuse the generic models unchanged,
+// exactly as the questionnaire reuses the shared sub-questionnaires.
 
 Logical: ChEkmChikungunyaForm
 Parent: Base
@@ -17,7 +17,7 @@ Characteristics: #can-be-target
 * manifestation 1..1 ChEkmChikungunyaManifestationForm "Diagnosis and manifestation"
 * laboratory 0..1 Base "Laboratory"
   * organization 0..1 ChEkmLabForm "Analysing laboratory"
-  * specimen 0..1 ChEkmLabSpecimenForm "Sample"
+  * specimen 0..1 ChEkmChikungunyaLabSpecimenForm "Sample (collection date only)"
   * seroconversion 0..1 ChEkmLabSeroconversionForm "Documented seroconversion"
 * course 0..1 Base "Course of the disease (Verlauf)"
   * hospitalisation 0..1 ChEkmHospitalisationForm "Hospitalisation"
@@ -68,6 +68,16 @@ Characteristics: #can-be-target
 * email 0..1
 * administrativeGender 1..1
 * genderIdentity 0..0
+
+// The Entnahmedatum only: the Chikungunya form does not ask the Material.
+Logical: ChEkmChikungunyaLabSpecimenForm
+Parent: ChEkmLabSpecimenForm
+Title: "CH EKM Form: Chikungunya - Laboratory - Sample"
+Description: "Logical model for the sample question of the form section 'Laboratory' (German form: 'Labor') of the Chikungunya clinical findings report: the collection date only, no material. One element per form item."
+Characteristics: #can-be-target
+
+* collectionDate 0..1
+* material 0..0
 
 Logical: ChEkmChikungunyaManifestationForm
 Parent: ChEkmManifestationForm

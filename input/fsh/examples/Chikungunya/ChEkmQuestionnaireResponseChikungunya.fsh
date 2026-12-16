@@ -7,8 +7,8 @@
 // linkIds mirror the ASSEMBLED questionnaire (chikungunya-form > person / manifestation-group /
 // laboratory / course / previousIllness / immunization / exposure / treatingPhysician), in its
 // order. Besides the two new blocks, the answers cover branches the other round trips do not:
-//   1. Probe: ONLY the Entnahmedatum, no Material -> the Dated Specimen WITHOUT `type` (invasive
-//      pneumococcal disease answers both).
+//   1. Entnahmedatum, the only sample question this form asks (no Material) -> the Dated Specimen
+//      WITHOUT `type` (invasive pneumococcal disease answers both).
 //   2. Dokumentierte Serokonversion "ja" -> a ChEkmObservationSeroconversion as the second entry of
 //      section[laboratory].
 //   3. Hospitalisation "ja" with the reason "Andere" -> Encounter.reasonCode sct#74964007 (Mpox
@@ -78,16 +78,15 @@ Description: "Example Chikungunya QuestionnaireResponse used as input to SDC tem
 * item[0].item[1].item[2].answer.valueDate = "2026-11-28"
 
 // --- Labor ---
-// Name and phone, as the draft asks ("Name/Tel."); the sample with the Entnahmedatum only; the
-// seroconversion "ja".
+// Name and phone, as the draft asks ("Name/Tel."); the Entnahmedatum, directly in the tab (no
+// "Probe" group); the seroconversion "ja".
 * item[0].item[2].linkId = "laboratory"
 * item[0].item[2].item[0].linkId = "labName"
 * item[0].item[2].item[0].answer.valueString = "LabSan GmbH"
 * item[0].item[2].item[1].linkId = "labPhone"
 * item[0].item[2].item[1].answer.valueString = "+36 87 987 65 43"
-* item[0].item[2].item[2].linkId = "specimen"
-* item[0].item[2].item[2].item[0].linkId = "specimenCollectionDate"
-* item[0].item[2].item[2].item[0].answer.valueDate = "2026-12-02"
+* item[0].item[2].item[2].linkId = "specimenCollectionDate"
+* item[0].item[2].item[2].answer.valueDate = "2026-12-02"
 * item[0].item[2].item[3].linkId = "seroconversion"
 * item[0].item[2].item[3].answer.valueCoding = $sct#373066001 "Yes (qualifier value)"
 

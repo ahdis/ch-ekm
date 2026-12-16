@@ -1,11 +1,12 @@
 // Modular sub-questionnaire: "Dokumentierte Serokonversion" (issue #53) — an OPT-IN companion of the
-// Labor section, like the sample (ChEkmQuestionnaireLaboratorySpecimen): inserted after it by the
-// roots whose form asks it (Chikungunya today), via RuleSetQrLaboratorySeroconversion.
+// Labor section, like the sample (ChEkmQuestionnaireLaboratorySpecimen, or ...SpecimenCollectionDate
+// for the date alone): inserted after it by the roots whose form asks it (Chikungunya today), via
+// RuleSetQrLaboratorySeroconversion.
 //
 // Source of truth: logical model ChEkmLabSeroconversionForm (-> ChEkmObservationSeroconversion).
 //
 // ONE item, no wrapping group: $assemble replaces the placeholder with it, so the question sits
-// directly in the "Labor" tab after the "Probe" sub-heading — a group would add a heading repeating
+// directly in the "Labor" tab after the sample questions — a group would add a heading repeating
 // the question.
 //
 // Ja / nein (radio buttons), as on the Chikungunya form. Optional; unanswered produces no Observation.
