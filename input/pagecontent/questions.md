@@ -27,18 +27,17 @@ Every FHIRPath is checked against the extracted example document of each disease
      wrap anywhere (dotted names prefer the <wbr> after each dot), and the disease columns are narrow
      tick columns with their names set vertically. */
   .qt-table td:nth-child(-n+5) { overflow-wrap: anywhere; }
-  .qt-table th:nth-child(n+6) { writing-mode: vertical-rl; transform: rotate(180deg); max-height: 9.5em;
-    vertical-align: bottom; text-align: left; padding: 6px 4px; }
+  .qt-table th:nth-child(n+6) { vertical-align: bottom; padding: 6px 4px; }
+  .qt-table .qt-vertical { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg);
+    max-height: 9.5em; text-align: left; }
   .qt-table td:nth-child(n+6) { text-align: center; }
   /* Fixed heading, like a frozen first row in Excel: the header cells stick to the top of the window
      while the table scrolls under them (no ancestor of the table clips its overflow, which sticky
      needs). The disease names wrap onto several vertical lines (max-height above) to keep the sticky
      row low; the inset shadow draws the header's bottom border, which a collapsed table border would
-     leave behind. */
+     leave behind. Only the span inside a disease header is turned, not the cell, so the shadow sits
+     at the bottom of every header cell alike. */
   .qt-table thead th { position: sticky; top: 0; z-index: 2; background-color: #fff; box-shadow: inset 0 -2px 0 #888; }
-  /* The disease headers are turned by rotate(180deg), which turns their shadow too: draw it at the
-     TOP of the unrotated box so that it ends up at the bottom, in line with the other headers. */
-  .qt-table thead th:nth-child(n+6) { box-shadow: inset 0 2px 0 #888; }
 </style>
 
 {% include questions-table.md %}

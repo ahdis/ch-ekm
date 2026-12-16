@@ -609,8 +609,12 @@ def write_md(rows, diseases):
     out.append('#### Questions')
     out.append('')
     short = {d['key']: d['label'] for d in diseases}
-    head = ['Question', 'Logical model element', 'FHIRPath', 'Answer "unknown"', 'Not answered'] + [short[d['key']] for d in diseases]
-    out.append('<table class="grid qt-table"><thead><tr>' + ''.join(f'<th>{md_cell(h)}</th>' for h in head) + '</tr></thead><tbody>')
+    head = ['Question', 'Logical model element', 'FHIRPath', 'Answer "unknown"', 'Not answered']
+    # The disease names are set vertically by their inner span (see questions.md): turning the span
+    # rather than the cell keeps the cell's borders where the other headers have theirs.
+    out.append('<table class="grid qt-table"><thead><tr>' + ''.join(f'<th>{md_cell(h)}</th>' for h in head)
+               + ''.join(f'<th><span class="qt-vertical">{md_cell(short[d["key"]])}</span></th>' for d in diseases)
+               + '</tr></thead><tbody>')
     section = None
     for row in rows:
         s = summarise(row, diseases)
