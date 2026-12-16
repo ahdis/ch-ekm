@@ -622,7 +622,7 @@ def write_md(rows, diseases):
         p0 = next(iter(row['per'].values()))
         if p0['section']['en'] != section:
             section = p0['section']['en']
-            out.append(f'<tr><td colspan="{len(head)}" class="qt-section"><b>{md_cell(section)}</b></td></tr>')
+            out.append(f'<tr><td colspan="{len(head) + len(diseases)}" class="qt-section"><b>{md_cell(section)}</b></td></tr>')
 
         def per(groups, render):
             if len(groups) == 1:
