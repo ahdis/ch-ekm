@@ -598,19 +598,25 @@ RuleSet: RuleSetQrCloseContactMpox
 // No "nein" / "unbekannt": a row that is not ticked is not reported. The year is enabled only while
 // "ja" is ticked, so an answered year implies the illness; the extraction relies on that.
 //
-// {code} is the illness (SNOMED CT), carried as the row group's `code` — it identifies the row, the
+// {code} is the illness (SNOMED CT), carried as the `code` of both items — it identifies the row, the
 // way the target disease identifies a vaccination row, and the question table
 // (scripts/generate-question-table.py) binds %targetDisease with it for %previousIllness.
 // {suffix} is appended to the linkIds so the rows can share one questionnaire; a bare word.
 RuleSet: RuleSetQrPreviousIllnessRow(suffix, code, text, text-de-CH, text-fr-CH, text-it-CH)
-// ONE row, FLAT in the tab (no group card per illness): the yes/no question is labelled with the
-// illness itself ("Dengue-Fieber  ( ) Ja  ( ) Nein"), and "Jahr" follows directly, shown once "Ja"
-// is ticked. Both items carry the illness as `code`, which the question table reads as
-// %targetDisease; the extraction template supplies it as Condition.code.
+// ONE row, FLAT in the tab (no group card per illness): a single tick box labelled with the illness
+// itself ("Dengue-Fieber  [ ]"), and "Jahr" follows directly, shown once the box is ticked. Both
+// items carry the illness as `code`, which the question table reads as %targetDisease; the
+// extraction template supplies it as Condition.code.
+// The `check-box` item control makes Smart Forms draw ONE box instead of "( ) Ja ( ) Nein" radio
+// buttons, so the form offers no "nein" it would then drop. The illness stays in the label column
+// (the box's own label is screen-reader only). Unticking a box stores `false`, which the extraction
+// treats like an unanswered row: only `true` produces a Condition.
 * item[=].item[+].linkId = "previousIllnessStatus{suffix}"
 * item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.previousIllness"
 * insert RuleSetQrLevel2Text({text}, {text-de-CH}, {text-fr-CH}, {text-it-CH})
 * item[=].item[=].type = #boolean
+* item[=].item[=].extension[+].url = $questionnaire-itemControl
+* item[=].item[=].extension[=].valueCodeableConcept = $item-control#check-box
 * item[=].item[=].code = $sct#{code}
 * item[=].item[+].linkId = "previousIllnessYear{suffix}"
 * item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmPreviousIllnessForm#ChEkmPreviousIllnessForm.year"

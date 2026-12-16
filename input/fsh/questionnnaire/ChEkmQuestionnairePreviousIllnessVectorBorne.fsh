@@ -9,8 +9,9 @@
 // another list writes its own module with RuleSetQrPreviousIllnessRow, the per-row rule set — the
 // Impfstatus pattern (RuleSetQrImmunizationRow).
 //
-// SIX FIXED ROWS, as on the form, each "☐ ja, Jahr: ____", listed flat in the tab: the yes/no
-// question is labelled with the illness and carries it as `code`, "Jahr" follows once "Ja" is ticked.
+// SIX FIXED ROWS, as on the form, each "☐ ja, Jahr: ____", listed flat in the tab: a tick box
+// (no "nein" / "unbekannt") labelled with the illness and carrying it as `code`, "Jahr" follows once
+// the box is ticked.
 // The extraction template supplies the illness as Condition.code.
 
 Instance: ChEkmQuestionnairePreviousIllnessVectorBorne
