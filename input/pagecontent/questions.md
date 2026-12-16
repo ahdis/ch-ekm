@@ -22,6 +22,14 @@ Every FHIRPath is checked against the extracted example document of each disease
   .qt-table code { white-space: normal; word-break: break-word; }
   .qt-table .qt-note { color: #555; font-size: 0.95em; }
   .qt-table .qt-section { background-color: #eef3f8; }
+  /* Keep the table inside the content column: it is far wider than the column otherwise, and the
+     page's own horizontal scrollbar sits at the very bottom of a long page. The text columns may
+     wrap anywhere (dotted names prefer the <wbr> after each dot), and the disease columns are narrow
+     tick columns with their names set vertically. */
+  .qt-table td:nth-child(-n+5) { overflow-wrap: anywhere; }
+  .qt-table th:nth-child(n+6) { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+    vertical-align: bottom; text-align: left; padding: 6px 4px; }
+  .qt-table td:nth-child(n+6) { text-align: center; }
 </style>
 
 {% include questions-table.md %}

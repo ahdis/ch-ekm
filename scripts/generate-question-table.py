@@ -584,8 +584,14 @@ def md_cell(text):
     return html.escape(text).replace('|', '&#124;').replace('\n', '<br/>')
 
 
+def wbr_dots(cell):
+    """A break opportunity after every dot, so long dotted names (ChEkmPersonForm.surnameInitial,
+    %patient.name.family) wrap at a dot in the narrow table columns rather than mid-word."""
+    return cell.replace('.', '.<wbr>')
+
+
 def code_lines(lines):
-    return '<br/>'.join(f"<code>{md_cell(m)}</code>" + (f"<br/><span class='qt-note'>{md_cell(c)}</span>" if c else '')
+    return '<br/>'.join(f"<code>{wbr_dots(md_cell(m))}</code>" + (f"<br/><span class='qt-note'>{md_cell(c)}</span>" if c else '')
                         for m, c in lines) or '–'
 
 
@@ -623,7 +629,7 @@ def write_md(rows, diseases):
         asked = per(s['asked'], lambda v: md_cell(v) if v else '')
         if asked.strip():
             q += f"<br/><span class='qt-note'>Asked when: {asked}</span>"
-        elem = per(s['elements'], lambda v: md_cell(v))
+        elem = per(s['elements'], lambda v: wbr_dots(md_cell(v)))
         values = per(s['values'], lambda v: code_lines(v))
         unknown = per(s['unknown'], lambda v: code_lines(v))
         missing = per(s['missing'], lambda v: md_cell(missing_text(v[0], v[1], v[2])) + (('<br/>' + code_lines(v[2])) if v[2] else ''))
