@@ -120,6 +120,19 @@ def main():
     check("red text", [r[1] for r in out["red"]], ["Vorschlag in Rot"])
     check("form field removed, no other field change", out["fields"], ["manifestation#84387000: form field removed"])
     check("only what is certain is taken over", set(adjust), set(MOVE) | set(REWORD))
+
+    # An answer option under a text that fits another option as well, or that means something else, is never taken over.
+    side = load_sidecar("hepatitisc", LANG)
+    adjusted = read(os.path.join(IMAGES, pdf_name("hepatitisc", LANG)))
+    texts = {"Leberzirrhose infolge chronischer Hepatitis C": "chronisch", "Ikterus": "Fieber", "Akute Hepatitis C": "akut"}
+    for e in adjusted["elements"]:
+        if e.get("text") in texts:
+            e["text"] = texts[e["text"]]
+    out, adjust, _ = diff_pdf.compare(side, adjusted, 0.75, set(), {})
+    check("doubtful options are uncertain", sorted(u[0] for u in out["uncertain"]),
+          ["hepatitisc-course-of-disease#831000119103", "manifestation#18165001"])
+    check("a shortened option is taken over", {i: e.get("text") for i, e in adjust.items()},
+          {"hepatitisc-course-of-disease#235866006.label": "akut"})
     return 1 if failures else 0
 
 

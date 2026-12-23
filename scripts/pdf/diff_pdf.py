@@ -205,6 +205,12 @@ def doubts(m, confirmed):
             out[key] = f"another text: '{r['text']}' or '{n['text']}'?"
         elif "#" in i and other_content(r["text"], n["text"]):
             out[key] = f"an answer option with another content: '{r['text']}' or '{n['text']}'?"
+        elif "#" in i and norm(r["text"]) != norm(n["text"]):
+            own = likeness(r["text"], n["text"])
+            for j, x in m.ref.items():                   # "chronisch": the hepatitis or the cirrhosis?
+                if j != i and x["kind"] == "label" and j.split("#")[0] == i.split("#")[0] \
+                        and likeness(x["text"], n["text"]) > own - 0.1:
+                    out[key] = f"'{n['text']}' fits '{r['text']}' and '{x['text']}'"
         for x in lost:
             new_words = words(x["text"]) - words(r["text"])
             if "#" in i and x["id"].split("#")[0] == i.split("#")[0] and new_words and new_words <= words(n["text"]):

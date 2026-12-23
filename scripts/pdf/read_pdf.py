@@ -202,7 +202,7 @@ def read(path, page_no=0):
     drawn = _drawings([n for n in nodes if isinstance(n, (LTLine, LTRect, LTCurve))], page.height)
     kept = []
     for d in drawn:                                      # a line through the middle of a text strikes it out
-        struck = [t for t in labels if d["kind"] == "line" and not t["rotated"]
+        struck = [t for t in labels if d["kind"] in ("line", "rule") and not t["rotated"]
                   and 0.15 * t["size"] < t["y"] - d["y"] < 0.55 * t["size"]
                   and min(d["x"] + d["w"], t["x"] + t["w"]) - max(d["x"], t["x"]) > 0.6 * min(d["w"], t["w"])]
         for t in struck:
