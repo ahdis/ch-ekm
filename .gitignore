@@ -17,3 +17,6 @@ TODO.md
 # mapping-sheet CSV exports (the discussion moved to the NASURE form harmonisation)
 Meldung zum klinischen Befund Infektionskrankheit*.csv
 AGENTS.md
+# Python
+__pycache__/
+.venv/

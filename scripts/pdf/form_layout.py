@@ -1,0 +1,591 @@
+"""Layout of a PDF form: layout file + questionnaire -> positioned elements ("atoms") and form fields.
+
+Used by generate_pdf.py. The layout language is described in input/pdf/README.md. No drawing here.
+"""
+import copy
+import hashlib
+import json
+import os
+import re
+
+import yaml
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PDF_DIR = os.path.join(ROOT, "input", "pdf")
+RESOURCES = os.path.join(ROOT, "input", "resources")
+IMAGES = os.path.join(ROOT, "input", "images")
+LANGS = ("de", "fr", "it")
+
+WIDTH, HEIGHT = 595.28, 841.89
+LEFT, RIGHT = 68.0, 578.5            # text; the rules start a little further left
+RULE_X, RULE_W = 66.7, 512.1
+BOTTOM = 830.0
+SIZE = 7.2
+BOX = 8.5
+PITCH = 14.0                         # baseline to baseline
+OPTIONS_X = 150.0                    # where the answers start in an automatic block
+DATE = {"date": "___/___/______", "month-year": "______/______"}
+MAX_OPTIONS = 14                     # an automatic block writes longer answer lists on a line
+
+FONT, BOLD = "LiberationSans", "LiberationSans-Bold"
+pdfmetrics.registerFont(TTFont(FONT, os.path.join(PDF_DIR, "fonts", "LiberationSans-Regular.ttf")))
+pdfmetrics.registerFont(TTFont(BOLD, os.path.join(PDF_DIR, "fonts", "LiberationSans-Bold.ttf")))
+
+
+class LayoutError(Exception):
+    pass
+
+
+def text_width(text, size=SIZE, bold=False):
+    return pdfmetrics.stringWidth(text, BOLD if bold else FONT, size)
+
+
+# --------------------------------------------------------------------------------------------------
+# Questionnaire
+# --------------------------------------------------------------------------------------------------
+
+class Questionnaire:
+    """The texts, answer options and structure of one per-language questionnaire."""
+
+    def __init__(self, root, lang):
+        self.path = os.path.join(RESOURCES, f"Questionnaire-{root}-{lang}-CH.json")
+        with open(self.path, encoding="utf-8") as f:
+            self.resource = json.load(f)
+        self.items, self.parents = {}, {}
+        self._index(self.resource["item"], [])
+
+    def _index(self, items, path):
+        for i in items:
+            self.items[i["linkId"]] = i
+            self.parents[i["linkId"]] = path
+            self._index(i.get("item", []), path + [i["linkId"]])
+
+    def text(self, link):
+        return self.items[link].get("text")
+
+    def options(self, link):
+        """{code: display}; an option without display shows its code (cantons)."""
+        out = {}
+        for o in self.items[link].get("answerOption", []):
+            c = o.get("valueCoding") or {}
+            out[c.get("code") or o.get("valueString")] = c.get("display") or c.get("code") or o.get("valueString")
+        return out
+
+    def leaves(self):
+        return [k for k, i in self.items.items() if i["type"] not in ("group", "display")]
+
+
+# --------------------------------------------------------------------------------------------------
+# Layout file
+# --------------------------------------------------------------------------------------------------
+
+def _load(name):
+    with open(os.path.join(PDF_DIR, "layout", name + ".yaml"), encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def form_names():
+    return sorted(f[:-5] for f in os.listdir(os.path.join(PDF_DIR, "layout"))
+                  if f.endswith(".yaml") and f != "shared.yaml")
+
+
+def _substitute(node, values):
+    if isinstance(node, str):
+        whole = re.fullmatch(r"\$\((\w+)\)", node)
+        if whole and whole.group(1) in values:
+            return copy.deepcopy(values[whole.group(1)])
+        return re.sub(r"\$\((\w+)\)", lambda m: str(values.get(m.group(1), m.group(0))), node)
+    if isinstance(node, list):
+        return [_substitute(n, values) for n in node]
+    if isinstance(node, dict):
+        return {_substitute(k, values): _substitute(v, values) for k, v in node.items()}
+    return node
+
+
+def _expand(entries, blocks):
+    """Replace {block: name, with: {...}, more keys} by the shared block; more keys override its own."""
+    out = []
+    for e in entries:
+        if "block" in e:
+            if e["block"] not in blocks:
+                raise LayoutError(f"unknown block '{e['block']}'")
+            block = _substitute(copy.deepcopy(blocks[e["block"]]), e.get("with", {}))
+            extra = {k: v for k, v in e.items() if k not in ("block", "with")}
+            if isinstance(block, dict):
+                block = [block]
+            elif extra:
+                raise LayoutError(f"block '{e['block']}' is a list of rows and takes no other keys")
+            for b in _expand(block, blocks):
+                out.append({**b, **extra})
+        else:
+            e = dict(e)
+            if "rows" in e:
+                e["rows"] = _expand(e["rows"], blocks)
+            out.append(e)
+    return out
+
+
+def _automatic_sections(q, layout):
+    """Sections for a questionnaire without a hand-made layout: a shared block where there is one for
+    the section, the generic rules of Compiler.automatic for the others."""
+    blocks = {"laboratory": "laboratory", "course": "course", "treatingPhysician": "physician"}
+    out = []
+    for group in q.resource["item"][0]["item"]:
+        link = group["linkId"]
+        if link == "person":
+            out.append({"block": "person-initials" if "surnameInitial" in q.items else "person"})
+        elif link in blocks:
+            out.append({"block": blocks[link]})
+        else:
+            out.append({"id": link, "title": {"item": link}, "rows": [{"auto": link}]})
+    return out + [{"block": "canton"}, {"block": "footnotes"}]
+
+
+# --------------------------------------------------------------------------------------------------
+# Placement
+# --------------------------------------------------------------------------------------------------
+
+class Compiler:
+    def __init__(self, name, lang):
+        self.name, self.lang = name, lang
+        self.layout = _load(name)
+        shared = _load("shared")
+        self.q = Questionnaire(self.layout["questionnaire"], lang)
+        sections = self.layout.get("sections", "auto")
+        if sections == "auto":
+            sections = _automatic_sections(self.q, self.layout)
+        self.sections = _expand(sections, shared["blocks"])
+        self.header = {**shared["header"], **self.layout.get("header", {})}
+        self.omit_shared = shared.get("omit", {})
+        self.omit = self.layout.get("omit") or {}
+        self.implied = [i for i in shared.get("implied", []) + self.layout.get("implied", [])
+                        if i["set"].split("#")[0] in self.q.items]
+        self.adjust = (self.layout.get("adjust") or {}).get(lang) or {}
+        self.errors, self.warnings = [], []
+        self.placed = set()           # linkIds and linkId#code
+        self.stretch, self.section = {}, None
+        self.compile()
+
+    # ---- texts
+
+    def words(self, spec, where):
+        """A text of the layout file in the language of the form."""
+        if isinstance(spec, dict) and "item" in spec:
+            return self.q.text(spec["item"]) or ""
+        if isinstance(spec, dict):
+            if self.lang not in spec:
+                self.errors.append(f"{where}: no {self.lang} text")
+                return spec.get("de", "?")
+            return str(spec[self.lang])
+        return str(spec)
+
+    # ---- atoms
+
+    def add(self, atom_id, **atom):
+        if atom_id in self.atoms:
+            self.errors.append(f"{atom_id}: placed twice")
+        self.atoms[atom_id] = {"id": atom_id, **atom}
+        return self.atoms[atom_id]
+
+    def label(self, atom_id, text, x, y, size=SIZE, bold=False, **more):
+        return self.add(atom_id, kind="label", text=text, x=x, y=y, w=text_width(text, size, bold), size=size,
+                        bold=bold, **more)
+
+    def field(self, name, owner, **spec):
+        if name in self.fields:
+            self.errors.append(f"{name}: two form fields with this name")
+        self.fields[name] = dict(name=name, owner=owner, **spec)
+
+    def known(self, key):
+        """linkId, code of a key; reports a key the questionnaire does not have."""
+        link, _, code = key.partition("#")
+        base = link.split("@")[0]
+        if link.startswith("pdf:"):
+            return link, code
+        if base not in self.q.items:
+            self.errors.append(f"{key}: not in the questionnaire")
+        elif code and code != "true" and code not in self.q.options(base):
+            self.errors.append(f"{key}: no such answer option")
+        return link, code
+
+    def mark(self, key):
+        self.placed.add(re.sub(r"@\d+", "", key))
+
+    def exists(self, cell):
+        """An `optional` cell or row is dropped when the questionnaire does not ask the question."""
+        if not cell.get("optional"):
+            return True
+        keys = [cell.get(k) for k in ("label", "check", "line") if cell.get(k)]
+        keys += [k for c in cell.get("cells", []) for k in (c.get("label"), c.get("check"), c.get("line")) if k]
+        return all(k.startswith("pdf:") or k.split("#")[0].split("@")[0] in self.q.items for k in keys)
+
+    # ---- rows
+
+    def cell(self, c, x, y):
+        """Place one cell at x; returns the x for the next one."""
+        x = c.get("x", x)
+        size, bold = c.get("size", SIZE), c.get("bold", False)
+        if "gap" in c:
+            return x + c["gap"]
+        if "label" in c:
+            key = c["label"]
+            if "text" in c:
+                text = self.words(c["text"], key)
+            else:
+                self.known(key)
+                text = self.q.text(key.split("@")[0]) if key.split("@")[0] in self.q.items else key
+                text = (text or "").rstrip(":?") + ("?" if (text or "").endswith("?") else ":")
+            a = self.label(key + ".label", text, x, y, size, bold)
+            return self.note(c, key, a) + 4
+        if "check" in c:
+            key = c["check"]
+            link, code = self.known(key)
+            codes = c.get("codes", [code])
+            for k in codes:
+                if not link.startswith("pdf:"):
+                    self.known(f"{link}#{k}")
+                self.mark(f"{link}#{k}")
+            for other in c.get("also", []):
+                self.known(other)
+                self.mark(other)
+            self.add(key + ".box", kind="box", x=x, y=y - 6.6, w=BOX, h=BOX)
+            base = link.split("@")[0]
+            if "text" in c:
+                text = self.words(c["text"], key)
+            elif code == "true":
+                text = self.q.text(base)
+            else:
+                text = self.q.options(base).get(code, "?") if base in self.q.items else "?"
+            a = self.label(key + ".label", text, x + BOX + 3.5, y, size, bold)
+            spec = dict(type="check", linkId=link, codes=codes)
+            spec.update({k: c[k] for k in ("also", "when") if k in c})
+            self.field(key, key + ".box", **spec)
+            return self.note(c, key, a) + 9
+        if "line" in c:
+            key, fmt = c["line"], c.get("format", "text")
+            link, _ = self.known(key)
+            self.mark(link)
+            for k in c.get("covers", []):
+                self.mark(k)
+            if fmt in DATE:
+                w = text_width(DATE[fmt], size)
+            else:
+                w = c["to"] - x if "to" in c else c.get("w", 100)
+            self.add(key + ".line", kind="line", format=fmt, x=x, y=y + 1.0, w=w, size=size)
+            if c.get("field", True):
+                parts = {"date": ("day", "month", "year"), "month-year": ("month", "year")}.get(fmt)
+                spec = dict(type="text", linkId=link)
+                spec.update({k: c[k] for k in ("from",) if k in c})
+                for p in parts or (None,):
+                    self.field(f"{key}#{p}" if p else key, key + ".line", **spec, **({"part": p} if p else {}))
+            return x + w + 8
+        raise LayoutError(f"cell without label, check, line or gap: {c}")
+
+    def note(self, c, key, atom):
+        end = atom["x"] + atom["w"]
+        if "note" in c:
+            n = self.label(key + ".note", c["note"], end + 0.5, atom["y"] - 2.6, 5.0)
+            end = n["x"] + n["w"]
+        return end
+
+    def cell_width(self, c):
+        keep = self.atoms, self.fields, self.errors, self.placed
+        self.atoms, self.fields, self.errors, self.placed = {}, {}, [], set()
+        end = self.cell({k: v for k, v in c.items() if k != "x"}, 0, 0)
+        self.atoms, self.fields, self.errors, self.placed = keep
+        return end
+
+    def row(self, r, y, first):
+        """Place one row below y (the last baseline); returns its last baseline."""
+        if "auto" in r:
+            for generated in self.automatic(r):
+                y = self.row(generated, y, False)
+            return y
+        if not self.exists(r):
+            return y
+        y = r["y"] if "y" in r else y + (r.get("h", PITCH) if not first else 0)
+        if "area" in r:
+            key = r["area"]
+            link, _ = self.known(key)
+            self.mark(link)
+            for k in r.get("covers", []):
+                if k in self.q.items:
+                    self.mark(k)
+            h = r["height"] + (self.stretch.get(self.section, 0) if r.get("stretch") else 0)
+            x = r.get("x", LEFT)
+            self.add(key + ".area", kind="area", x=x, y=y - 6, w=r.get("w", RIGHT - x), h=h)
+            self.field(key, key + ".area", type="area", linkId=link,
+                       **({"covers": [k for k in r["covers"] if k in self.q.items]} if "covers" in r else {}))
+            return y - 6 + h
+        cells = [c for c in r["cells"] if self.exists(c)]
+        x, start = r.get("x", LEFT), None
+        for c in cells:
+            if r.get("wrap"):
+                x0 = c.get("x", x)
+                if start is None and "check" in c:
+                    start = x0
+                if start is not None and x0 + self.cell_width(c) - 9 > RIGHT:
+                    c = {k: v for k, v in c.items() if k != "x"}
+                    x, y = start, y + r.get("pitch", 13)
+            x = self.cell(c, x, y)
+        return y
+
+    # ---- automatic rows
+
+    def automatic(self, spec):
+        """Rows for the questions of a group, by general rules: short answer lists as check boxes, the rest as
+        write-in lines, questions packed next to each other while they fit."""
+        copies = spec.get("copies", {})
+        rows, line, used = [], [], 0.0
+
+        def flush():
+            nonlocal line, used
+            if line:
+                rows.append({"cells": line})
+            line, used = [], 0.0
+
+        def put(cells):
+            nonlocal used
+            width = sum(self.cell_width(c) for c in cells)
+            if line and LEFT + used + width > RIGHT:
+                flush()
+            if used:
+                cells[0] = {**cells[0], "x": LEFT + used}
+            line.extend(cells)
+            used += width + 4
+
+        def walk(items, suffix, depth):
+            for i in items:
+                link = i["linkId"]
+                key = link + suffix
+                if link in self.omit or link in self.omit_shared:
+                    continue
+                if i["type"] == "group":
+                    flush()
+                    n = copies.get(link, 1)
+                    if i.get("text"):
+                        rows.append({"cells": [{"label": key, "bold": depth > 0}]})
+                    if i.get("repeats") and link not in copies:
+                        self.warnings.append(f"{link}: may repeat, one copy on the form (set `copies`)")
+                    for k in range(1, n + 1):
+                        walk(i.get("item", []), suffix if k == 1 else f"@{k}", depth + 1)
+                    flush()
+                    continue
+                opts = self.q.options(link)
+                head = [{"label": key}] if i.get("text") else []
+                if i["type"] == "boolean":
+                    put([{"check": key + "#true"}])
+                elif i["type"] in ("choice", "open-choice") and 0 < len(opts) <= MAX_OPTIONS:
+                    cells = head + [{"check": f"{key}#{c}"} for c in opts]
+                    if i["type"] == "open-choice":
+                        cells.insert(len(head), {"line": key, "w": 110})
+                    if sum(self.cell_width(c) for c in cells) > RIGHT - LEFT:
+                        flush()
+                        w = self.cell_width(head[0]) if head else 0
+                        if LEFT + w < OPTIONS_X:
+                            cells[len(head)]["x"] = OPTIONS_X
+                        rows.append({"cells": cells, "wrap": True})
+                    else:
+                        put(cells)
+                else:
+                    fmt = "date" if i["type"] == "date" else "text"
+                    w = 28 if i["type"] == "integer" else 120
+                    put(head + [{"line": key, "format": fmt, "w": w}])
+
+        walk(self.q.items[spec["auto"]].get("item", []), "", 0)
+        flush()
+        return rows
+
+    # ---- page
+
+    def place_header(self):
+        h = self.header
+        self.add("header.logo", kind="placeholder", x=37, y=28, w=160, h=38, text=self.words(h["logo"], "logo"))
+        for n, (key, y, bold) in enumerate([("department", 35.7, False), ("office", 48.7, True), ("division", 57.7, False)]):
+            self.label(f"header.{key}", self.words(h[key], key), 242.3, y, 7.5, bold)
+        self.add("header.office-use", kind="frame", x=453.3, y=27.4, w=124.7, h=44.2, dashed=True)
+        self.label("header.year", str(h["year"]), 443, 52, 9, colour="#808080", rotated=True)
+        self.label("header.leave-empty", self.words(h["leave-empty"], "leave-empty"), 450.5, 58, 6, rotated=True)
+        self.label("header.title", self.words(self.layout["title"], "title"), 66.6, 98.5, 20, True)
+        x = max(242.1, self.atoms["header.title"]["x"] + self.atoms["header.title"]["w"] + 10)
+        self.label("header.subtitle", self.words(h["subtitle"], "subtitle"), x, 98.5, 10)
+        lines = self.words(self.layout.get("deadline", h["deadline"]), "deadline").split("\n")
+        for n, line in enumerate(lines):
+            a = self.label(f"header.deadline-{n + 1}", line, 453.3, 84 + 9.7 * n, 8)
+        self.label("header.deadline.note", "a", a["x"] + a["w"] + 0.5, a["y"] - 3.4, 5.5)
+
+    def place(self):
+        self.atoms, self.fields, self.placed = {}, {}, set()
+        self.errors, self.warnings = [], []
+        self.place_header()
+        y = self.header.get("body", 110.0)
+        self.section_ends = []
+        for s in self.sections:
+            self.section = s["id"]
+            if "y" in s:
+                if y > s["y"] + 0.5:
+                    self.errors.append(f"section {s['id']}: starts at {s['y']}, the section above ends at {y:.1f}")
+                y = s["y"]
+            top = y
+            if s.get("rule", True):
+                self.add(f"{s['id']}.rule", kind="rule", x=RULE_X, y=y, w=RULE_W)
+            y += s.get("title-offset", 9.8)
+            first = True
+            if "title" in s:
+                a = self.label(f"{s['id']}.title", self.words(s["title"], s["id"]), LEFT, y, SIZE, True)
+                x = a["x"] + a["w"] + 8
+                for c in s.get("beside", []):
+                    x = self.cell(c, x, y)
+                first = False
+            for r in s.get("rows", []):
+                y = self.row(r, y, first)
+                first = False
+            y += s.get("after", 5.0)
+            self.section_ends.append((s["id"], top, y))
+        self.label("footer.version", str(self.layout.get("version", self.header["year"])), 578.5, 836.0, 6, align="right")
+        a = self.atoms["footer.version"]
+        a["x"] -= a["w"]
+        return y
+
+    def compile(self):
+        end = self.place()
+        free = []                     # sections with a `stretch` area: fill up to the next section with a fixed y,
+        for i, s in enumerate(self.sections):                               # or share what is left on the page
+            following = [n for n in self.sections[i + 1:] if "y" in n]
+            if any(r.get("stretch") for r in s.get("rows", [])):
+                if following and following[0] is self.sections[i + 1]:
+                    self.stretch[s["id"]] = max(0, following[0]["y"] - self.section_ends[i][2])
+                elif not following:
+                    free.append(s["id"])
+        for section in free:
+            self.stretch[section] = max(0, min((BOTTOM - end) / len(free), 40.0))
+        if self.stretch:
+            end = self.place()
+        self.end = end
+        if end > BOTTOM + 0.5:
+            self.errors.append(f"the content does not fit one page: it ends at {end:.1f} pt, the limit is {BOTTOM:.0f} "
+                               f"({end - BOTTOM:.0f} pt or {(end - BOTTOM) / PITCH:.1f} rows too many)")
+        self.apply_adjustments()
+        self.place_fields()
+        self.check_coverage()
+        self.check_geometry()
+
+    def apply_adjustments(self):
+        """`adjust`: what was taken over from an adjusted PDF, by atom id, for this language."""
+        for atom_id, change in self.adjust.items():
+            if atom_id.endswith(".field"):
+                continue
+            a = self.atoms.get(atom_id)
+            if a is None:
+                self.errors.append(f"adjust: {atom_id} is not on the form any more")
+                continue
+            if "text" in change:
+                a["text"] = change["text"]
+            if "size" in change:
+                a["size"] = change["size"]
+            if "text" in change or "size" in change:
+                a["w"] = text_width(a["text"], a["size"], a.get("bold", False))
+            if "at" in change:
+                a["x"], a["y"] = change["at"]
+            if "w" in change:
+                a["w"] = change["w"]
+            a["adjusted"] = True
+
+    def place_fields(self):
+        for name, f in self.fields.items():
+            a = self.atoms[f["owner"]]
+            if a["kind"] == "box":
+                box = (a["x"], a["y"], a["w"], a["h"])
+            elif a["kind"] == "area":
+                box = (a["x"], a["y"], a["w"], a["h"])
+            elif "part" in f:
+                pattern = DATE[a["format"]]
+                groups = [m.span() for m in re.finditer("_+", pattern)]
+                parts = ("day", "month", "year") if a["format"] == "date" else ("month", "year")
+                s, e = groups[parts.index(f["part"])]
+                x0 = a["x"] + text_width(pattern[:s], a["size"])
+                box = (x0, a["y"] - 9.5, text_width(pattern[s:e], a["size"]), 10)
+            else:
+                box = (a["x"], a["y"] - 9.5, a["w"], 10)
+            f["x"], f["y"], f["w"], f["h"] = box
+            change = self.adjust.get(name + ".field")
+            if change:
+                f["x"], f["y"] = change["at"]
+        for atom_id in self.adjust:
+            if atom_id.endswith(".field") and atom_id[:-6] not in self.fields:
+                self.errors.append(f"adjust: {atom_id} is not on the form any more")
+
+    # ---- checks
+
+    def check_coverage(self):
+        """Every question and every answer option is on the form, implied, or left out with a reason."""
+        for i in self.implied:
+            self.known(i["set"])
+            self.mark(i["set"])
+        for key in self.omit:
+            self.known(key)
+            if key in self.placed:
+                self.errors.append(f"omit: {key} is on the form")
+        omitted = {**self.omit_shared, **self.omit}
+        self.left_out = {}
+        for link in self.q.leaves():
+            opts = self.q.options(link)
+            with_codes = [c for c in opts if f"{link}#{c}" in self.placed]
+            if link in self.placed or f"{link}#true" in self.placed:
+                continue
+            if with_codes:
+                for c, display in opts.items():
+                    if c in with_codes:
+                        continue
+                    if f"{link}#{c}" in omitted:
+                        self.left_out[f"{link}#{c}"] = omitted[f"{link}#{c}"]
+                    else:
+                        self.errors.append(f"{link}#{c} ({display}): answer option neither on the form nor in `omit`")
+            elif link in omitted:
+                self.left_out[link] = omitted[link]
+            else:
+                self.errors.append(f"{link} ({self.q.text(link)}): question neither on the form nor in `omit`")
+
+    def check_geometry(self):
+        rects = []
+        for a in self.atoms.values():
+            if a.get("rotated") or a["kind"] in ("placeholder", "frame", "area"):
+                continue
+            if a["kind"] == "label":
+                for ch in a["text"]:
+                    if ord(ch) not in pdfmetrics.getFont(FONT).face.charToGlyph:
+                        self.errors.append(f"{a['id']}: the font has no '{ch}'")
+                r = (a["x"], a["y"] - 0.72 * a["size"], a["x"] + a["w"], a["y"] + 0.1 * a["size"])
+            elif a["kind"] == "box":
+                r = (a["x"], a["y"], a["x"] + a["w"], a["y"] + a["h"])
+            else:
+                r = (a["x"], a["y"] - 0.3, a["x"] + a["w"], a["y"] + 0.3)
+            if r[0] < 30 or r[2] > RIGHT + 3.5 or r[1] < 15 or r[3] > HEIGHT - 4:
+                self.errors.append(f"{a['id']}: outside the page margins (x {r[0]:.0f} to {r[2]:.0f}, y {r[3]:.0f})")
+            rects.append((a, r))
+        rects.sort(key=lambda t: t[1][1])
+        for i, (a, r) in enumerate(rects):
+            for b, s in rects[i + 1:]:
+                if s[1] >= r[3]:
+                    break
+                dx, dy = min(r[2], s[2]) - max(r[0], s[0]), min(r[3], s[3]) - max(r[1], s[1])
+                if dx > 0.8 and dy > 0.8:
+                    msg = f"{a['id']} and {b['id']} overlap"
+                    # A position the reviewer chose is taken as it is, but reported.
+                    (self.warnings if a.get("adjusted") or b.get("adjusted") else self.errors).append(msg)
+
+    # ---- result
+
+    def sidecar(self):
+        elements = []
+        for a in self.atoms.values():
+            elements.append({k: round(v, 2) if isinstance(v, float) else v for k, v in a.items() if k != "adjusted"})
+        fields = {}
+        for name, f in self.fields.items():
+            fields[name] = {k: round(v, 2) if isinstance(v, float) else v for k, v in f.items() if k != "name"}
+        body = dict(form=self.name, language=self.lang, questionnaire=self.layout["questionnaire"],
+                    implied=self.implied, elements=elements, fields=fields, leftOut=self.left_out)
+        digest = hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+        return {"id": f"{self.name}-{self.lang}-{digest}", **body}

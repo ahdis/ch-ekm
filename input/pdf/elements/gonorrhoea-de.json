@@ -1,0 +1,1477 @@
+{
+ "id": "gonorrhoea-de-ada7f24c3623",
+ "form": "gonorrhoea",
+ "language": "de",
+ "questionnaire": "ChEkmQuestionnaireGonorrhoea",
+ "implied": [],
+ "elements": [
+  {
+   "id": "header.logo",
+   "kind": "placeholder",
+   "x": 37,
+   "y": 28,
+   "w": 160,
+   "h": 38,
+   "text": "Platzhalter Logo Bund"
+  },
+  {
+   "id": "header.department",
+   "kind": "label",
+   "text": "Eidgenössisches Departement des Innern EDI",
+   "x": 242.3,
+   "y": 35.7,
+   "w": 153.83,
+   "size": 7.5,
+   "bold": false
+  },
+  {
+   "id": "header.office",
+   "kind": "label",
+   "text": "Bundesamt für Gesundheit BAG",
+   "x": 242.3,
+   "y": 48.7,
+   "w": 115.01,
+   "size": 7.5,
+   "bold": true
+  },
+  {
+   "id": "header.division",
+   "kind": "label",
+   "text": "Direktionsbereich Öffentliche Gesundheit",
+   "x": 242.3,
+   "y": 57.7,
+   "w": 136.32,
+   "size": 7.5,
+   "bold": false
+  },
+  {
+   "id": "header.office-use",
+   "kind": "frame",
+   "x": 453.3,
+   "y": 27.4,
+   "w": 124.7,
+   "h": 44.2,
+   "dashed": true
+  },
+  {
+   "id": "header.year",
+   "kind": "label",
+   "text": "2027",
+   "x": 443,
+   "y": 52,
+   "w": 20.02,
+   "size": 9,
+   "bold": false,
+   "colour": "#808080",
+   "rotated": true
+  },
+  {
+   "id": "header.leave-empty",
+   "kind": "label",
+   "text": "leer lassen",
+   "x": 450.5,
+   "y": 58,
+   "w": 29.02,
+   "size": 6,
+   "bold": false,
+   "rotated": true
+  },
+  {
+   "id": "header.title",
+   "kind": "label",
+   "text": "Gonorrhoe",
+   "x": 66.6,
+   "y": 98.5,
+   "w": 103.33,
+   "size": 20,
+   "bold": true
+  },
+  {
+   "id": "header.subtitle",
+   "kind": "label",
+   "text": "Meldung zum klinischen Befund",
+   "x": 242.1,
+   "y": 98.5,
+   "w": 141.19,
+   "size": 10,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-1",
+   "kind": "label",
+   "text": "Bitte ausgefüllt innerhalb 1 Woche",
+   "x": 453.3,
+   "y": 84.0,
+   "w": 121.41,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-2",
+   "kind": "label",
+   "text": "an Kantonsärztin/-arzt senden",
+   "x": 453.3,
+   "y": 93.7,
+   "w": 106.73,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-3",
+   "kind": "label",
+   "text": "(nicht direkt ans BAG).",
+   "x": 453.3,
+   "y": 103.4,
+   "w": 80.47,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline.note",
+   "kind": "label",
+   "text": "a",
+   "x": 534.27,
+   "y": 100.0,
+   "w": 3.06,
+   "size": 5.5,
+   "bold": false
+  },
+  {
+   "id": "person.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 121.3,
+   "w": 512.1
+  },
+  {
+   "id": "person.title",
+   "kind": "label",
+   "text": "Angaben zur betroffenen Person",
+   "x": 68.0,
+   "y": 131.1,
+   "w": 111.61,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "surnameInitial.label",
+   "kind": "label",
+   "text": "Initiale Name:",
+   "x": 68.0,
+   "y": 148.1,
+   "w": 44.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "surnameInitial.line",
+   "kind": "line",
+   "format": "text",
+   "x": 115.8,
+   "y": 149.1,
+   "w": 20,
+   "size": 7.2
+  },
+  {
+   "id": "givennameInitial.label",
+   "kind": "label",
+   "text": "Initiale Vorname:",
+   "x": 143.4,
+   "y": 148.1,
+   "w": 54.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "givennameInitial.line",
+   "kind": "line",
+   "format": "text",
+   "x": 200.9,
+   "y": 149.1,
+   "w": 20,
+   "size": 7.2
+  },
+  {
+   "id": "dateOfBirth.label",
+   "kind": "label",
+   "text": "Geburtsdatum:",
+   "x": 244.5,
+   "y": 148.1,
+   "w": 47.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "dateOfBirth.line",
+   "kind": "line",
+   "format": "date",
+   "x": 295.6,
+   "y": 149.1,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "nationality.label",
+   "kind": "label",
+   "text": "Nationalität:",
+   "x": 361.9,
+   "y": 148.1,
+   "w": 38.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "nationality.line",
+   "kind": "line",
+   "format": "text",
+   "x": 404.9,
+   "y": 149.1,
+   "w": 156.1,
+   "size": 7.2
+  },
+  {
+   "id": "zipCity.label",
+   "kind": "label",
+   "text": "PLZ / Wohnort:",
+   "x": 68.0,
+   "y": 165.6,
+   "w": 48.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "zipCode.line",
+   "kind": "line",
+   "format": "text",
+   "x": 121.4,
+   "y": 166.6,
+   "w": 30,
+   "size": 7.2
+  },
+  {
+   "id": "city.line",
+   "kind": "line",
+   "format": "text",
+   "x": 153,
+   "y": 166.6,
+   "w": 123.5,
+   "size": 7.2
+  },
+  {
+   "id": "canton.label",
+   "kind": "label",
+   "text": "Kanton:",
+   "x": 281,
+   "y": 165.6,
+   "w": 24.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "canton.line",
+   "kind": "line",
+   "format": "text",
+   "x": 308,
+   "y": 166.6,
+   "w": 61,
+   "size": 7.2
+  },
+  {
+   "id": "country.label",
+   "kind": "label",
+   "text": "Wohnsitzland, falls nicht CH:",
+   "x": 374.5,
+   "y": 165.6,
+   "w": 91.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "country.line",
+   "kind": "line",
+   "format": "text",
+   "x": 480,
+   "y": 166.6,
+   "w": 97.5,
+   "size": 7.2
+  },
+  {
+   "id": "administrativeGender.label",
+   "kind": "label",
+   "text": "Administratives Geschlecht:",
+   "x": 68.0,
+   "y": 186.5,
+   "w": 88.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "administrativeGender#male.box",
+   "kind": "box",
+   "x": 166.9,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "administrativeGender#male.label",
+   "kind": "label",
+   "text": "männlich",
+   "x": 178.9,
+   "y": 186.5,
+   "w": 28.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "administrativeGender#female.box",
+   "kind": "box",
+   "x": 214.2,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "administrativeGender#female.label",
+   "kind": "label",
+   "text": "weiblich",
+   "x": 226.2,
+   "y": 186.5,
+   "w": 25.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "genderIdentity.label",
+   "kind": "label",
+   "text": "trans Person:",
+   "x": 343.6,
+   "y": 186.5,
+   "w": 42.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "genderIdentity#373067005.box",
+   "kind": "box",
+   "x": 394.2,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "genderIdentity#373067005.label",
+   "kind": "label",
+   "text": "Nein",
+   "x": 406.2,
+   "y": 186.5,
+   "w": 14.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "genderIdentity#1332083003.box",
+   "kind": "box",
+   "x": 427.2,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "genderIdentity#1332083003.label",
+   "kind": "label",
+   "text": "trans Mann",
+   "x": 439.2,
+   "y": 186.5,
+   "w": 36.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "genderIdentity#1332082008.box",
+   "kind": "box",
+   "x": 481.8,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "genderIdentity#1332082008.label",
+   "kind": "label",
+   "text": "trans Frau",
+   "x": 493.8,
+   "y": 186.5,
+   "w": 32.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 212.5,
+   "w": 512.1
+  },
+  {
+   "id": "manifestation.title",
+   "kind": "label",
+   "text": "Diagnose und Manifestation",
+   "x": 68.0,
+   "y": 222.3,
+   "w": 96.0,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "manifestation.label",
+   "kind": "label",
+   "text": "Manifestation:",
+   "x": 68.0,
+   "y": 239.3,
+   "w": 44.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#264931009.box",
+   "kind": "box",
+   "x": 152.8,
+   "y": 232.7,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#264931009.label",
+   "kind": "label",
+   "text": "Symptomatisch",
+   "x": 164.8,
+   "y": 239.3,
+   "w": 49.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#264931009.note",
+   "kind": "label",
+   "text": "b",
+   "x": 214.52,
+   "y": 236.7,
+   "w": 2.78,
+   "size": 5.0,
+   "bold": false
+  },
+  {
+   "id": "manifestation#84387000.box",
+   "kind": "box",
+   "x": 152.8,
+   "y": 249.7,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#84387000.label",
+   "kind": "label",
+   "text": "Asymptomatisch",
+   "x": 164.8,
+   "y": 256.3,
+   "w": 52.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationBeginDate.label",
+   "kind": "label",
+   "text": "Manifestationsbeginn:",
+   "x": 68.0,
+   "y": 280.3,
+   "w": 70.05,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationBeginDate.date.label",
+   "kind": "label",
+   "text": "Datum:",
+   "x": 150,
+   "y": 280.3,
+   "w": 23.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationBeginDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 177,
+   "y": 281.3,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "manifestationBeginUnknown#261665006.box",
+   "kind": "box",
+   "x": 242.5,
+   "y": 273.7,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationBeginUnknown#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 254.5,
+   "y": 280.3,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposure.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 357.3,
+   "w": 512.1
+  },
+  {
+   "id": "exposure.title",
+   "kind": "label",
+   "text": "Angaben zur Exposition",
+   "x": 68.0,
+   "y": 367.1,
+   "w": 82.4,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "exposure.hint.label",
+   "kind": "label",
+   "text": "(aus Sicht des Arztes / der Ärztin; bitte die wahrscheinlichste Möglichkeit angeben)",
+   "x": 158.4,
+   "y": 367.1,
+   "w": 263.33,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHow.label",
+   "kind": "label",
+   "text": "Wie:",
+   "x": 68.0,
+   "y": 391.1,
+   "w": 14.4,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:sexualContact.box",
+   "kind": "box",
+   "x": 175.7,
+   "y": 384.5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:sexualContact.label",
+   "kind": "label",
+   "text": "Sexualkontakt mit infizierter Person:",
+   "x": 187.7,
+   "y": 391.1,
+   "w": 114.85,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowSexualContactPartner#female.box",
+   "kind": "box",
+   "x": 342.8,
+   "y": 384.5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureHowSexualContactPartner#female.label",
+   "kind": "label",
+   "text": "Frau",
+   "x": 354.8,
+   "y": 391.1,
+   "w": 14.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowSexualContactPartner#male.box",
+   "kind": "box",
+   "x": 378.6,
+   "y": 384.5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureHowSexualContactPartner#male.label",
+   "kind": "label",
+   "text": "Mann",
+   "x": 390.6,
+   "y": 391.1,
+   "w": 18.01,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowSexualContactPartner#261665006.box",
+   "kind": "box",
+   "x": 417.61,
+   "y": 384.5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureHowSexualContactPartner#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 429.61,
+   "y": 391.1,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowRelationshipType.label",
+   "kind": "label",
+   "text": "Art der Beziehung:",
+   "x": 243.8,
+   "y": 410.6,
+   "w": 59.64,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowRelationshipType#steady-partner.box",
+   "kind": "box",
+   "x": 307.5,
+   "y": 404.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureHowRelationshipType#steady-partner.label",
+   "kind": "label",
+   "text": "Fester Partner",
+   "x": 319.5,
+   "y": 410.6,
+   "w": 46.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowRelationshipType#non-steady-partner.box",
+   "kind": "box",
+   "x": 307.5,
+   "y": 420.3,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureHowRelationshipType#non-steady-partner.label",
+   "kind": "label",
+   "text": "Nicht fester Partner",
+   "x": 319.5,
+   "y": 426.9,
+   "w": 62.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowRelationshipType#offered-paid-sex.box",
+   "kind": "box",
+   "x": 307.5,
+   "y": 436.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureHowRelationshipType#offered-paid-sex.label",
+   "kind": "label",
+   "text": "Angebot von bezahltem Sex",
+   "x": 319.5,
+   "y": 443.2,
+   "w": 90.06,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowRelationshipType#used-paid-sex.box",
+   "kind": "box",
+   "x": 307.5,
+   "y": 452.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureHowRelationshipType#used-paid-sex.label",
+   "kind": "label",
+   "text": "Inanspruchnahme von bezahltem Sex",
+   "x": 319.5,
+   "y": 459.5,
+   "w": 120.87,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:otherTransmission.box",
+   "kind": "box",
+   "x": 175.7,
+   "y": 474.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:otherTransmission.label",
+   "kind": "label",
+   "text": "andere:",
+   "x": 187.7,
+   "y": 481.0,
+   "w": 24.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureHowOtherTransmission.line",
+   "kind": "line",
+   "format": "text",
+   "x": 221.12,
+   "y": 482.0,
+   "w": 184,
+   "size": 7.2
+  },
+  {
+   "id": "exposureHowUnknown#true.box",
+   "kind": "box",
+   "x": 175.7,
+   "y": 488.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureHowUnknown#true.label",
+   "kind": "label",
+   "text": "unbekannt",
+   "x": 187.7,
+   "y": 495.5,
+   "w": 33.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "physician.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 578.4,
+   "w": 512.1
+  },
+  {
+   "id": "physician.title",
+   "kind": "label",
+   "text": "Arzt/Ärztin",
+   "x": 68.0,
+   "y": 588.2,
+   "w": 36.4,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "physician.hint.label",
+   "kind": "label",
+   "text": "(Name, Adresse, Tel., E-Mail)",
+   "x": 123.5,
+   "y": 588.2,
+   "w": 94.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:remarks.label",
+   "kind": "label",
+   "text": "Bemerkungen",
+   "x": 342.2,
+   "y": 588.2,
+   "w": 48.01,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "treatingPhysician.area",
+   "kind": "area",
+   "x": 68.0,
+   "y": 592.2,
+   "w": 264,
+   "h": 62
+  },
+  {
+   "id": "pdf:remarks.area",
+   "kind": "area",
+   "x": 342.2,
+   "y": 592.2,
+   "w": 236.3,
+   "h": 62
+  },
+  {
+   "id": "pdf:reportDate.label",
+   "kind": "label",
+   "text": "Datum:",
+   "x": 68.0,
+   "y": 669,
+   "w": 23.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:reportDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 98.5,
+   "y": 670.0,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "pdf:signature.label",
+   "kind": "label",
+   "text": "Unterschrift:",
+   "x": 162.9,
+   "y": 669,
+   "w": 38.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:signature.line",
+   "kind": "line",
+   "format": "text",
+   "x": 208.7,
+   "y": 670.0,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "canton.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 675.7,
+   "w": 512.1
+  },
+  {
+   "id": "canton.title",
+   "kind": "label",
+   "text": "Kantonsarzt/-ärztin",
+   "x": 68.0,
+   "y": 685.5,
+   "w": 65.2,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "pdf:cantonalPhysician.area",
+   "kind": "area",
+   "x": 68.0,
+   "y": 689.5,
+   "w": 510.5,
+   "h": 39.4
+  },
+  {
+   "id": "pdf:measures.label",
+   "kind": "label",
+   "text": "Massnahmen:",
+   "x": 68.0,
+   "y": 742.9,
+   "w": 45.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measures#no.box",
+   "kind": "box",
+   "x": 123.9,
+   "y": 736.3,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:measures#no.label",
+   "kind": "label",
+   "text": "nein",
+   "x": 135.9,
+   "y": 742.9,
+   "w": 13.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measures#yes.box",
+   "kind": "box",
+   "x": 157.8,
+   "y": 736.3,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:measures#yes.label",
+   "kind": "label",
+   "text": "ja:",
+   "x": 169.8,
+   "y": 742.9,
+   "w": 7.6,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measuresText.line",
+   "kind": "line",
+   "format": "text",
+   "x": 185,
+   "y": 743.9,
+   "w": 152,
+   "size": 7.2
+  },
+  {
+   "id": "footnotes.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 746.7,
+   "w": 512.1
+  },
+  {
+   "id": "footnote-a.mark.label",
+   "kind": "label",
+   "text": "a",
+   "x": 68.0,
+   "y": 756.5,
+   "w": 2.78,
+   "size": 5,
+   "bold": false
+  },
+  {
+   "id": "footnote-a.label",
+   "kind": "label",
+   "text": "Aktuelle Formulare abrufbar unter https://www.bag.admin.ch/infreporting",
+   "x": 74.8,
+   "y": 756.5,
+   "w": 230.11,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "footnote-b.mark.label",
+   "kind": "label",
+   "text": "b",
+   "x": 68.0,
+   "y": 770.5,
+   "w": 2.78,
+   "size": 5,
+   "bold": false
+  },
+  {
+   "id": "footnote-b.label",
+   "kind": "label",
+   "text": "Gemäss ECDC-Falldefinition 2012: Urethritis, akute Salpingitis, Beckenentzündung, Zervizitis, Epididymitis, Proktitis, Pharyngitis, Arthritis ODER jedes",
+   "x": 74.8,
+   "y": 770.5,
+   "w": 479.39,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "footnote-b.2.label",
+   "kind": "label",
+   "text": "Neugeborene mit Konjunktivitis.",
+   "x": 74.8,
+   "y": 778.9,
+   "w": 101.25,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "footer.version",
+   "kind": "label",
+   "text": "2027",
+   "x": 565.15,
+   "y": 836.0,
+   "w": 13.35,
+   "size": 6,
+   "bold": false,
+   "align": "right"
+  }
+ ],
+ "fields": {
+  "surnameInitial": {
+   "owner": "surnameInitial.line",
+   "type": "text",
+   "linkId": "surnameInitial",
+   "x": 115.8,
+   "y": 139.6,
+   "w": 20,
+   "h": 10
+  },
+  "givennameInitial": {
+   "owner": "givennameInitial.line",
+   "type": "text",
+   "linkId": "givennameInitial",
+   "x": 200.9,
+   "y": 139.6,
+   "w": 20,
+   "h": 10
+  },
+  "dateOfBirth#day": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "day",
+   "x": 295.6,
+   "y": 139.6,
+   "w": 12.01,
+   "h": 10
+  },
+  "dateOfBirth#month": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "month",
+   "x": 309.61,
+   "y": 139.6,
+   "w": 12.01,
+   "h": 10
+  },
+  "dateOfBirth#year": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "year",
+   "x": 323.63,
+   "y": 139.6,
+   "w": 24.03,
+   "h": 10
+  },
+  "nationality": {
+   "owner": "nationality.line",
+   "type": "text",
+   "linkId": "nationality",
+   "x": 404.9,
+   "y": 139.6,
+   "w": 156.1,
+   "h": 10
+  },
+  "zipCode": {
+   "owner": "zipCode.line",
+   "type": "text",
+   "linkId": "zipCode",
+   "x": 121.4,
+   "y": 157.1,
+   "w": 30,
+   "h": 10
+  },
+  "city": {
+   "owner": "city.line",
+   "type": "text",
+   "linkId": "city",
+   "x": 153,
+   "y": 157.1,
+   "w": 123.5,
+   "h": 10
+  },
+  "canton": {
+   "owner": "canton.line",
+   "type": "text",
+   "linkId": "canton",
+   "x": 308,
+   "y": 157.1,
+   "w": 61,
+   "h": 10
+  },
+  "country": {
+   "owner": "country.line",
+   "type": "text",
+   "linkId": "country",
+   "x": 480,
+   "y": 157.1,
+   "w": 97.5,
+   "h": 10
+  },
+  "administrativeGender#male": {
+   "owner": "administrativeGender#male.box",
+   "type": "check",
+   "linkId": "administrativeGender",
+   "codes": [
+    "male"
+   ],
+   "x": 166.9,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "administrativeGender#female": {
+   "owner": "administrativeGender#female.box",
+   "type": "check",
+   "linkId": "administrativeGender",
+   "codes": [
+    "female"
+   ],
+   "x": 214.2,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "genderIdentity#373067005": {
+   "owner": "genderIdentity#373067005.box",
+   "type": "check",
+   "linkId": "genderIdentity",
+   "codes": [
+    "373067005"
+   ],
+   "x": 394.2,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "genderIdentity#1332083003": {
+   "owner": "genderIdentity#1332083003.box",
+   "type": "check",
+   "linkId": "genderIdentity",
+   "codes": [
+    "1332083003"
+   ],
+   "x": 427.2,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "genderIdentity#1332082008": {
+   "owner": "genderIdentity#1332082008.box",
+   "type": "check",
+   "linkId": "genderIdentity",
+   "codes": [
+    "1332082008"
+   ],
+   "x": 481.8,
+   "y": 179.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#264931009": {
+   "owner": "manifestation#264931009.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "264931009"
+   ],
+   "x": 152.8,
+   "y": 232.7,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#84387000": {
+   "owner": "manifestation#84387000.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "84387000"
+   ],
+   "x": 152.8,
+   "y": 249.7,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationBeginDate#day": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "day",
+   "x": 177.0,
+   "y": 271.8,
+   "w": 12.01,
+   "h": 10
+  },
+  "manifestationBeginDate#month": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "month",
+   "x": 191.01,
+   "y": 271.8,
+   "w": 12.01,
+   "h": 10
+  },
+  "manifestationBeginDate#year": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "year",
+   "x": 205.03,
+   "y": 271.8,
+   "w": 24.03,
+   "h": 10
+  },
+  "manifestationBeginUnknown#261665006": {
+   "owner": "manifestationBeginUnknown#261665006.box",
+   "type": "check",
+   "linkId": "manifestationBeginUnknown",
+   "codes": [
+    "261665006"
+   ],
+   "x": 242.5,
+   "y": 273.7,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:sexualContact": {
+   "owner": "pdf:sexualContact.box",
+   "type": "check",
+   "linkId": "pdf:sexualContact",
+   "codes": [
+    ""
+   ],
+   "when": [
+    "exposureHowSexualContactPartner",
+    "exposureHowRelationshipType"
+   ],
+   "x": 175.7,
+   "y": 384.5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureHowSexualContactPartner#female": {
+   "owner": "exposureHowSexualContactPartner#female.box",
+   "type": "check",
+   "linkId": "exposureHowSexualContactPartner",
+   "codes": [
+    "female"
+   ],
+   "x": 342.8,
+   "y": 384.5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureHowSexualContactPartner#male": {
+   "owner": "exposureHowSexualContactPartner#male.box",
+   "type": "check",
+   "linkId": "exposureHowSexualContactPartner",
+   "codes": [
+    "male"
+   ],
+   "x": 378.6,
+   "y": 384.5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureHowSexualContactPartner#261665006": {
+   "owner": "exposureHowSexualContactPartner#261665006.box",
+   "type": "check",
+   "linkId": "exposureHowSexualContactPartner",
+   "codes": [
+    "261665006"
+   ],
+   "x": 417.61,
+   "y": 384.5,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureHowRelationshipType#steady-partner": {
+   "owner": "exposureHowRelationshipType#steady-partner.box",
+   "type": "check",
+   "linkId": "exposureHowRelationshipType",
+   "codes": [
+    "steady-partner"
+   ],
+   "x": 307.5,
+   "y": 404.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureHowRelationshipType#non-steady-partner": {
+   "owner": "exposureHowRelationshipType#non-steady-partner.box",
+   "type": "check",
+   "linkId": "exposureHowRelationshipType",
+   "codes": [
+    "non-steady-partner"
+   ],
+   "x": 307.5,
+   "y": 420.3,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureHowRelationshipType#offered-paid-sex": {
+   "owner": "exposureHowRelationshipType#offered-paid-sex.box",
+   "type": "check",
+   "linkId": "exposureHowRelationshipType",
+   "codes": [
+    "offered-paid-sex"
+   ],
+   "x": 307.5,
+   "y": 436.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureHowRelationshipType#used-paid-sex": {
+   "owner": "exposureHowRelationshipType#used-paid-sex.box",
+   "type": "check",
+   "linkId": "exposureHowRelationshipType",
+   "codes": [
+    "used-paid-sex"
+   ],
+   "x": 307.5,
+   "y": 452.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:otherTransmission": {
+   "owner": "pdf:otherTransmission.box",
+   "type": "check",
+   "linkId": "pdf:otherTransmission",
+   "codes": [
+    ""
+   ],
+   "when": [
+    "exposureHowOtherTransmission"
+   ],
+   "x": 175.7,
+   "y": 474.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureHowOtherTransmission": {
+   "owner": "exposureHowOtherTransmission.line",
+   "type": "text",
+   "linkId": "exposureHowOtherTransmission",
+   "x": 221.12,
+   "y": 472.5,
+   "w": 184,
+   "h": 10
+  },
+  "exposureHowUnknown#true": {
+   "owner": "exposureHowUnknown#true.box",
+   "type": "check",
+   "linkId": "exposureHowUnknown",
+   "codes": [
+    "true"
+   ],
+   "x": 175.7,
+   "y": 488.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "treatingPhysician": {
+   "owner": "treatingPhysician.area",
+   "type": "area",
+   "linkId": "treatingPhysician",
+   "covers": [
+    "physicianGivenname",
+    "physicianSurname",
+    "physicianStreetLine",
+    "physicianZipCode",
+    "physicianCity",
+    "physicianPhone",
+    "physicianEmail",
+    "orgName",
+    "orgDepartment",
+    "orgStreetLine",
+    "orgZipCode",
+    "orgCity",
+    "orgPhone",
+    "orgEmail"
+   ],
+   "x": 68.0,
+   "y": 592.2,
+   "w": 264,
+   "h": 62
+  },
+  "pdf:remarks": {
+   "owner": "pdf:remarks.area",
+   "type": "area",
+   "linkId": "pdf:remarks",
+   "x": 342.2,
+   "y": 592.2,
+   "w": 236.3,
+   "h": 62
+  },
+  "pdf:reportDate#day": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "day",
+   "x": 98.5,
+   "y": 660.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:reportDate#month": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "month",
+   "x": 112.51,
+   "y": 660.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:reportDate#year": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "year",
+   "x": 126.53,
+   "y": 660.5,
+   "w": 24.03,
+   "h": 10
+  },
+  "pdf:cantonalPhysician": {
+   "owner": "pdf:cantonalPhysician.area",
+   "type": "area",
+   "linkId": "pdf:cantonalPhysician",
+   "x": 68.0,
+   "y": 689.5,
+   "w": 510.5,
+   "h": 39.4
+  },
+  "pdf:measures#no": {
+   "owner": "pdf:measures#no.box",
+   "type": "check",
+   "linkId": "pdf:measures",
+   "codes": [
+    "no"
+   ],
+   "x": 123.9,
+   "y": 736.3,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:measures#yes": {
+   "owner": "pdf:measures#yes.box",
+   "type": "check",
+   "linkId": "pdf:measures",
+   "codes": [
+    "yes"
+   ],
+   "x": 157.8,
+   "y": 736.3,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:measuresText": {
+   "owner": "pdf:measuresText.line",
+   "type": "text",
+   "linkId": "pdf:measuresText",
+   "x": 185,
+   "y": 734.4,
+   "w": 152,
+   "h": 10
+  }
+ },
+ "leftOut": {
+  "ahvn13OrIdn": "requirement of the FOPH: the AHV number is reported electronically only",
+  "physicianGln": "requirement of the FOPH: physician as free text; identifiers are for the electronic report",
+  "physicianReference": "hidden system item, no question",
+  "orgBer": "requirement of the FOPH: physician as free text; identifiers are for the electronic report",
+  "orgGln": "requirement of the FOPH: physician as free text; identifiers are for the electronic report"
+ }
+}
