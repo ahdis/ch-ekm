@@ -64,20 +64,8 @@ sections:
           fr: "≤ 21 jours avant le début de la manifestation (ou au moment présumé de l'infection)"
           it: "≤ 21 giorni prima dell'inizio della manifestazione (o al momento presunto del contagio)"
     rows:
-      - h: 15
-        cells:
-          - {label: exposureWhere, text: {de: "Wo:", fr: "Où:", it: "Dove:"}}
-          - {check: exposureWhereCountry#CH, codes: [CH, LI], x: 143, text: CH/LI}
-          - {check: "pdf:abroad", x: 185, when-line: exposureWhereCountry, text: {de: "Ausland, Land:", fr: "Étranger, pays:", it: "Estero, Paese:"}}
-          - {line: exposureWhereCountry, w: 100}
-          - {label: exposureWherePreciseLocation, x: 360}
-          - {line: exposureWherePreciseLocation, to: 520}
-          - {check: exposureWhereCountry#261665006, x: 530}
-      - h: 17
-        cells:
-          - {label: exposureWhen, text: {de: "Wann:", fr: "Quand:", it: "Quando:"}}
-          - {label: exposureWhenDate, x: 143}
-          - {line: exposureWhenDate, format: date}
+      - {h: 15, block: exposure-where}
+      - {h: 17, block: exposure-when}
       - {block: exposure-sexual-contact, with: {x: 143, sex: 310, relLabel: 159, rel: 223, first: 13.5, pitch: 13.5}}
       - {h: 14, cells: [{check: exposureHowContactRoute#healthcare-worker-contact, x: 143}]}
       - {h: 13.5, cells: [{check: exposureHowContactRoute#household-contact, x: 143}]}

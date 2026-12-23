@@ -1,0 +1,2180 @@
+{
+ "id": "invasivepneumococcaldisease-de-8323cf4372f2",
+ "form": "invasivepneumococcaldisease",
+ "language": "de",
+ "questionnaire": "ChEkmQuestionnaireInvasivePneumococcalDisease",
+ "implied": [
+  {
+   "set": "manifestationPresent#373066001",
+   "when": [
+    "manifestation",
+    "manifestationOther"
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "header.logo",
+   "kind": "placeholder",
+   "x": 37,
+   "y": 28,
+   "w": 160,
+   "h": 38,
+   "text": "Platzhalter Logo Bund"
+  },
+  {
+   "id": "header.department",
+   "kind": "label",
+   "text": "Eidgenössisches Departement des Innern EDI",
+   "x": 242.3,
+   "y": 35.7,
+   "w": 153.83,
+   "size": 7.5,
+   "bold": false
+  },
+  {
+   "id": "header.office",
+   "kind": "label",
+   "text": "Bundesamt für Gesundheit BAG",
+   "x": 242.3,
+   "y": 48.7,
+   "w": 115.01,
+   "size": 7.5,
+   "bold": true
+  },
+  {
+   "id": "header.division",
+   "kind": "label",
+   "text": "Direktionsbereich Öffentliche Gesundheit",
+   "x": 242.3,
+   "y": 57.7,
+   "w": 136.32,
+   "size": 7.5,
+   "bold": false
+  },
+  {
+   "id": "header.office-use",
+   "kind": "frame",
+   "x": 453.3,
+   "y": 27.4,
+   "w": 124.7,
+   "h": 44.2,
+   "dashed": true
+  },
+  {
+   "id": "header.year",
+   "kind": "label",
+   "text": "2027",
+   "x": 443,
+   "y": 52,
+   "w": 20.02,
+   "size": 9,
+   "bold": false,
+   "colour": "#808080",
+   "rotated": true
+  },
+  {
+   "id": "header.leave-empty",
+   "kind": "label",
+   "text": "leer lassen",
+   "x": 450.5,
+   "y": 58,
+   "w": 29.02,
+   "size": 6,
+   "bold": false,
+   "rotated": true
+  },
+  {
+   "id": "header.title",
+   "kind": "label",
+   "text": "Invasive Pneumokokkenerkrankung",
+   "x": 66.6,
+   "y": 98.5,
+   "w": 227.51,
+   "size": 13.33,
+   "bold": true
+  },
+  {
+   "id": "header.subtitle",
+   "kind": "label",
+   "text": "Meldung zum klinischen Befund",
+   "x": 304.11,
+   "y": 98.5,
+   "w": 141.19,
+   "size": 10,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-1",
+   "kind": "label",
+   "text": "Bitte ausgefüllt an",
+   "x": 453.3,
+   "y": 84.0,
+   "w": 63.6,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-2",
+   "kind": "label",
+   "text": "Kantonsärztin/-arzt senden",
+   "x": 453.3,
+   "y": 93.7,
+   "w": 95.61,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-3",
+   "kind": "label",
+   "text": "(nicht direkt ans BAG).",
+   "x": 453.3,
+   "y": 103.4,
+   "w": 80.47,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline.note",
+   "kind": "label",
+   "text": "a",
+   "x": 534.27,
+   "y": 100.0,
+   "w": 3.06,
+   "size": 5.5,
+   "bold": false
+  },
+  {
+   "id": "person.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 110.0,
+   "w": 512.1
+  },
+  {
+   "id": "person.title",
+   "kind": "label",
+   "text": "Angaben zur betroffenen Person",
+   "x": 68.0,
+   "y": 119.8,
+   "w": 111.61,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "surnameInitial.label",
+   "kind": "label",
+   "text": "Initiale Name:",
+   "x": 68.0,
+   "y": 136.8,
+   "w": 44.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "surnameInitial.line",
+   "kind": "line",
+   "format": "text",
+   "x": 115.8,
+   "y": 137.8,
+   "w": 20,
+   "size": 7.2
+  },
+  {
+   "id": "givennameInitial.label",
+   "kind": "label",
+   "text": "Initiale Vorname:",
+   "x": 143.4,
+   "y": 136.8,
+   "w": 54.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "givennameInitial.line",
+   "kind": "line",
+   "format": "text",
+   "x": 200.9,
+   "y": 137.8,
+   "w": 20,
+   "size": 7.2
+  },
+  {
+   "id": "dateOfBirth.label",
+   "kind": "label",
+   "text": "Geburtsdatum:",
+   "x": 244.5,
+   "y": 136.8,
+   "w": 47.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "dateOfBirth.line",
+   "kind": "line",
+   "format": "date",
+   "x": 295.6,
+   "y": 137.8,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "nationality.label",
+   "kind": "label",
+   "text": "Nationalität:",
+   "x": 361.9,
+   "y": 136.8,
+   "w": 38.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "nationality.line",
+   "kind": "line",
+   "format": "text",
+   "x": 404.9,
+   "y": 137.8,
+   "w": 156.1,
+   "size": 7.2
+  },
+  {
+   "id": "zipCity.label",
+   "kind": "label",
+   "text": "PLZ / Wohnort:",
+   "x": 68.0,
+   "y": 154.3,
+   "w": 48.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "zipCity.line",
+   "kind": "line",
+   "format": "text",
+   "x": 121.4,
+   "y": 155.3,
+   "w": 155.1,
+   "size": 7.2
+  },
+  {
+   "id": "canton.label",
+   "kind": "label",
+   "text": "Kanton:",
+   "x": 281,
+   "y": 154.3,
+   "w": 24.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "canton.line",
+   "kind": "line",
+   "format": "text",
+   "x": 308,
+   "y": 155.3,
+   "w": 61,
+   "size": 7.2
+  },
+  {
+   "id": "country.label",
+   "kind": "label",
+   "text": "Wohnsitzland, falls nicht CH:",
+   "x": 374.5,
+   "y": 154.3,
+   "w": 91.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "country.line",
+   "kind": "line",
+   "format": "text",
+   "x": 480,
+   "y": 155.3,
+   "w": 97.5,
+   "size": 7.2
+  },
+  {
+   "id": "administrativeGender.label",
+   "kind": "label",
+   "text": "Administratives Geschlecht:",
+   "x": 68.0,
+   "y": 175.2,
+   "w": 88.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "administrativeGender#male.box",
+   "kind": "box",
+   "x": 166.9,
+   "y": 168.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "administrativeGender#male.label",
+   "kind": "label",
+   "text": "männlich",
+   "x": 178.9,
+   "y": 175.2,
+   "w": 28.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "administrativeGender#female.box",
+   "kind": "box",
+   "x": 214.2,
+   "y": 168.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "administrativeGender#female.label",
+   "kind": "label",
+   "text": "weiblich",
+   "x": 226.2,
+   "y": 175.2,
+   "w": 25.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation-group.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 180.2,
+   "w": 512.1
+  },
+  {
+   "id": "manifestation-group.title",
+   "kind": "label",
+   "text": "Diagnose und Manifestation",
+   "x": 68.0,
+   "y": 190.0,
+   "w": 96.0,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "manifestationPresent.label",
+   "kind": "label",
+   "text": "Manifestationen vorhanden?",
+   "x": 68.0,
+   "y": 204.0,
+   "w": 90.86,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationPresent#373066001.box",
+   "kind": "box",
+   "x": 162.86,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationPresent#373066001.label",
+   "kind": "label",
+   "text": "Ja",
+   "x": 174.86,
+   "y": 204.0,
+   "w": 7.6,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationPresent#373572006.box",
+   "kind": "box",
+   "x": 191.47,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationPresent#373572006.label",
+   "kind": "label",
+   "text": "Keine",
+   "x": 203.47,
+   "y": 204.0,
+   "w": 18.41,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationPresent#261665006.box",
+   "kind": "box",
+   "x": 230.88,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationPresent#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 242.88,
+   "y": 204.0,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation.label",
+   "kind": "label",
+   "text": "Manifestationen:",
+   "x": 290.71,
+   "y": 204.0,
+   "w": 52.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#74964007.box",
+   "kind": "box",
+   "x": 347.54,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#74964007.label",
+   "kind": "label",
+   "text": "Andere",
+   "x": 359.54,
+   "y": 204.0,
+   "w": 23.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#233604007.box",
+   "kind": "box",
+   "x": 391.76,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#233604007.label",
+   "kind": "label",
+   "text": "Pneumonie",
+   "x": 403.76,
+   "y": 204.0,
+   "w": 36.43,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#91302008.box",
+   "kind": "box",
+   "x": 449.19,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#91302008.label",
+   "kind": "label",
+   "text": "Sepsis",
+   "x": 461.19,
+   "y": 204.0,
+   "w": 21.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#7180009.box",
+   "kind": "box",
+   "x": 491.8,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#7180009.label",
+   "kind": "label",
+   "text": "Meningitis",
+   "x": 503.8,
+   "y": 204.0,
+   "w": 32.41,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationOther.label",
+   "kind": "label",
+   "text": "Andere Manifestationen:",
+   "x": 68.0,
+   "y": 218.0,
+   "w": 78.05,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationOther.line",
+   "kind": "line",
+   "format": "text",
+   "x": 150.05,
+   "y": 219.0,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "manifestationBeginDate.label",
+   "kind": "label",
+   "text": "Manifestationsbeginn:",
+   "x": 68.0,
+   "y": 232.0,
+   "w": 70.05,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationBeginDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 142.05,
+   "y": 233.0,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "manifestationBeginUnknown#261665006.box",
+   "kind": "box",
+   "x": 206.1,
+   "y": 225.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationBeginUnknown#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 218.1,
+   "y": 232.0,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "laboratory.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 237.0,
+   "w": 512.1
+  },
+  {
+   "id": "laboratory.title",
+   "kind": "label",
+   "text": "Labor",
+   "x": 68.0,
+   "y": 246.8,
+   "w": 20.0,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "laboratory.contact.label",
+   "kind": "label",
+   "text": "Name / Tel.:",
+   "x": 68.0,
+   "y": 260.8,
+   "w": 39.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "laboratory.contact.line",
+   "kind": "line",
+   "format": "text",
+   "x": 110,
+   "y": 261.8,
+   "w": 320,
+   "size": 7.2
+  },
+  {
+   "id": "specimenCollectionDate.label",
+   "kind": "label",
+   "text": "Entnahmedatum:",
+   "x": 460.5,
+   "y": 260.8,
+   "w": 54.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "specimenCollectionDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 520.2,
+   "y": 261.8,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "specimenType.label",
+   "kind": "label",
+   "text": "Material:",
+   "x": 68.0,
+   "y": 274.8,
+   "w": 27.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "specimenType.line",
+   "kind": "line",
+   "format": "text",
+   "x": 110,
+   "y": 275.8,
+   "w": 320,
+   "size": 7.2
+  },
+  {
+   "id": "course.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 279.8,
+   "w": 512.1
+  },
+  {
+   "id": "course.title",
+   "kind": "label",
+   "text": "Verlauf",
+   "x": 68.0,
+   "y": 289.6,
+   "w": 24.41,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "hospitalisation.label",
+   "kind": "label",
+   "text": "Hospitalisation:",
+   "x": 68.0,
+   "y": 302.6,
+   "w": 48.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationStatus#373066001.box",
+   "kind": "box",
+   "x": 122,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#373066001.label",
+   "kind": "label",
+   "text": "ja, Eintrittsdatum:",
+   "x": 134.0,
+   "y": 302.6,
+   "w": 55.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationAdmissionDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 196,
+   "y": 303.6,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "hospitalisationStatus#373067005.box",
+   "kind": "box",
+   "x": 254,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#373067005.label",
+   "kind": "label",
+   "text": "Nein",
+   "x": 266.0,
+   "y": 302.6,
+   "w": 14.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationStatus#261665006.box",
+   "kind": "box",
+   "x": 287,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 299.0,
+   "y": 302.6,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason.label",
+   "kind": "label",
+   "text": "Hospitalisationsgrund:",
+   "x": 343,
+   "y": 302.6,
+   "w": 70.84,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#reported-pathogen.box",
+   "kind": "box",
+   "x": 417,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#reported-pathogen.label",
+   "kind": "label",
+   "text": "Pneumokokken",
+   "x": 429.0,
+   "y": 302.6,
+   "w": 49.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#74964007.box",
+   "kind": "box",
+   "x": 500,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#74964007.label",
+   "kind": "label",
+   "text": "Andere",
+   "x": 512.0,
+   "y": 302.6,
+   "w": 23.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#261665006.box",
+   "kind": "box",
+   "x": 537,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#261665006.label",
+   "kind": "label",
+   "text": "unbek.",
+   "x": 549.0,
+   "y": 302.6,
+   "w": 21.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "death.label",
+   "kind": "label",
+   "text": "Zustand:",
+   "x": 68.0,
+   "y": 316.6,
+   "w": 28.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deceased#true.box",
+   "kind": "box",
+   "x": 122,
+   "y": 310.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deceased#true.label",
+   "kind": "label",
+   "text": "Tod, Datum:",
+   "x": 134.0,
+   "y": 316.6,
+   "w": 39.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 196,
+   "y": 317.6,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "deathCause.label",
+   "kind": "label",
+   "text": "Todesursache:",
+   "x": 343,
+   "y": 316.6,
+   "w": 47.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#reported-pathogen.box",
+   "kind": "box",
+   "x": 417,
+   "y": 310.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#reported-pathogen.label",
+   "kind": "label",
+   "text": "Pneumokokken",
+   "x": 429.0,
+   "y": 316.6,
+   "w": 49.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#74964007.box",
+   "kind": "box",
+   "x": 500,
+   "y": 310.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#74964007.label",
+   "kind": "label",
+   "text": "Andere",
+   "x": 512.0,
+   "y": 316.6,
+   "w": 23.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#261665006.box",
+   "kind": "box",
+   "x": 537,
+   "y": 310.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#261665006.label",
+   "kind": "label",
+   "text": "unbek.",
+   "x": 549.0,
+   "y": 316.6,
+   "w": 21.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposure.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 321.6,
+   "w": 512.1
+  },
+  {
+   "id": "exposure.title",
+   "kind": "label",
+   "text": "Angaben zur Exposition",
+   "x": 68.0,
+   "y": 331.4,
+   "w": 82.4,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "exposureWhere.label",
+   "kind": "label",
+   "text": "Was ist der meistwahrscheinlichste Ort der Ansteckung?",
+   "x": 68.0,
+   "y": 345.4,
+   "w": 180.07,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry.label",
+   "kind": "label",
+   "text": "Land:",
+   "x": 68.0,
+   "y": 359.4,
+   "w": 18.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry.line",
+   "kind": "line",
+   "format": "text",
+   "x": 90.02,
+   "y": 360.4,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation.label",
+   "kind": "label",
+   "text": "Genauer Ort:",
+   "x": 222.02,
+   "y": 359.4,
+   "w": 42.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWherePreciseLocation.line",
+   "kind": "line",
+   "format": "text",
+   "x": 268.04,
+   "y": 360.4,
+   "w": 110,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation#261665006.box",
+   "kind": "box",
+   "x": 386.04,
+   "y": 352.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureWherePreciseLocation#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 398.04,
+   "y": 359.4,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhen.label",
+   "kind": "label",
+   "text": "Wann (Zeitpunkt der Ansteckung):",
+   "x": 68.0,
+   "y": 373.4,
+   "w": 109.25,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhenDate.label",
+   "kind": "label",
+   "text": "Wann war der meistwahrscheinliche Zeitpunkt der Ansteckung?",
+   "x": 185.25,
+   "y": 373.4,
+   "w": 202.9,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhenDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 392.15,
+   "y": 374.4,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "immunization.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 378.4,
+   "w": 512.1
+  },
+  {
+   "id": "immunization.title",
+   "kind": "label",
+   "text": "Impfstatus",
+   "x": 68.0,
+   "y": 388.2,
+   "w": 36.4,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "immunizationPneumococcal.label",
+   "kind": "label",
+   "text": "Pneumokokkenimpfung:",
+   "x": 68.0,
+   "y": 402.2,
+   "w": 77.25,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusPneumococcal.label",
+   "kind": "label",
+   "text": "Geimpft?",
+   "x": 153.25,
+   "y": 402.2,
+   "w": 29.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusPneumococcal#373066001.box",
+   "kind": "box",
+   "x": 186.46,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusPneumococcal#373066001.label",
+   "kind": "label",
+   "text": "Ja",
+   "x": 198.46,
+   "y": 402.2,
+   "w": 7.6,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusPneumococcal#373067005.box",
+   "kind": "box",
+   "x": 215.06,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusPneumococcal#373067005.label",
+   "kind": "label",
+   "text": "Nein",
+   "x": 227.06,
+   "y": 402.2,
+   "w": 14.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusPneumococcal#261665006.box",
+   "kind": "box",
+   "x": 250.87,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusPneumococcal#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 262.87,
+   "y": 402.2,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourcePneumococcal.label",
+   "kind": "label",
+   "text": "Informationsquelle:",
+   "x": 310.69,
+   "y": 402.2,
+   "w": 60.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourcePneumococcal#record.box",
+   "kind": "box",
+   "x": 375.53,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourcePneumococcal#record.label",
+   "kind": "label",
+   "text": "Impfausweis",
+   "x": 387.53,
+   "y": 402.2,
+   "w": 40.01,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourcePneumococcal#recall.box",
+   "kind": "box",
+   "x": 436.54,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourcePneumococcal#recall.label",
+   "kind": "label",
+   "text": "Anamnese",
+   "x": 448.54,
+   "y": 402.2,
+   "w": 34.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesPneumococcal.label",
+   "kind": "label",
+   "text": "Total Anzahl Dosen:",
+   "x": 68.0,
+   "y": 416.2,
+   "w": 64.84,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesPneumococcal.line",
+   "kind": "line",
+   "format": "text",
+   "x": 136.84,
+   "y": 417.2,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationLastDosePneumococcal.label",
+   "kind": "label",
+   "text": "Letzte Dosis, Datum:",
+   "x": 176.84,
+   "y": 416.2,
+   "w": 66.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationLastDosePneumococcal.line",
+   "kind": "line",
+   "format": "date",
+   "x": 247.66,
+   "y": 417.2,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationVaccinePneumococcal.label",
+   "kind": "label",
+   "text": "Impfstoff — Markenname:",
+   "x": 311.71,
+   "y": 416.2,
+   "w": 82.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationVaccinePneumococcal.line",
+   "kind": "line",
+   "format": "text",
+   "x": 398.54,
+   "y": 417.2,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "physician.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 421.2,
+   "w": 512.1
+  },
+  {
+   "id": "physician.title",
+   "kind": "label",
+   "text": "Arzt/Ärztin",
+   "x": 68.0,
+   "y": 431.0,
+   "w": 36.4,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "physician.hint.label",
+   "kind": "label",
+   "text": "(Name, Adresse, Tel., E-Mail)",
+   "x": 123.5,
+   "y": 431.0,
+   "w": 94.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "treatingPhysician.area",
+   "kind": "area",
+   "x": 68.0,
+   "y": 435.0,
+   "w": 510.5,
+   "h": 70.0,
+   "section": "physician"
+  },
+  {
+   "id": "pdf:reportDate.label",
+   "kind": "label",
+   "text": "Datum:",
+   "x": 68.0,
+   "y": 519.0,
+   "w": 23.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:reportDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 98.5,
+   "y": 520.0,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "pdf:signature.label",
+   "kind": "label",
+   "text": "Unterschrift:",
+   "x": 162.9,
+   "y": 519.0,
+   "w": 38.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:signature.line",
+   "kind": "line",
+   "format": "text",
+   "x": 208.7,
+   "y": 520.0,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "canton.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 525.7,
+   "w": 512.1
+  },
+  {
+   "id": "canton.title",
+   "kind": "label",
+   "text": "Kantonsarzt/-ärztin",
+   "x": 68.0,
+   "y": 535.5,
+   "w": 65.2,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "pdf:cantonalPhysician.area",
+   "kind": "area",
+   "x": 68.0,
+   "y": 539.5,
+   "w": 510.5,
+   "h": 52.0,
+   "section": "canton"
+  },
+  {
+   "id": "pdf:measures.label",
+   "kind": "label",
+   "text": "Massnahmen:",
+   "x": 68.0,
+   "y": 605.5,
+   "w": 45.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measures#no.box",
+   "kind": "box",
+   "x": 123.9,
+   "y": 598.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:measures#no.label",
+   "kind": "label",
+   "text": "nein",
+   "x": 135.9,
+   "y": 605.5,
+   "w": 13.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measures#yes.box",
+   "kind": "box",
+   "x": 157.8,
+   "y": 598.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:measures#yes.label",
+   "kind": "label",
+   "text": "ja:",
+   "x": 169.8,
+   "y": 605.5,
+   "w": 7.6,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measuresText.line",
+   "kind": "line",
+   "format": "text",
+   "x": 185,
+   "y": 606.5,
+   "w": 152,
+   "size": 7.2
+  },
+  {
+   "id": "footnotes.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 609.3,
+   "w": 512.1
+  },
+  {
+   "id": "footnote-a.mark.label",
+   "kind": "label",
+   "text": "a",
+   "x": 68.0,
+   "y": 619.1,
+   "w": 2.78,
+   "size": 5,
+   "bold": false
+  },
+  {
+   "id": "footnote-a.label",
+   "kind": "label",
+   "text": "Aktuelle Formulare abrufbar unter https://www.bag.admin.ch/infreporting",
+   "x": 74.8,
+   "y": 619.1,
+   "w": 230.11,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "footer.version",
+   "kind": "label",
+   "text": "2027",
+   "x": 565.15,
+   "y": 836.0,
+   "w": 13.35,
+   "size": 6,
+   "bold": false,
+   "align": "right"
+  }
+ ],
+ "fields": {
+  "surnameInitial": {
+   "owner": "surnameInitial.line",
+   "type": "text",
+   "linkId": "surnameInitial",
+   "x": 115.8,
+   "y": 128.3,
+   "w": 20,
+   "h": 10
+  },
+  "givennameInitial": {
+   "owner": "givennameInitial.line",
+   "type": "text",
+   "linkId": "givennameInitial",
+   "x": 200.9,
+   "y": 128.3,
+   "w": 20,
+   "h": 10
+  },
+  "dateOfBirth#day": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "day",
+   "x": 295.6,
+   "y": 128.3,
+   "w": 12.01,
+   "h": 10
+  },
+  "dateOfBirth#month": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "month",
+   "x": 309.61,
+   "y": 128.3,
+   "w": 12.01,
+   "h": 10
+  },
+  "dateOfBirth#year": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "year",
+   "x": 323.63,
+   "y": 128.3,
+   "w": 24.03,
+   "h": 10
+  },
+  "nationality": {
+   "owner": "nationality.line",
+   "type": "text",
+   "linkId": "nationality",
+   "x": 404.9,
+   "y": 128.3,
+   "w": 156.1,
+   "h": 10
+  },
+  "zipCode": {
+   "owner": "zipCity.line",
+   "type": "text",
+   "linkId": "zipCode",
+   "span": [
+    0.0,
+    0.2
+   ],
+   "x": 121.4,
+   "y": 145.8,
+   "w": 31.02,
+   "h": 10
+  },
+  "city": {
+   "owner": "zipCity.line",
+   "type": "text",
+   "linkId": "city",
+   "span": [
+    0.2,
+    0.8
+   ],
+   "x": 152.42,
+   "y": 145.8,
+   "w": 124.08,
+   "h": 10
+  },
+  "canton": {
+   "owner": "canton.line",
+   "type": "text",
+   "linkId": "canton",
+   "x": 308,
+   "y": 145.8,
+   "w": 61,
+   "h": 10
+  },
+  "country": {
+   "owner": "country.line",
+   "type": "text",
+   "linkId": "country",
+   "x": 480.0,
+   "y": 145.8,
+   "w": 97.5,
+   "h": 10
+  },
+  "administrativeGender#male": {
+   "owner": "administrativeGender#male.box",
+   "type": "check",
+   "linkId": "administrativeGender",
+   "codes": [
+    "male"
+   ],
+   "x": 166.9,
+   "y": 168.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "administrativeGender#female": {
+   "owner": "administrativeGender#female.box",
+   "type": "check",
+   "linkId": "administrativeGender",
+   "codes": [
+    "female"
+   ],
+   "x": 214.2,
+   "y": 168.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationPresent#373066001": {
+   "owner": "manifestationPresent#373066001.box",
+   "type": "check",
+   "linkId": "manifestationPresent",
+   "codes": [
+    "373066001"
+   ],
+   "x": 162.86,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationPresent#373572006": {
+   "owner": "manifestationPresent#373572006.box",
+   "type": "check",
+   "linkId": "manifestationPresent",
+   "codes": [
+    "373572006"
+   ],
+   "x": 191.47,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationPresent#261665006": {
+   "owner": "manifestationPresent#261665006.box",
+   "type": "check",
+   "linkId": "manifestationPresent",
+   "codes": [
+    "261665006"
+   ],
+   "x": 230.88,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#74964007": {
+   "owner": "manifestation#74964007.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "74964007"
+   ],
+   "x": 347.54,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#233604007": {
+   "owner": "manifestation#233604007.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "233604007"
+   ],
+   "x": 391.76,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#91302008": {
+   "owner": "manifestation#91302008.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "91302008"
+   ],
+   "x": 449.19,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#7180009": {
+   "owner": "manifestation#7180009.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "7180009"
+   ],
+   "x": 491.8,
+   "y": 197.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationOther": {
+   "owner": "manifestationOther.line",
+   "type": "text",
+   "linkId": "manifestationOther",
+   "x": 150.05,
+   "y": 209.5,
+   "w": 120,
+   "h": 10
+  },
+  "manifestationBeginDate#day": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "day",
+   "x": 142.05,
+   "y": 223.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "manifestationBeginDate#month": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "month",
+   "x": 156.06,
+   "y": 223.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "manifestationBeginDate#year": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "year",
+   "x": 170.07,
+   "y": 223.5,
+   "w": 24.03,
+   "h": 10
+  },
+  "manifestationBeginUnknown#261665006": {
+   "owner": "manifestationBeginUnknown#261665006.box",
+   "type": "check",
+   "linkId": "manifestationBeginUnknown",
+   "codes": [
+    "261665006"
+   ],
+   "x": 206.1,
+   "y": 225.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "labName": {
+   "owner": "laboratory.contact.line",
+   "type": "text",
+   "linkId": "labName",
+   "span": [
+    0.0,
+    0.65
+   ],
+   "x": 110.0,
+   "y": 252.3,
+   "w": 208.0,
+   "h": 10
+  },
+  "labPhone": {
+   "owner": "laboratory.contact.line",
+   "type": "text",
+   "linkId": "labPhone",
+   "span": [
+    0.65,
+    0.35
+   ],
+   "x": 318.0,
+   "y": 252.3,
+   "w": 112.0,
+   "h": 10
+  },
+  "specimenCollectionDate#day": {
+   "owner": "specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "specimenCollectionDate",
+   "part": "day",
+   "x": 520.2,
+   "y": 252.3,
+   "w": 12.01,
+   "h": 10
+  },
+  "specimenCollectionDate#month": {
+   "owner": "specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "specimenCollectionDate",
+   "part": "month",
+   "x": 534.21,
+   "y": 252.3,
+   "w": 12.01,
+   "h": 10
+  },
+  "specimenCollectionDate#year": {
+   "owner": "specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "specimenCollectionDate",
+   "part": "year",
+   "x": 548.23,
+   "y": 252.3,
+   "w": 24.03,
+   "h": 10
+  },
+  "specimenType": {
+   "owner": "specimenType.line",
+   "type": "text",
+   "linkId": "specimenType",
+   "x": 110,
+   "y": 266.3,
+   "w": 320,
+   "h": 10
+  },
+  "hospitalisationStatus#373066001": {
+   "owner": "hospitalisationStatus#373066001.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "373066001"
+   ],
+   "x": 122,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationAdmissionDate#day": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "day",
+   "x": 196.0,
+   "y": 294.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "hospitalisationAdmissionDate#month": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "month",
+   "x": 210.01,
+   "y": 294.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "hospitalisationAdmissionDate#year": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "year",
+   "x": 224.03,
+   "y": 294.1,
+   "w": 24.03,
+   "h": 10
+  },
+  "hospitalisationStatus#373067005": {
+   "owner": "hospitalisationStatus#373067005.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "373067005"
+   ],
+   "x": 254,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationStatus#261665006": {
+   "owner": "hospitalisationStatus#261665006.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "261665006"
+   ],
+   "x": 287,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#reported-pathogen": {
+   "owner": "hospitalisationReason#reported-pathogen.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "reported-pathogen"
+   ],
+   "x": 417,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#74964007": {
+   "owner": "hospitalisationReason#74964007.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "74964007"
+   ],
+   "x": 500,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#261665006": {
+   "owner": "hospitalisationReason#261665006.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "261665006"
+   ],
+   "x": 537,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deceased#true": {
+   "owner": "deceased#true.box",
+   "type": "check",
+   "linkId": "deceased",
+   "codes": [
+    "true"
+   ],
+   "x": 122,
+   "y": 310.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathDate#day": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "day",
+   "x": 196.0,
+   "y": 308.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "deathDate#month": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "month",
+   "x": 210.01,
+   "y": 308.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "deathDate#year": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "year",
+   "x": 224.03,
+   "y": 308.1,
+   "w": 24.03,
+   "h": 10
+  },
+  "deathCause#reported-pathogen": {
+   "owner": "deathCause#reported-pathogen.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "reported-pathogen"
+   ],
+   "x": 417,
+   "y": 310.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathCause#74964007": {
+   "owner": "deathCause#74964007.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "74964007"
+   ],
+   "x": 500,
+   "y": 310.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathCause#261665006": {
+   "owner": "deathCause#261665006.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "261665006"
+   ],
+   "x": 537,
+   "y": 310.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureWhereCountry": {
+   "owner": "exposureWhereCountry.line",
+   "type": "text",
+   "linkId": "exposureWhereCountry",
+   "x": 90.02,
+   "y": 350.9,
+   "w": 120,
+   "h": 10
+  },
+  "exposureWherePreciseLocation": {
+   "owner": "exposureWherePreciseLocation.line",
+   "type": "text",
+   "linkId": "exposureWherePreciseLocation",
+   "x": 268.04,
+   "y": 350.9,
+   "w": 110,
+   "h": 10
+  },
+  "exposureWherePreciseLocation#261665006": {
+   "owner": "exposureWherePreciseLocation#261665006.box",
+   "type": "check",
+   "linkId": "exposureWherePreciseLocation",
+   "codes": [
+    "261665006"
+   ],
+   "x": 386.04,
+   "y": 352.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureWhenDate#day": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "day",
+   "x": 392.15,
+   "y": 364.9,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenDate#month": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "month",
+   "x": 406.16,
+   "y": 364.9,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenDate#year": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "year",
+   "x": 420.18,
+   "y": 364.9,
+   "w": 24.03,
+   "h": 10
+  },
+  "immunizationStatusPneumococcal#373066001": {
+   "owner": "immunizationStatusPneumococcal#373066001.box",
+   "type": "check",
+   "linkId": "immunizationStatusPneumococcal",
+   "codes": [
+    "373066001"
+   ],
+   "x": 186.46,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusPneumococcal#373067005": {
+   "owner": "immunizationStatusPneumococcal#373067005.box",
+   "type": "check",
+   "linkId": "immunizationStatusPneumococcal",
+   "codes": [
+    "373067005"
+   ],
+   "x": 215.06,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusPneumococcal#261665006": {
+   "owner": "immunizationStatusPneumococcal#261665006.box",
+   "type": "check",
+   "linkId": "immunizationStatusPneumococcal",
+   "codes": [
+    "261665006"
+   ],
+   "x": 250.87,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourcePneumococcal#record": {
+   "owner": "immunizationSourcePneumococcal#record.box",
+   "type": "check",
+   "linkId": "immunizationSourcePneumococcal",
+   "codes": [
+    "record"
+   ],
+   "x": 375.53,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourcePneumococcal#recall": {
+   "owner": "immunizationSourcePneumococcal#recall.box",
+   "type": "check",
+   "linkId": "immunizationSourcePneumococcal",
+   "codes": [
+    "recall"
+   ],
+   "x": 436.54,
+   "y": 395.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationDosesPneumococcal": {
+   "owner": "immunizationDosesPneumococcal.line",
+   "type": "text",
+   "linkId": "immunizationDosesPneumococcal",
+   "x": 136.84,
+   "y": 407.7,
+   "w": 28,
+   "h": 10
+  },
+  "immunizationLastDosePneumococcal#day": {
+   "owner": "immunizationLastDosePneumococcal.line",
+   "type": "text",
+   "linkId": "immunizationLastDosePneumococcal",
+   "part": "day",
+   "x": 247.66,
+   "y": 407.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDosePneumococcal#month": {
+   "owner": "immunizationLastDosePneumococcal.line",
+   "type": "text",
+   "linkId": "immunizationLastDosePneumococcal",
+   "part": "month",
+   "x": 261.67,
+   "y": 407.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDosePneumococcal#year": {
+   "owner": "immunizationLastDosePneumococcal.line",
+   "type": "text",
+   "linkId": "immunizationLastDosePneumococcal",
+   "part": "year",
+   "x": 275.69,
+   "y": 407.7,
+   "w": 24.03,
+   "h": 10
+  },
+  "immunizationVaccinePneumococcal": {
+   "owner": "immunizationVaccinePneumococcal.line",
+   "type": "text",
+   "linkId": "immunizationVaccinePneumococcal",
+   "x": 398.54,
+   "y": 407.7,
+   "w": 120,
+   "h": 10
+  },
+  "treatingPhysician": {
+   "owner": "treatingPhysician.area",
+   "type": "area",
+   "linkId": "treatingPhysician",
+   "covers": [
+    "physicianGivenname",
+    "physicianSurname",
+    "physicianStreetLine",
+    "physicianZipCode",
+    "physicianCity",
+    "physicianPhone",
+    "physicianEmail",
+    "orgName",
+    "orgDepartment",
+    "orgStreetLine",
+    "orgZipCode",
+    "orgCity",
+    "orgPhone",
+    "orgEmail"
+   ],
+   "x": 68.0,
+   "y": 435.0,
+   "w": 510.5,
+   "h": 70.0
+  },
+  "pdf:reportDate#day": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "day",
+   "x": 98.5,
+   "y": 510.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:reportDate#month": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "month",
+   "x": 112.51,
+   "y": 510.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:reportDate#year": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "year",
+   "x": 126.53,
+   "y": 510.5,
+   "w": 24.03,
+   "h": 10
+  },
+  "pdf:cantonalPhysician": {
+   "owner": "pdf:cantonalPhysician.area",
+   "type": "area",
+   "linkId": "pdf:cantonalPhysician",
+   "x": 68.0,
+   "y": 539.5,
+   "w": 510.5,
+   "h": 52.0
+  },
+  "pdf:measures#no": {
+   "owner": "pdf:measures#no.box",
+   "type": "check",
+   "linkId": "pdf:measures",
+   "codes": [
+    "no"
+   ],
+   "x": 123.9,
+   "y": 598.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:measures#yes": {
+   "owner": "pdf:measures#yes.box",
+   "type": "check",
+   "linkId": "pdf:measures",
+   "codes": [
+    "yes"
+   ],
+   "x": 157.8,
+   "y": 598.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:measuresText": {
+   "owner": "pdf:measuresText.line",
+   "type": "text",
+   "linkId": "pdf:measuresText",
+   "x": 185,
+   "y": 597.0,
+   "w": 152,
+   "h": 10
+  }
+ },
+ "leftOut": {
+  "ahvn13OrIdn": "requirement of the FOPH: the AHV number is reported electronically only",
+  "labDepartment": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labStreetLine": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labZipCode": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labCity": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labEmail": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labBer": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labGln": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "physicianGln": "requirement of the FOPH: physician as free text; identifiers are for the electronic report",
+  "physicianReference": "hidden system item, no question",
+  "orgBer": "requirement of the FOPH: physician as free text; identifiers are for the electronic report",
+  "orgGln": "requirement of the FOPH: physician as free text; identifiers are for the electronic report"
+ }
+}

@@ -157,7 +157,23 @@ blocks:
         - {label: "immunizationVaccine$(v)", x: 295}
         - {line: "immunizationVaccine$(v)", x: 390, to: 568}
 
-  # ---- exposure: how -------------------------------------------------------------------------------
+  # ---- exposure: where, when, how --------------------------------------------------------------------
+  exposure-where:                  # one place
+    cells:
+      - {label: exposureWhere, text: {de: "Wo:", fr: "Où:", it: "Dove:"}}
+      - {check: exposureWhereCountry#CH, codes: [CH, LI], x: 143, text: CH/LI}
+      - {check: "pdf:abroad", x: 185, when-line: exposureWhereCountry, text: {de: "Ausland, Land:", fr: "Étranger, pays:", it: "Estero, Paese:"}}
+      - {line: exposureWhereCountry, w: 100}
+      - {label: exposureWherePreciseLocation, x: 360}
+      - {line: exposureWherePreciseLocation, to: 520}
+      - {check: exposureWhereCountry#261665006, x: 530}
+
+  exposure-when:
+    cells:
+      - {label: exposureWhen, text: {de: "Wann:", fr: "Quand:", it: "Quando:"}}
+      - {label: exposureWhenDate, x: 143}
+      - {line: exposureWhenDate, format: date}
+
   exposure-sexual-contact:         # with: x (check box), sex (x of the partner), rel (x of the relationship)
     - h: 24
       cells:

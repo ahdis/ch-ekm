@@ -1,0 +1,58 @@
+# PDF form "Hepatitis C". Language of this file: ../README.md
+questionnaire: ChEkmQuestionnaireHepatitisC
+title: {de: Hepatitis C, fr: Hépatite C, it: Epatite C}
+version: "2027"
+deadline:
+  de: "Bitte ausgefüllt innerhalb 1 Woche\nan Kantonsärztin/-arzt senden\n(nicht direkt ans BAG)."
+  fr: "Prière d'envoyer le formulaire rempli\ndans un délai d'une semaine au médecin\ncantonal (pas directement à l'OFSP)."
+  it: "Inviare il modulo compilato entro\n1 settimana al medico cantonale\n(non direttamente all'UFSP)."
+header: {body: 108.6}
+
+sections:
+  - {block: person, after: 6}
+
+  - id: manifestation
+    title: {item: manifestation-group}
+    after: 8
+    rows:
+      - h: 17
+        cells:
+          - {label: blood-donation}
+          - {check: blood-donation#373066001, x: 300}
+          - {check: blood-donation#373067005}
+          - {check: blood-donation#261665006}
+      - h: 17
+        cells:
+          - {label: manifestation, text: {de: "Manifestation:", fr: "Manifestation:", it: "Manifestazione:"}}
+          - {check: manifestation#18165001, x: 157}
+          - {check: manifestation#707724006, x: 210}
+          - {check: manifestationPresent#373572006, x: 482}
+          - {check: manifestationPresent#261665006, x: 521}
+      - {cells: [{check: manifestation#409673008, x: 210}]}
+      - {cells: [{check: manifestation#166669000, x: 210}]}
+      - {h: 17, block: manifestation-begin}
+      - h: 17
+        cells: [{label: hepatitisc-course-of-disease}, {check: hepatitisc-course-of-disease#235866006, x: 157},
+                {check: hepatitisc-course-of-disease#76783007, x: 250}, {check: hepatitisc-course-of-disease#109841003, x: 370},
+                {check: hepatitisc-course-of-disease#363800008, x: 460}]
+      - {cells: [{check: hepatitisc-course-of-disease#831000119103, x: 157}]}
+      - {h: 17, block: laboratory-row, with: {date: "pdf:specimenCollectionDate"}}   # not in the questionnaire of Hepatitis C
+
+  - {block: course, with: {pathogen: Hepatitis C}, after: 8}
+
+  - id: exposure
+    title: {item: exposure}
+    after: 8
+    beside:
+      - label: exposure.hint
+        text:
+          de: "≤ 180 Tage vor Manifestationsbeginn (oder zum vermuteten Ansteckungszeitpunkt)"
+          fr: "≤ 180 jours avant le début de la manifestation (ou au moment présumé de l'infection)"
+          it: "≤ 180 giorni prima dell'inizio della manifestazione (o al momento presunto del contagio)"
+    rows:
+      - {h: 17, block: exposure-where}
+      - {h: 17, block: exposure-when}
+
+  - {block: physician}
+  - {block: canton}
+  - {block: footnotes}

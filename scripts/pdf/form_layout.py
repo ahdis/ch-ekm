@@ -137,9 +137,9 @@ def _automatic_sections(q, layout):
         if link == "person":
             out.append({"block": "person-initials" if "surnameInitial" in q.items else "person"})
         elif link in blocks:
-            out.append({"block": blocks[link], "with": {"pathogen": layout["title"]}})
+            out.append({"block": blocks[link], "with": {"pathogen": layout.get("pathogen", layout["title"])}})
         else:
-            out.append({"id": link, "title": {"item": link}, "rows": [{"auto": link}]})
+            out.append({"id": link, "title": {"item": link}, "rows": [{"auto": link, "copies": layout.get("copies", {})}]})
     return out + [{"block": "canton"}, {"block": "footnotes"}]
 
 
@@ -237,7 +237,8 @@ class Compiler:
             else:
                 self.known(key)
                 text = self.q.text(key.split("@")[0]) if key.split("@")[0] in self.q.items else key
-                text = (text or "").rstrip(":?") + ("?" if (text or "").endswith("?") else ":")
+                text = text or ""
+                text += "" if text.endswith((":", "?", ".")) else ":"
             a = self.label(key + ".label", text, x, y, size, bold)
             return self.note(c, key, a) + 4
         if "check" in c:
@@ -330,7 +331,7 @@ class Compiler:
             self.field(key, key + ".area", type="area", linkId=link,
                        **({"covers": [k for k in r["covers"] if k in self.q.items]} if "covers" in r else {}))
             return y - 6 + h
-        cells = [c for c in r["cells"] if self.exists(c)]
+        cells = [c for c in r.get("cells") or [] if self.exists(c)]
         x, start = r.get("x", LEFT), None
         for c in cells:
             if r.get("wrap"):
@@ -367,7 +368,7 @@ class Compiler:
             line.extend(cells)
             used += width + 4
 
-        def walk(items, suffix, depth):
+        def walk(items, suffix):
             for i in items:
                 link = i["linkId"]
                 key = link + suffix
@@ -376,13 +377,17 @@ class Compiler:
                 if i["type"] == "group":
                     flush()
                     n = copies.get(link, 1)
-                    if i.get("text"):
-                        rows.append({"cells": [{"label": key, "bold": depth > 0}]})
+                    if i.get("text"):                    # a short heading starts the first row of its questions
+                        heading = [{"label": key}]
+                        if self.cell_width(heading[0]) < 140 and i.get("item"):
+                            put(heading)
+                        else:
+                            rows.append({"cells": heading})
                     if i.get("repeats") and link not in copies:
                         self.warnings.append(f"{link}: may repeat, one copy on the form (set `copies`)")
                     for k in range(1, n + 1):
-                        walk(i.get("item", []), suffix if k == 1 else f"@{k}", depth + 1)
-                    flush()
+                        walk(i.get("item", []), suffix if k == 1 else f"@{k}")
+                        flush()
                     continue
                 opts = self.q.options(link)
                 head = [{"label": key}] if i.get("text") else []
@@ -405,7 +410,7 @@ class Compiler:
                     w = 28 if i["type"] == "integer" else 120
                     put(head + [{"line": key, "format": fmt, "w": w}])
 
-        walk(self.q.items[spec["auto"]].get("item", []), "", 0)
+        walk(self.q.items[spec["auto"]].get("item", []), "")
         flush()
         return rows
 
@@ -419,9 +424,11 @@ class Compiler:
         self.add("header.office-use", kind="frame", x=453.3, y=27.4, w=124.7, h=44.2, dashed=True)
         self.label("header.year", str(h["year"]), 443, 52, 9, colour="#808080", rotated=True)
         self.label("header.leave-empty", self.words(h["leave-empty"], "leave-empty"), 450.5, 58, 6, rotated=True)
-        self.label("header.title", self.words(self.layout["title"], "title"), 66.6, 98.5, 20, True)
+        title, subtitle = self.words(self.layout["title"], "title"), self.words(h["subtitle"], "subtitle")
+        room = 453.3 - 8 - text_width(subtitle, 10) - 10 - 66.6
+        self.label("header.title", title, 66.6, 98.5, min(20, max(11, 20 * room / text_width(title, 20, True))), True)
         x = max(242.1, self.atoms["header.title"]["x"] + self.atoms["header.title"]["w"] + 10)
-        self.label("header.subtitle", self.words(h["subtitle"], "subtitle"), x, 98.5, 10)
+        self.label("header.subtitle", subtitle, x, 98.5, 10)
         lines = self.words(self.layout.get("deadline", h["deadline"]), "deadline").split("\n")
         for n, line in enumerate(lines):
             a = self.label(f"header.deadline-{n + 1}", line, 453.3, 84 + 9.7 * n, 8)

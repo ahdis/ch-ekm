@@ -1,0 +1,7 @@
+# PDF form generated from the questionnaire alone: shared blocks where there is one for a section, general
+# rules for the others. No deadline is named: it is not known here. Language of this file: ../README.md
+questionnaire: ChEkmQuestionnaireInvasivePneumococcalDisease
+title: {de: Invasive Pneumokokkenerkrankung, fr: Maladie invasive à pneumocoques, it: Malattia invasiva da pneumococchi}
+pathogen: {de: Pneumokokken, fr: pneumocoques, it: pneumococchi}
+version: "2027"
+sections: auto

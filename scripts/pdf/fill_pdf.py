@@ -74,7 +74,7 @@ def code(answer):
 
 def shown(answer, questionnaire, link):
     """The text of an answer in the language of the form."""
-    v = value(answer)
+    v, link = value(answer), link.split("@")[0]
     if isinstance(v, dict):
         return questionnaire.options(link).get(v.get("code")) or v.get("display") or v.get("code") or ""
     return str(v)
@@ -293,6 +293,8 @@ def extract(path):
     for i in side["implied"]:
         k, _, c = i["set"].partition("#")
         if any(w in result for w in i["when"]):
+            if k in result and code(result[k][0]) == c and len(result[k]) == 1:
+                continue
             if k in result:
                 notes.append(f"{k}: '{coding(q, k, c)['display']}' follows from {i['when'][0]}, but "
                              f"'{result[k][0]['valueCoding'].get('display')}' is ticked as well; question left out")
@@ -343,6 +345,8 @@ def compare(before, after, side, q):
             c = code(x)
             if c in got or shown(x, q, base) in got:
                 rows.append(("kept", link, c, ""))
+            elif shown(x, q, base) in {shown(y, q, base) for y in b.get(link, [])}:
+                rows.append(("kept, text now coded", link, c, f"the text is an entry of the answer list: {', '.join(got)}"))
             elif base in side["leftOut"]:
                 rows.append(("not on the form", link, c, side["leftOut"][base]))
             elif base in covered:
