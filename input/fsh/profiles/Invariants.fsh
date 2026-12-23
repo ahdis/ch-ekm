@@ -20,6 +20,15 @@ Severity: #error
 Expression: "entry.resource.ofType(Patient).where(birthDate.exists() and birthDate.hasValue()).all(birthDate >= @1900-01-01 and ((birthDate.toString().length()=4 and birthDate <= %resource.timestamp.toString().substring(0,4).toDateTime()) or (birthDate.toString().length()=7 and birthDate <= %resource.timestamp.toString().substring(0,7).toDateTime()) or (birthDate.toString().length()=10 and birthDate <= %resource.timestamp.toString().substring(0,10).toDateTime())))"
 
 
+// Issue #39. Partial dates: `<` on dates of different precision is EMPTY when it cannot be decided (2026-11
+// against 2026-11-10), and an empty criterion takes the `iif` branch "ok"; the same holds for a missing
+// date and for the valueless ones of an $extract template. A warning and not an error: a typing mistake
+// must not stop a report, and a person can leave again after the reported entry.
+Invariant: ch-ekm-exposure-travel-dates
+Description: "The date of entry into Switzerland or Liechtenstein should not be before the date of the last departure abroad."
+Severity: #warning
+Expression: "iif(component.where(code.coding.where(code = '161097008').exists()).value.ofType(dateTime) < component.where(code.coding.where(code = 'date-of-departure').exists()).value.ofType(dateTime), false, true)"
+
 // Issue #36: FOPH requires the number of doses whenever a vaccination was given. R4 makes
 // doseNumber[x] 1..1, but a valueless primitive carrying only a data-absent-reason would satisfy that;
 // this rules it out. Sits on ChEkmImmunization.protocolApplied.doseNumberPositiveInt.

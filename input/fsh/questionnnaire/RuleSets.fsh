@@ -469,6 +469,11 @@ RuleSet: RuleSetQrExposureWhereVectorBorne(text, text-de-CH, text-fr-CH, text-it
 RuleSet: RuleSetQrExposureWhen
 * insert RuleSetQrLevel3SubQuestionnaire("exposurewhen", "Exposure: when", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireExposureWhen")
 
+// "Wann" for the VECTOR-BORNE forms (issue #39): plus the two travel dates. Inserted INSTEAD of
+// RuleSetQrExposureWhen. Extraction: RuleSetEffectiveExposureWhenVectorBorne.
+RuleSet: RuleSetQrExposureWhenVectorBorne
+* insert RuleSetQrLevel3SubQuestionnaire("exposurewhen", "Exposure: when", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireExposureWhenVectorBorne")
+
 RuleSet: RuleSetQrExposureHow
 * insert RuleSetQrLevel3SubQuestionnaire("exposurehow", "Exposure: how", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireExposureHow")
 

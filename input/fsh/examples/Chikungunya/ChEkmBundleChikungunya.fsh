@@ -193,3 +193,6 @@ Description: "Example for a CH EKM Exposure: Chikungunya, most probably infected
 * code = $v3-ParticipationType#EXPAGNT "Exposure Agent"
 * subject = Reference(ChEkmPatientExample)
 * effectiveDateTime = "2026-11-20"
+// Travel dates (issue #39)
+* component[dateOfEntry].valueDateTime = "2026-11-24"
+* component[dateOfDeparture].valueDateTime = "2026-11-08"

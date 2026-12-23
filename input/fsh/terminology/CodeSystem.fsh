@@ -35,6 +35,15 @@ Description: "Internal code system used as discriminator for the components of a
 * #confirmed-case-contact ^designation[=].value = "Contact avec un cas confirmé en laboratoire"
 * #confirmed-case-contact ^designation[+].language = #it-CH
 * #confirmed-case-contact ^designation[=].value = "Contatto con un caso confermato in laboratorio"
+// "Datum der letzten Ausreise ins Ausland" (issue #39). The entry uses sct#161097008 "Date of return from
+// travel"; SNOMED CT has no counterpart for the departure.
+* #date-of-departure "Date of departure" "Date of the last departure abroad (Datum der letzten Ausreise ins Ausland)."
+* #date-of-departure ^designation[+].language = #de-CH
+* #date-of-departure ^designation[=].value = "Datum der letzten Ausreise ins Ausland"
+* #date-of-departure ^designation[+].language = #fr-CH
+* #date-of-departure ^designation[=].value = "Date du dernier départ à l'étranger"
+* #date-of-departure ^designation[+].language = #it-CH
+* #date-of-departure ^designation[=].value = "Data dell'ultima partenza per l'estero"
 // "Berufliche Tätigkeit" (issue #48): the group of occupations the person works in, as far as it
 // matters for the exposure; the value is a code of ChEkmOccupationalActivity or "unknown".
 * #occupational-activity "Occupational activity" "The group of occupations the person works in, classified by how close the contact with other people is (Berufliche Tätigkeit); the value names the group, from ChEkmOccupationalActivity."

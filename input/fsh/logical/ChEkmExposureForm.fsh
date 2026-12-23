@@ -57,6 +57,8 @@ Characteristics: #can-be-target
   * preciseLocation 0..1 string "Precise location (in Switzerland/Liechtenstein or abroad), or explicitly reported as unknown; optional"
 * when 0..1 Base "Wann"
   * exposureDate 0..1 dateTime "Most probable point in time of infection. May be a partial date (year / year-month)."
+  * departureDate 0..1 dateTime "Date of the last departure abroad. May be a partial date; independent of the other dates."
+  * entryDate 0..1 dateTime "Date of entry into Switzerland or Liechtenstein. May be a partial date; independent of the other dates."
 
 Mapping: ExposureVectorBorneFormToExposure
 Source: ChEkmExposureVectorBorneForm
@@ -71,3 +73,5 @@ Title: "Exposure Form (vector-borne diseases) to CH EKM Exposure"
 * where.preciseLocation -> "%exposure.extension(%exposureAddress).value.city" "The entered free text, in the address of the same place as the country" #text/fhirpath
 * where.preciseLocation -> "%exposure.extension(%exposureAddress).value.city.extension(%dar).value" "Unknown: no city string is written, the city element of this place carries data-absent-reason = asked-unknown" #text/fhirpath
 * when.exposureDate -> "%exposure.effective.ofType(dateTime)" "Most probable point in time of infection" #text/fhirpath
+* when.departureDate -> "%exposure.component.where(code.coding.code = 'date-of-departure').value" "Date of the last departure abroad" #text/fhirpath
+* when.entryDate -> "%exposure.component.where(code.coding.code = '161097008').value" "Date of entry into Switzerland or Liechtenstein; says nothing about the point in time of infection" #text/fhirpath

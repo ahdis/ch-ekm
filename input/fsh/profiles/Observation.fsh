@@ -28,10 +28,20 @@ Description: "This CH EKM base profile constrains the Observation resource to re
 * component ^slicing.discriminator.type = #pattern
 * component ^slicing.discriminator.path = "code"
 * component ^slicing.rules = #open
-* component contains dateOfEntry 0..1 MS
-* component[dateOfEntry] ^short = "Date of the last entry into Switzerland (Only when the point in time of infection is unknown)"
+//
+// The vector-borne forms (issue #39) ask for the date of entry next to the infection date, together
+// with the date of the last departure abroad. SNOMED CT has no concept for a departure date
+// (161097008 has none beside it), hence the local code.
+* component contains
+    dateOfEntry 0..1 MS and
+    dateOfDeparture 0..1
+* component[dateOfEntry] ^short = "Date of the last entry into Switzerland or Liechtenstein"
 * component[dateOfEntry].code = $sct#161097008 "Date of return from travel"
 * component[dateOfEntry].value[x] only dateTime
+* component[dateOfDeparture] ^short = "Date of the last departure abroad"
+* component[dateOfDeparture].code = ChEkmExposureComponent#date-of-departure
+* component[dateOfDeparture].value[x] only dateTime
+* obeys ch-ekm-exposure-travel-dates
 
 // How - the contact questions (issue #44). Sliced here on the base profile, like dateOfEntry, so that
 // any organism whose form asks them reuses the slices; a disease profile only flags them MustSupport

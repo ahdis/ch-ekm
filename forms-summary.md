@@ -427,6 +427,7 @@ ChEkmQuestionnairePersonGenderIdentity(assemble-child)  ← ChEkmPersonForm (gen
 ChEkmQuestionnaireManifestation       (assemble-child)  ← ChEkmManifestationForm
 ChEkmQuestionnaireExposureWhere       (assemble-child)  ← ChEkmExposureForm.where         (input/fsh/questionnnaire/)
 ChEkmQuestionnaireExposureWhereVectorBorne (assemble-child, ONE place) ← ChEkmExposureVectorBorneForm.where (input/fsh/questionnnaire/)
+ChEkmQuestionnaireExposureWhenVectorBorne (assemble-child, plus travel dates) ← ChEkmExposureVectorBorneForm.when (input/fsh/questionnnaire/)
 ChEkmQuestionnaireExposureWhen        (assemble-child)  ← ChEkmExposureForm.when          (input/fsh/questionnnaire/)
 ChEkmQuestionnaireExposureHow     (assemble-child)  ← ChEkmExposureForm.transmission  (input/fsh/questionnnaire/)
 ChEkmQuestionnaireTreatingPhysician   (assemble-child)  ← ChEkmTreatingPhysician{Practitioner,Organization}Form
@@ -1089,6 +1090,22 @@ materialises the deleted element and supplies the full Coding, while the static 
 survives (different key from the shallow-merged `valueCodeableConcept`). Verified: ticking `unknown`
 yields `component[transmissionRoute].valueCodeableConcept.coding[0] = {system, code, display}`,
 unticked omits the component.
+
+### Travel dates of the vector-borne forms (issue #39)
+The "Wann" of the vector-borne forms asks three optional dates that do not depend on each other:
+
+| linkId | Target |
+| --- | --- |
+| `exposureWhenDate` | `effectiveDateTime` |
+| `exposureWhenDepartureDate` | `component[dateOfDeparture]`, `ChEkmExposureComponent#date-of-departure` (SNOMED CT has no concept for it) |
+| `exposureWhenEntryDate` | `component[dateOfEntry]`, `sct#161097008` |
+
+`RuleSetEffectiveExposureWhen` (the other forms) reads an answered `exposureWhenLastEntryDate` as
+"infection date unknown" and writes a data-absent-reason on `effectiveDateTime`. That does not hold here:
+the entry date is asked whether or not the infection date is known. Hence a rule set and a linkId of
+their own; without an infection date `effectiveDateTime` is absent. The invariant
+`ch-ekm-exposure-travel-dates` (warning) reports an entry before the departure; partial dates that cannot
+be compared pass. There is no check in the form.
 
 ### Building a whole *complex* extension — `%factory.Address` / `withProperty` / `withExtension` (Exposure "Wo")
 The carrier idiom above is not limited to one-field extensions. The exposure address

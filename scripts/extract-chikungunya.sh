@@ -97,10 +97,10 @@ if command -v jq >/dev/null 2>&1; then
          | select(.code.coding[0].code == "11369-6")
          | "    section[immunization]: \(.entry | length) entries") // "    (no immunization section)"' "$OUT" || true
   echo
-  echo "Exposure Wo / Wann (expect TWO places in this order: BR / Recife, PY / unknown; effectiveDateTime 2026-11-20):"
+  echo "Exposure Wo / Wann (expect TWO places in this order: BR / Recife, PY / unknown; effectiveDateTime 2026-11-20 without data-absent-reason; entry 2026-11-24, departure 2026-11-08):"
   jq -r '[.entry[].resource | select(.resourceType == "Observation" and .code.coding[0].code == "EXPAGNT")][]
          | (.extension // [] | to_entries[] | "    place[\(.key)]: country = \(.value.valueAddress.country // .value.valueAddress._country.extension[0].valueCode // "(absent)")  city = \(.value.valueAddress.city // .value.valueAddress._city.extension[0].valueCode // "(absent)")"),
-           "    effective = \(.effectiveDateTime // "(absent)")"' "$OUT" || true
+           "    effective = \(.effectiveDateTime // "(absent)")  _effective = \(._effectiveDateTime // "(none)")", (.component // [] | .[] | "    component \(.code.coding[0].code) = \(.valueDateTime)")' "$OUT" || true
 fi
 
 # CLOSED STATE of the two new conditional blocks: a second run on a copy of the response with no

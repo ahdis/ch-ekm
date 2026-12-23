@@ -23,7 +23,8 @@
 //        Gelbfieber   unbekannt                                       -> Observation ...Unknown
 //        Jap. Enz.    not answered                                    -> Observation ...Unknown (#36)
 //   6. Exposure "Wo": TWO places (issue #37) -> two exposure addresses in the order of the form, Brazil /
-//      Recife and Paraguay with an unknown precise location. "Wann" answered.
+//      Recife and Paraguay with an unknown precise location. "Wann": all
+//      three dates (issue #39) -> effectiveDateTime without data-absent-reason, two components.
 //
 // Person data reproduces ChEkmPatientExample (full name), which the populate script launches with.
 //
@@ -168,6 +169,11 @@ Description: "Example Chikungunya QuestionnaireResponse used as input to SDC tem
 * item[0].item[6].item[2].linkId = "exposureWhen"
 * item[0].item[6].item[2].item[0].linkId = "exposureWhenDate"
 * item[0].item[6].item[2].item[0].answer.valueDate = "2026-11-20"
+// The two travel dates (issue #39), next to an answered infection date
+* item[0].item[6].item[2].item[1].linkId = "exposureWhenDepartureDate"
+* item[0].item[6].item[2].item[1].answer.valueDate = "2026-11-08"
+* item[0].item[6].item[2].item[2].linkId = "exposureWhenEntryDate"
+* item[0].item[6].item[2].item[2].answer.valueDate = "2026-11-24"
 
 // --- Behandelnde Ärztin / behandelnder Arzt (Practitioner + Organization) ---
 * item[0].item[7].linkId = "treatingPhysician"

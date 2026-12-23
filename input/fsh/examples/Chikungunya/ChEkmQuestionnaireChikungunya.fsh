@@ -104,7 +104,8 @@ Description: "Modular root questionnaire for the Chikungunya fever clinical find
 // Chikungunya; another vector-borne form passes its own text.
 * insert RuleSetQrGroupExposure
 * insert RuleSetQrExposureWhereVectorBorne("What are the most probable places of infection in the 12 days before the onset of the manifestation? Please enter the most probable place first.", "Was sind die wahrscheinlichsten Orte der Ansteckung in den 12 Tagen vor Manifestationsbeginn? Bitte den wahrscheinlichsten Ort zuerst angeben.", "Quels sont les lieux de contamination les plus probables dans les 12 jours précédant le début des manifestations ? Veuillez indiquer d'abord le lieu le plus probable.", "Quali sono i luoghi di contagio più probabili nei 12 giorni precedenti l'inizio delle manifestazioni? Indicare per primo il luogo più probabile.")
-* insert RuleSetQrExposureWhen
+// Wann: plus the dates of the last departure abroad and of the entry into CH/LI (issue #39).
+* insert RuleSetQrExposureWhenVectorBorne
 
 * insert RuleSetQrGroupTreatingPhysician
 
@@ -134,10 +135,9 @@ Description: "Modular root questionnaire for the Chikungunya fever clinical find
 //     which changes every vector-borne form — or giving Chikungunya its own module. Also open for
 //     all forms: #51 (vaccination adjustments).
 //
-//  5. EXPOSITION. "Wo" — DECIDED (#37): several places, the most likely one first. "Wann": the most
-//     likely date only; whether a travel-related pathogen also gets the dates of the last departure
-//     and of the entry into CH/LI is #39 (the older harmonised Chikungunya form asked both, and
-//     whether the person was abroad during the 12 days before the onset).
+//  5. EXPOSITION. "Wo" — DECIDED (#37): several places, the most likely one first. "Wann" —
+//     DECIDED (#39): the most likely date plus the dates of the last departure abroad and of the entry
+//     into CH/LI, all optional and independent of each other.
 //
 //  6. SEROKONVERSION. Ja / nein, as on the draft. The Hepatitis C form asks the same question with
 //     "unbekannt" and the date of the last negative serology; the profile takes "unknown" already,

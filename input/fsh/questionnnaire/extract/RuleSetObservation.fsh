@@ -147,6 +147,29 @@ RuleSet: RuleSetEffectiveExposureWhen
 * component[=].valueDateTime.extension[+].url = $sdc-templateExtractValue
 * component[=].valueDateTime.extension[=].valueString = "$this"
 
+// Exposure "Wann" of the VECTOR-BORNE forms (issue #39) — three INDEPENDENT optional dates:
+//   exposureWhenDate          -> effectiveDateTime
+//   exposureWhenEntryDate     -> component[dateOfEntry]      sct#161097008
+//   exposureWhenDepartureDate -> component[dateOfDeparture]  ChEkmExposureComponent#date-of-departure
+//
+// No data-absent-reason on effectiveDateTime, unlike RuleSetEffectiveExposureWhen: here an entry date
+// says nothing about the infection date, and the form has no "unknown" for it. Not answered means
+// effectiveDateTime is absent.
+RuleSet: RuleSetEffectiveExposureWhenVectorBorne
+* effectiveDateTime.extension[0].url = $sdc-templateExtractValue
+* effectiveDateTime.extension[0].valueString = "%resource.descendants().where(linkId='exposureWhenDate').answer.value.first()"
+* component[+].code = $sct#161097008 "Date of return from travel"
+* insert RuleSetComponentExposureDate(exposureWhenEntryDate)
+* component[+].code = ChEkmExposureComponent#date-of-departure "Date of departure"
+* insert RuleSetComponentExposureDate(exposureWhenDepartureDate)
+
+// One date question -> valueDateTime of the current component; unanswered -> no component.
+RuleSet: RuleSetComponentExposureDate(linkId)
+* component[=].extension[+].url = $sdc-templateExtractContext
+* component[=].extension[=].valueString = "%resource.descendants().where(linkId='{linkId}').answer.value"
+* component[=].valueDateTime.extension[+].url = $sdc-templateExtractValue
+* component[=].valueDateTime.extension[=].valueString = "$this"
+
 // The two contact questions of the "Wie" (issue #44) -> the contact component slices of the base
 // ChEkmExposure, one per answered question:
 //   exposureHowContactRoute         -> component[contactRoute]          ChEkmExposureComponent#contact-route

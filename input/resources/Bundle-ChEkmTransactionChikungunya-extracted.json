@@ -332,6 +332,32 @@
               "subject": {
                 "reference": "Patient/ExtractedPatient"
               },
+              "component": [
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "code": "161097008",
+                        "system": "http://snomed.info/sct",
+                        "display": "Date of return from travel"
+                      }
+                    ]
+                  },
+                  "valueDateTime": "2026-11-24"
+                },
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "code": "date-of-departure",
+                        "system": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-exposure-component",
+                        "display": "Date of departure"
+                      }
+                    ]
+                  },
+                  "valueDateTime": "2026-11-08"
+                }
+              ],
               "extension": [
                 {
                   "url": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-ext-exposure-address",

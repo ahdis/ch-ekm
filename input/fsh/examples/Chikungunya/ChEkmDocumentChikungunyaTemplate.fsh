@@ -40,8 +40,8 @@ Usage: #inline
 * category = $v3-ActClass#AEXPOS "acquisition exposure"
 * code = $v3-ParticipationType#EXPAGNT "Exposure Agent"
 * subject.reference = "Patient/ExtractedPatient"
-// Wann — effectiveDateTime.
-* insert RuleSetEffectiveExposureWhen
+// Wann — effectiveDateTime plus the two travel dates as components (issue #39).
+* insert RuleSetEffectiveExposureWhenVectorBorne
 // Wo — several places, one exposure address each (issue #37). Only touches the `extension` array.
 * insert RuleSetExposureWhereVectorBorne
 

@@ -94,7 +94,8 @@ This IG uses **two parallel representations** of the report content:
   HL7 Europe HDR *Infectious Contact*: `category` from `ChEkmExposureClass`,
   `code = EXPAGNT`, `extension[exposureAddress]` for the place (Wo — country as ISO code +
   `iso21090-codedString`, precise location as `city`, or a `data-absent-reason` when reported as
-  unknown; `0..*`, several places only on the vector-borne forms, #37), `effective[x]` + `component[dateOfEntry]` for the time (Wann). Also on the base (issue
+  unknown; `0..*`, several places only on the vector-borne forms, #37), `effective[x]` + `component[dateOfEntry]` /
+  `component[dateOfDeparture]` (travel dates, #39) for the time (Wann). Also on the base (issue
   #44, asked by Mpox only today): `component[contactRoute]` ("Andere Übertragungswege", radio
   buttons: value from `ChEkmExposureContactRoute` — contact as medical / nursing staff or in the
   household) and `component[confirmedCaseContact]` (value from `ChEkmYesNoUnknown`, "unknown" a
@@ -489,18 +490,20 @@ decision for each, in an `OPEN QUESTIONS` block at the bottom of the root's FSH 
   form of the **vector-borne group** (Dengue, Zika, West Nile, … share its skeleton). Full name, no
   gender identity, base `ChEkmExposure` (Wo / Wann, no "Wie"), Labor + Entnahmedatum (no Material) +
   Serokonversion, Verlauf.
-  Three blocks are shared by the whole group rather than per disease: the "Wo" with SEVERAL places, the
+  Four blocks are shared by the whole group rather than per disease: the "Wo" with SEVERAL places, the
   most likely one first (#37; `RuleSetQrExposureWhereVectorBorne(text…)` holds the repeating group and
   its disease-specific text, `ChEkmQuestionnaireExposureWhereVectorBorne` the two questions of one
   place; extraction `RuleSetExposureWhereVectorBorne`, one `extension[exposureAddress]` per place in
-  the order of the form),
+  the order of the form), the "Wann" with two travel dates (#39; `RuleSetQrExposureWhenVectorBorne` ->
+  `ChEkmQuestionnaireExposureWhenVectorBorne`, extraction `RuleSetEffectiveExposureWhenVectorBorne`:
+  three independent dates, never a data-absent-reason on `effectiveDateTime`),
   `ChEkmQuestionnairePreviousIllnessVectorBorne` ("Vorangegangene Erkrankung(en)", six fixed rows
   "ja" + Jahr, `RuleSetQrPreviousIllnessRow`; each ticked row -> one `ChEkmConditionPreviousIllness`
   in `section[past-illness]`, extraction `RuleSetPreviousIllness.fsh`) and
   `ChEkmQuestionnaireImmunizationVectorBorne` (five Impfstatus rows; extraction
   `RuleSetImmunizationEntriesVectorBorne` / `…SectionVectorBorne`, the 4 x 5 instances declared in the
   disease template, typed by its own profiles). Open: manifestation codes,
-  which Impfstatus rows (#51), travel dates (#39).
+  which Impfstatus rows (#51).
 
 Sub-questionnaires are disease-agnostic and live in `input/fsh/questionnnaire/`; the per-disease
 root (`input/fsh/examples/<Organism>/ChEkmQuestionnaire<Organism>.fsh`) assembles the ones its form

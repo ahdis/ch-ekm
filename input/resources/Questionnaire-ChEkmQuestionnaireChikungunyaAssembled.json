@@ -142,7 +142,7 @@
     },
     {
       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assembledFrom",
-      "valueCanonical": "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireExposureWhen|0.0.1"
+      "valueCanonical": "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireExposureWhenVectorBorne|0.0.1"
     },
     {
       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assembledFrom",
@@ -937,7 +937,32 @@
                 "extension": [
                   {
                     "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-                    "valueString": "%resource.descendants().where(linkId='exposureWhenLastEntryDate').answer.value"
+                    "valueString": "%resource.descendants().where(linkId='exposureWhenEntryDate').answer.value"
+                  }
+                ],
+                "_valueDateTime": {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
+                      "valueString": "$this"
+                    }
+                  ]
+                }
+              },
+              {
+                "code": {
+                  "coding": [
+                    {
+                      "code": "date-of-departure",
+                      "system": "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-exposure-component",
+                      "display": "Date of departure"
+                    }
+                  ]
+                },
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
+                    "valueString": "%resource.descendants().where(linkId='exposureWhenDepartureDate').answer.value"
                   }
                 ],
                 "_valueDateTime": {
@@ -967,19 +992,6 @@
             ],
             "_effectiveDateTime": {
               "extension": [
-                {
-                  "url": "http://fhir.ch/ig/ch-ekm/StructureDefinition/sdc-templateExtractExtension",
-                  "extension": [
-                    {
-                      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-                      "valueString": "%resource.descendants().where(linkId='exposureWhenLastEntryDate').answer.value"
-                    },
-                    {
-                      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                      "valueString": "%factory.Extension('http://hl7.org/fhir/StructureDefinition/data-absent-reason', %factory.code('asked-unknown'))"
-                    }
-                  ]
-                },
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
                   "valueString": "%resource.descendants().where(linkId='exposureWhenDate').answer.value.first()"
@@ -10151,7 +10163,7 @@
               "item": [
                 {
                   "linkId": "exposureWhenDate",
-                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmExposureForm#ChEkmExposureForm.when.exposureDate",
+                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmExposureVectorBorneForm#ChEkmExposureVectorBorneForm.when.exposureDate",
                   "text": "When was the most probable point in time of infection?",
                   "_text": {
                     "extension": [
@@ -10191,6 +10203,104 @@
                           {
                             "url": "content",
                             "valueString": "Quando è avvenuto il momento più probabile del contagio?"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "date"
+                },
+                {
+                  "linkId": "exposureWhenDepartureDate",
+                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmExposureVectorBorneForm#ChEkmExposureVectorBorneForm.when.departureDate",
+                  "text": "Date of the last departure abroad",
+                  "_text": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "de-CH"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "Datum der letzten Ausreise ins Ausland"
+                          }
+                        ]
+                      },
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "fr-CH"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "Date du dernier départ à l'étranger"
+                          }
+                        ]
+                      },
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "it-CH"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "Data dell'ultima partenza per l'estero"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "date"
+                },
+                {
+                  "linkId": "exposureWhenEntryDate",
+                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmExposureVectorBorneForm#ChEkmExposureVectorBorneForm.when.entryDate",
+                  "text": "Date of entry into Switzerland or Liechtenstein",
+                  "_text": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "de-CH"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "Datum der Einreise in die Schweiz bzw. nach Liechtenstein"
+                          }
+                        ]
+                      },
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "fr-CH"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "Date d'entrée en Suisse ou au Liechtenstein"
+                          }
+                        ]
+                      },
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "it-CH"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "Data di entrata in Svizzera o nel Liechtenstein"
                           }
                         ]
                       }
@@ -11420,6 +11530,6 @@
     }
   ],
   "version": "0.0.1",
-  "date": "2026-12-23T11:45:48+01:00",
+  "date": "2026-12-23T11:47:51+01:00",
   "description": "GENERATED FILE — do not edit by hand. Assembled from the modular questionnaire ChEkmQuestionnaireChikungunya and its sub-questionnaires via Questionnaire/$assemble (scripts/assemble-questionnaire.sh). Re-run that script after changing any child questionnaire to keep this resource in sync."
 }
