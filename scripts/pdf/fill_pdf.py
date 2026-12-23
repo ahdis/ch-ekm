@@ -19,6 +19,7 @@ import sys
 import tempfile
 
 from pypdf import PdfReader, PdfWriter
+from reportlab.pdfbase.pdfmetrics import stringWidth
 
 from form_layout import IMAGES, PDF_DIR, Questionnaire, form_names, _load
 from generate_pdf import pdf_name
@@ -83,7 +84,8 @@ def shown(answer, questionnaire, link):
 # Fill
 # --------------------------------------------------------------------------------------------------
 
-def physician_block(answers, covers):
+def physician_block(answers, covers, compact):
+    """Physician and organisation as text; `compact`: name and address on one line, for a low field."""
     def a(k):
         return str(value(answers[k][0])) if k in covers and answers.get(k) else ""
 
@@ -95,6 +97,8 @@ def physician_block(answers, covers):
              join(a("orgName"), a("orgDepartment"), sep=", "),
              join(a("orgStreetLine"), join(a("orgZipCode"), a("orgCity")), sep=", "),
              join(a("orgPhone"), a("orgEmail"), sep=", ")]
+    if compact:
+        lines = [join(*lines[0:2], sep=", "), lines[2], join(*lines[3:5], sep=", "), lines[5]]
     return "\n".join(dict.fromkeys(line for line in lines if line))
 
 
@@ -108,7 +112,7 @@ def field_values(response, side, q):
         if "when" in f:
             on = any(answers.get(k) for k in f["when"])
         elif link.startswith("pdf:"):
-            continue
+            continue                                     # incl. `when-line`, see below
         else:
             hits = [a for a in answers.get(link, []) if code(a) in f["codes"]]
             on = bool(hits)
@@ -122,7 +126,7 @@ def field_values(response, side, q):
     for name, f in side["fields"].items():
         link = f["linkId"]
         if f["type"] == "area" and "covers" in f:
-            values[name] = physician_block(answers, f["covers"])
+            values[name] = physician_block(answers, f["covers"], f["h"] < 60)
             continue
         if f["type"] == "check":
             continue
@@ -135,7 +139,22 @@ def field_values(response, side, q):
             parts = dict(zip(("year", "month", "day"), text.split("-")))
             text = parts.get(f["part"], "")
         values[name] = text
+    for name, f in side["fields"].items():               # a box in front of a line ("abroad, country: ___")
+        if "when-line" in f:
+            values[name] = bool(values.get(f["when-line"]))
     return values
+
+
+def font_size(text, field):
+    """The largest font size, 8 to 5 pt, at which the text fits its field; and whether it fits at all."""
+    lines, size = text.split("\n"), 8.0 if field["type"] == "area" else 7.5
+    while size >= 5:
+        wide = max(stringWidth(line, "Helvetica", size) for line in lines) <= field["w"] - 4
+        high = field["type"] != "area" or len(lines) * size * 1.4 <= field["h"] - 2
+        if wide and high or "part" in field:
+            return size, True
+        size -= 0.5
+    return 5.0, False
 
 
 def fill(response, form, lang, target):
@@ -144,7 +163,16 @@ def fill(response, form, lang, target):
     values = field_values(response, side, q)
     writer = PdfWriter(clone_from=os.path.join(IMAGES, pdf_name(form, lang)))
     page = writer.pages[0]
-    data = {n: ("/Yes" if v else "/Off") if isinstance(v, bool) else v for n, v in values.items() if v}
+    data = {}
+    for name, v in values.items():
+        if isinstance(v, bool):
+            if v:
+                data[name] = "/Yes"
+        elif v:
+            size, fits = font_size(v, side["fields"][name])
+            data[name] = (v, "/Helv", size)
+            if not fits:
+                print(f"  {name}: longer than the field, cut off on the printed form (the field holds all of it): {v!r}")
     writer.update_page_form_field_values(page, data, auto_regenerate=False)
     writer.write(target)
     return side, q, values
@@ -211,6 +239,8 @@ def extract(path):
                 continue
             if link.startswith("pdf:"):
                 pdf_only[name] = True
+                if "when-line" in f and not raw.get(f["when-line"]):
+                    notes.append(f"{name}: ticked, but {f['when-line']} is empty")
                 if "when" in f and not any(k.split("#")[0] in f["when"] and v not in ("", "/Off") for k, v in raw.items()):
                     notes.append(f"{name}: ticked, but none of {', '.join(f['when'])} is answered")
             elif len(f["codes"]) > 1:
@@ -304,6 +334,7 @@ def compare(before, after, side, q):
     a, b = answers_of(before, q), answers_of(after, q)
     covered = {k for f in side["fields"].values() for k in f.get("covers", [])}
     ambiguous = {(f["linkId"], c) for f in side["fields"].values() if len(f.get("codes", [])) > 1 for c in f["codes"]}
+    shared = {k.split("#")[0] for f in side["fields"].values() if "also" in f for k in [f["linkId"]] + f["also"]}
     rows = []
     for link, answers in a.items():
         base = link.split("@")[0]
@@ -320,6 +351,8 @@ def compare(before, after, side, q):
                 rows.append(("less precise", link, c, f"read back as {', '.join(got)}"))
             elif (link, c) in ambiguous:
                 rows.append(("ambiguous", link, c, "one check box stands for several codes"))
+            elif link in shared:
+                rows.append(("ambiguous", link, c, "one check box for several questions; read back only for those answered"))
             elif c == "false":
                 rows.append(("not on the form", link, c, "an unticked box is no answer"))
             elif f"{base}@" in link and link not in {f["linkId"] for f in side["fields"].values()}:
@@ -328,7 +361,10 @@ def compare(before, after, side, q):
                 rows.append(("LOST", link, c, f"read back as {sorted(got) or 'nothing'}"))
     for link, answers in b.items():
         for x in answers:
-            if code(x) not in {code(y) for y in a.get(link, [])} and not a.get(link):
+            if not a.get(link):
+                if link in shared:
+                    rows.append(("added", link, code(x), "one check box for several questions"))
+                    continue
                 rows.append(("ADDED", link, code(x), "not in the original"))
     return rows
 
@@ -371,7 +407,7 @@ def main():
     summary = {}
     for r in rows:
         summary[r[0]] = summary.get(r[0], 0) + 1
-    print(f"round trip {form} ({args.lang}): {len([r for r in rows if r[0] != 'ADDED'])} answers: "
+    print(f"round trip {form} ({args.lang}): {len([r for r in rows if r[0].lower() != 'added'])} answers: "
           + ", ".join(f"{n} {k}" for k, n in summary.items()))
     for kind, link, c, why in rows:
         if kind != "kept":

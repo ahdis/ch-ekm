@@ -26,8 +26,7 @@ blocks:
   person-residence:
     cells:
       - {label: zipCity, text: {de: "PLZ / Wohnort:", fr: "NPA / Domicile:", it: "NPA / Domicilio:"}}
-      - {line: zipCode, x: 121.4, w: 30}
-      - {line: city, x: 153, to: 276.5}
+      - {line: zipCity, x: 121.4, to: 276.5, split: {zipCode: 0.2, city: 0.8}}
       - {label: canton, x: 281}
       - {line: canton, x: 308, to: 369}
       - {label: country, x: 374.5, text: {de: "Wohnsitzland, falls nicht CH:", fr: "Pays de domicile, si pas CH:", it: "Paese di domicilio, se non CH:"}}
@@ -92,14 +91,13 @@ blocks:
       - {check: manifestationBeginUnknown#261665006, x: 242.5}
 
   # ---- laboratory ----------------------------------------------------------------------------------
-  laboratory-row:                  # requirement of the FOPH: name, phone and sampling date only
+  laboratory-row:                  # with: date, the linkId of the sampling date. Requirement of the FOPH: name, phone and sampling date only
     cells:
       - {label: laboratory}
       - {label: laboratory.contact, x: 110.7, text: {de: "Name / Tel.:", fr: "Nom / Tél.:", it: "Nome / Tel.:"}}
-      - {line: labName, x: 153, to: 335}
-      - {line: labPhone, x: 339, to: 450.6}
-      - {label: specimenCollectionDate, x: 460.5, optional: true}
-      - {line: specimenCollectionDate, x: 520.2, format: date, optional: true}
+      - {line: laboratory.contact, x: 153, to: 450.6, split: {labName: 0.65, labPhone: 0.35}}
+      - {label: $(date), x: 460.5, text: {de: "Entnahmedatum:", fr: "Date du prélèvement:", it: "Data del prelievo:"}}
+      - {line: $(date), x: 520.2, format: date}
 
   laboratory:
     id: laboratory
@@ -107,8 +105,7 @@ blocks:
     rows:
       - cells:
           - {label: laboratory.contact, text: {de: "Name / Tel.:", fr: "Nom / Tél.:", it: "Nome / Tel.:"}}
-          - {line: labName, x: 110, to: 310}
-          - {line: labPhone, x: 314, to: 430}
+          - {line: laboratory.contact, x: 110, to: 430, split: {labName: 0.65, labPhone: 0.35}}
           - {label: specimenCollectionDate, x: 460.5, optional: true}
           - {line: specimenCollectionDate, x: 520.2, format: date, optional: true}
       - optional: true
@@ -118,7 +115,7 @@ blocks:
         cells: [{label: seroconversion}, {check: seroconversion#373066001, x: 190}, {check: seroconversion#373067005}]
 
   # ---- course --------------------------------------------------------------------------------------
-  course:
+  course:                          # with: pathogen, the name for "reported pathogen"
     id: course
     title: {item: course}
     rows:
@@ -130,7 +127,7 @@ blocks:
           - {check: hospitalisationStatus#373067005, x: 254}
           - {check: hospitalisationStatus#261665006, x: 287}
           - {label: hospitalisationReason, x: 343}
-          - {check: hospitalisationReason#reported-pathogen, x: 417}
+          - {check: hospitalisationReason#reported-pathogen, x: 417, text: $(pathogen)}
           - {check: hospitalisationReason#74964007, x: 500}
           - {check: hospitalisationReason#261665006, x: 537, text: {de: unbek., fr: inc., it: sconosc.}}
       - h: 14
@@ -139,7 +136,7 @@ blocks:
           - {check: deceased#true, x: 122, text: {de: "Tod, Datum:", fr: "décès, date:", it: "decesso, data:"}}
           - {line: deathDate, x: 196, format: date}
           - {label: deathCause, x: 343}
-          - {check: deathCause#reported-pathogen, x: 417}
+          - {check: deathCause#reported-pathogen, x: 417, text: $(pathogen)}
           - {check: deathCause#74964007, x: 500}
           - {check: deathCause#261665006, x: 537, text: {de: unbek., fr: inc., it: sconosc.}}
 

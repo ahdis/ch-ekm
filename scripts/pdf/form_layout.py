@@ -137,7 +137,7 @@ def _automatic_sections(q, layout):
         if link == "person":
             out.append({"block": "person-initials" if "surnameInitial" in q.items else "person"})
         elif link in blocks:
-            out.append({"block": blocks[link]})
+            out.append({"block": blocks[link], "with": {"pathogen": layout["title"]}})
         else:
             out.append({"id": link, "title": {"item": link}, "rows": [{"auto": link}]})
     return out + [{"block": "canton"}, {"block": "footnotes"}]
@@ -218,7 +218,8 @@ class Compiler:
         if not cell.get("optional"):
             return True
         keys = [cell.get(k) for k in ("label", "check", "line") if cell.get(k)]
-        keys += [k for c in cell.get("cells", []) for k in (c.get("label"), c.get("check"), c.get("line")) if k]
+        if "cells" in cell:
+            return any(self.exists({**c, "optional": True}) for c in cell["cells"] if "label" in c or "check" in c)
         return all(k.startswith("pdf:") or k.split("#")[0].split("@")[0] in self.q.items for k in keys)
 
     # ---- rows
@@ -260,11 +261,21 @@ class Compiler:
                 text = self.q.options(base).get(code, "?") if base in self.q.items else "?"
             a = self.label(key + ".label", text, x + BOX + 3.5, y, size, bold)
             spec = dict(type="check", linkId=link, codes=codes)
-            spec.update({k: c[k] for k in ("also", "when") if k in c})
+            spec.update({k: c[k] for k in ("also", "when", "when-line") if k in c})
             self.field(key, key + ".box", **spec)
             return self.note(c, key, a) + 9
         if "line" in c:
             key, fmt = c["line"], c.get("format", "text")
+            if "split" in c:                             # one line for several questions, with their share of it
+                w = c["to"] - x if "to" in c else c.get("w", 100)
+                self.add(key + ".line", kind="line", format="text", x=x, y=y + 1.0, w=w, size=size)
+                start = 0.0
+                for link, share in c["split"].items():
+                    self.known(link)
+                    self.mark(link)
+                    self.field(link, key + ".line", type="text", linkId=link, span=[round(start, 3), share])
+                    start += share
+                return x + w + 8
             link, _ = self.known(key)
             self.mark(link)
             for k in c.get("covers", []):
@@ -315,7 +326,7 @@ class Compiler:
                     self.mark(k)
             h = r["height"] + (self.stretch.get(self.section, 0) if r.get("stretch") else 0)
             x = r.get("x", LEFT)
-            self.add(key + ".area", kind="area", x=x, y=y - 6, w=r.get("w", RIGHT - x), h=h)
+            self.add(key + ".area", kind="area", x=x, y=y - 6, w=r.get("w", RIGHT - x), h=h, section=self.section)
             self.field(key, key + ".area", type="area", linkId=link,
                        **({"covers": [k for k in r["covers"] if k in self.q.items]} if "covers" in r else {}))
             return y - 6 + h
@@ -474,6 +485,8 @@ class Compiler:
 
     def apply_adjustments(self):
         """`adjust`: what was taken over from an adjusted PDF, by atom id, for this language."""
+        tops = {a["id"]: a["y"] for a in self.atoms.values() if a["kind"] == "rule"}
+        before = {i: (a["x"], a["y"], a["w"]) for i, a in self.atoms.items()}
         for atom_id, change in self.adjust.items():
             if atom_id.endswith(".field"):
                 continue
@@ -492,6 +505,23 @@ class Compiler:
             if "w" in change:
                 a["w"] = change["w"]
             a["adjusted"] = True
+        for i, a in self.atoms.items():                  # the raised letter of a footnote follows its text
+            left = i.endswith(".mark.label")
+            owner = (i.replace(".mark.label", ".label") if left else "header.deadline-3" if i == "header.deadline.note"
+                     else i[:-5] + ".label" if i.endswith(".note") else None)
+            if owner in self.atoms and i not in self.adjust:
+                (x, y, w), o = before[owner], self.atoms[owner]
+                a["x"] += o["x"] - x + (0 if left else o["w"] - w)
+                a["y"] += o["y"] - y
+        for a in self.atoms.values():                    # a free-text area has no drawing a reviewer could move: it
+            rule = f"{a.get('section')}.rule"            # follows its section and ends above the next element
+            if a["kind"] != "area" or a.get("adjusted") or not (self.adjust.get(rule) or {}).get("at"):
+                continue
+            a["y"] += self.atoms[rule]["y"] - tops[rule]
+            below = [b["y"] - (b["size"] if b["kind"] == "label" else 0) for b in self.atoms.values()
+                     if b["kind"] in ("label", "box", "rule") and b["y"] > a["y"] + 10
+                     and b["x"] < a["x"] + a["w"] and b["x"] + b["w"] > a["x"]]
+            a["h"] = min(below, default=BOTTOM) - 2 - a["y"]
 
     def place_fields(self):
         for name, f in self.fields.items():
@@ -508,7 +538,8 @@ class Compiler:
                 x0 = a["x"] + text_width(pattern[:s], a["size"])
                 box = (x0, a["y"] - 9.5, text_width(pattern[s:e], a["size"]), 10)
             else:
-                box = (a["x"], a["y"] - 9.5, a["w"], 10)
+                start, share = f.get("span", (0, 1))
+                box = (a["x"] + start * a["w"], a["y"] - 9.5, share * a["w"], 10)
             f["x"], f["y"], f["w"], f["h"] = box
             change = self.adjust.get(name + ".field")
             if change:
