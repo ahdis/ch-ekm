@@ -388,6 +388,14 @@ Description: "CodeSystem supplement adding draft German, French and Italian (Swi
 * #25064002 ^designation[+].language = #it-CH
 * #25064002 ^designation[=].value = "Cefalea"
 
+* #162397003 "Pain in throat (finding)"
+* #162397003 ^designation[+].language = #de-CH
+* #162397003 ^designation[=].value = "Halsschmerzen"
+* #162397003 ^designation[+].language = #fr-CH
+* #162397003 ^designation[=].value = "Mal de gorge"
+* #162397003 ^designation[+].language = #it-CH
+* #162397003 ^designation[=].value = "Mal di gola"
+
 // Issue #40: the two anogenital symptoms carry the FOPH form labels, which are broader than the
 // SNOMED CT terms (rectum and anus / rectum). "Asymptomatisch" (84387000) and "Andere" (74964007)
 // are designated further up. "Rückenschmerzen" (161891005) was removed from the value set.

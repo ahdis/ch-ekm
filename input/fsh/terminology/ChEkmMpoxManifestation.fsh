@@ -7,6 +7,8 @@ Description: "This CH EKM value set includes the codes for the manifestation of 
 // Issue #40: "Rückenschmerzen" (161891005 Backache) removed; "Anogenitale Blutungen", "Anogenitale
 // Schmerzen", "Asymptomatisch" and "Andere" (with the free text) added. The anogenital codes are the
 // ones FOPH chose; their SNOMED CT terms are narrower (rectum and anus / rectum) than the form labels.
+// OPEN (#40): "Hautläsion im Mund / Rachen" is not in the list yet. The proposed sct#1089981000119106 is
+// "Lesion of oral mucosa": it covers the mouth, not the throat.
 // The binding of Condition.evidence.code. The form offers ChEkmMpoxManifestationFormChoice below;
 // "none" and "unknown" come from the question in front of the list (ChEkmManifestationPresence,
 // issue #38). "Asymptomatisch" stays valid here, but the form no longer offers it: "keine" says it.
@@ -19,6 +21,7 @@ Description: "This CH EKM value set includes the codes for the manifestation of 
 * $sct#30746006   "Lymphadenopathy (disorder)"                                 // Lymphadenopathie
 * $sct#68962001   "Myalgia (finding)"                                          // Myalgie
 * $sct#25064002   "Headache (finding)"                                         // Kopfschmerzen
+* $sct#162397003  "Pain in throat (finding)"                                   // Halsschmerzen (issue #40)
 * $sct#13791008   "Asthenia (finding)"                                         // Asthenie
 * $sct#386661006  "Fever (finding)"                                            // Fieber
 * $sct#84387000   "Asymptomatic (finding)"                                     // Asymptomatisch
@@ -41,6 +44,7 @@ Description: "The list of manifestations offered on the Mpox reporting form, ask
 * $sct#30746006   "Lymphadenopathy (disorder)"
 * $sct#68962001   "Myalgia (finding)"
 * $sct#25064002   "Headache (finding)"
+* $sct#162397003  "Pain in throat (finding)"
 * $sct#13791008   "Asthenia (finding)"
 * $sct#386661006  "Fever (finding)"
 * $sct#74964007   "Other (qualifier value)"
