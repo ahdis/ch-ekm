@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Command-line SDC template-based $extract for the CH EKM testcases.",
   "dependencies": {
-    "@aehrc/sdc-template-extract": "^1.0.15"
+    "@aehrc/sdc-template-extract": "1.0.15"
   },
   "scripts": {
     "postinstall": "patch-package"

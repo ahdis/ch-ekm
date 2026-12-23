@@ -7,7 +7,7 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
-    "@aehrc/sdc-assemble": "^2.0.2"
+    "@aehrc/sdc-assemble": "2.0.2"
   },
   "devDependencies": {
     "patch-package": "^8.0.1"
