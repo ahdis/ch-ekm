@@ -19,14 +19,16 @@ Description: "Modular root questionnaire for the Mpox clinical findings report. 
 * insert RuleSetQrPersonGenderIdentity
 
 * insert RuleSetQrGroupManifestation
-// Manifestationen - multiple-choice, radio buttons
+// "Manifestationen vorhanden?" ja / keine / unbekannt (issue #38), then for "ja" the list: multiple
+// choice, check boxes, ChEkmMpoxManifestationFormChoice. The Manifestationsbeginn is hidden for "keine".
+* insert RuleSetQrManifestationPresent
 * insert RuleSetQrLevel3Item("manifestation", "Manifestations", "Manifestationen", "Manifestations", "Manifestazioni")
 * item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmMpoxManifestationForm#ChEkmMpoxManifestationForm.manifestation"
 * item[=].item[=].item[=].type = #choice
 * item[=].item[=].item[=].repeats = true
 * item[=].item[=].item[=].extension[+].url = $choiceOrientation
 * item[=].item[=].item[=].extension[=].valueCode = #vertical
-* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmMpoxManifestation"
+* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmMpoxManifestationFormChoice"
 * item[=].item[=].item[=].answerValueSet.extension[+].url = $binding-parameter
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[+].url = "name"
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueCode = #useSupplement
@@ -34,9 +36,10 @@ Description: "Modular root questionnaire for the Mpox clinical findings report. 
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueString = "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
 * item[=].item[=].item[=].extension[+].url = $questionnaire-itemControl
 * item[=].item[=].item[=].extension[=].valueCodeableConcept = $item-control#check-box
+* insert RuleSetQrManifestationWhenPresent
 // Free text for further manifestations, enabled by the "Andere" box (issue #40)
 * insert RuleSetQrManifestationOther
-* insert RuleSetQrManifestationBeginUnknown
+* insert RuleSetQrManifestationBeginUnlessNone
 
 // Labor (issue #42) — the analysing laboratory, a section (tab) of its own directly after the
 // Diagnose section: the same disease-agnostic module Hepatitis C and invasive pneumococcal disease

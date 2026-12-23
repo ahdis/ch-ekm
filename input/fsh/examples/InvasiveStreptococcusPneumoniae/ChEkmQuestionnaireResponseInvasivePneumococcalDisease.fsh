@@ -9,8 +9,10 @@
 // round trip exercises the branches the other three round-trips do NOT cover:
 //   1. INITIALS person module TOGETHER WITH a "Verlauf" section — Gonorrhoea is the only other
 //      initials form and it has no Verlauf, so this combination is untested today.
-//   2. `manifestation` (check-box, repeats): exactly ONE answer -> exactly one Condition.evidence
-//      entry (Mpox gives three, Hepatitis C two — one is the boundary case of the repeating context).
+//   2. "Manifestationen vorhanden?" UNBEKANNT (issue #38) -> ONE Condition.evidence, coded
+//      sct#261665006; the list of manifestations is not shown. The Manifestationsbeginn is still
+//      asked, and answered with its "Unbekannt" box -> onsetDateTime without a value, carrying
+//      data-absent-reason#asked-unknown. (Hepatitis C answers "keine", Mpox and Chikungunya "ja".)
 //   3. Hospitalisation answered "nein" -> NO Encounter at all: the dropped-entry state of the first
 //      conditional Bundle entry, and with it the two references that must disappear with it
 //      (Composition.encounter, Condition.encounter). Mpox covers "ja", Hepatitis C "unbekannt".
@@ -36,8 +38,7 @@
 //      "unknown" Observation of an unanswered row.
 //
 // Person data reproduces ChEkmPatientInitialsExample / the example Bundle
-// (ChEkmBundleInvasiveStreptococcusPneumoniae), and Sepsis is the manifestation the example
-// Condition carries.
+// (ChEkmBundleInvasiveStreptococcusPneumoniae); the manifestation differs, that Bundle reports Sepsis.
 //
 // Run: ./scripts/extract-invasivepneumococcaldisease.sh
 
@@ -86,15 +87,13 @@ Description: "Example invasive pneumococcal disease QuestionnaireResponse used a
 * item[0].item[0].item[8].answer.valueCoding = $administrative-gender#female "female"
 
 // --- Diagnose und Manifestation ---
-// ONE manifestation (the item repeats, this answers it once) -> exactly one Condition.evidence
-// entry. Sepsis is what the example Bundle's Condition carries.
 * item[0].item[1].linkId = "manifestation-group"
-* item[0].item[1].item[0].linkId = "manifestation"
-* item[0].item[1].item[0].answer.valueCoding = $sct#91302008 "Sepsis (disorder)"
-// Manifestationsbeginn known -> onsetDateTime is asserted (no data-absent-reason).
-// A date is answered, so the "Unbekannt" box is disabled and absent (issue #41).
-* item[0].item[1].item[1].linkId = "manifestationBeginDate"
-* item[0].item[1].item[1].answer.valueDate = "2026-01-27"
+// Manifestationen vorhanden? UNBEKANNT -> the list is not asked, the Manifestationsbeginn is.
+* item[0].item[1].item[0].linkId = "manifestationPresent"
+* item[0].item[1].item[0].answer.valueCoding = $sct#261665006 "Unknown (qualifier value)"
+* item[0].item[1].item[1].linkId = "manifestationBegin"
+* item[0].item[1].item[1].item[0].linkId = "manifestationBeginUnknown"
+* item[0].item[1].item[1].item[0].answer.valueCoding = $sct#261665006 "Unknown (qualifier value)"
 
 // --- Labor ---
 // The analysing laboratory — its own section (tab), between Diagnose and Verlauf. All nine values come from the CSV's example column. Only `labName` is required; the rest are

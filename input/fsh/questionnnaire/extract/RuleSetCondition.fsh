@@ -52,3 +52,30 @@ RuleSet: RuleSetEvidenceManifestation
 // "Andere" left without text, gives an evidence coded "Other" with no text.
 * evidence[0].code[0].text.extension[+].url = $sdc-templateExtractValue
 * evidence[0].code[0].text.extension[=].valueString = "iif(ofType(Coding).where(system = 'http://snomed.info/sct' and code = '74964007').exists(), %resource.descendants().where(linkId='manifestationOther').answer.value.first(), {})"
+
+// ---------------------------------------------------------------------------------------------------
+// The forms with a LIST of manifestations ask "Manifestationen vorhanden?" first (issue #38,
+// RuleSetQrManifestationPresent). Their templates use the two rule sets below; Gonorrhoea, which does
+// not ask the question, uses the two above directly.
+// ---------------------------------------------------------------------------------------------------
+
+// evidence, by the answer to `manifestationPresent`:
+//   ja          -> one evidence per ticked manifestation, "ja" itself writes nothing
+//   keine       -> ONE evidence, sct#373572006 "Clinical finding absent (situation)"
+//   unbekannt   -> ONE evidence, sct#261665006 "Unknown (qualifier value)"
+//   unanswered  -> no evidence
+// The list is read for "ja" only: a renderer may keep the answers of an item it has hidden, and a
+// kept "Fieber" must not be reported next to "keine".
+// The coding of "keine" is built here and not passed through: the form labels the code "Keine", which
+// is no SNOMED CT term of it, and Smart Forms puts the label into the answer's display.
+RuleSet: RuleSetEvidenceManifestationList
+* insert RuleSetEvidenceManifestation
+* evidence[0].extension[0].valueString = "iif(%resource.descendants().where(linkId='manifestationPresent').answer.value.ofType(Coding).where(code = '373066001').exists(), %resource.descendants().where(linkId='manifestation').answer.value, %resource.descendants().where(linkId='manifestationPresent').answer.value.ofType(Coding).where(code = '373572006' or code = '261665006').first())"
+* evidence[0].code[0].coding[0].extension[0].valueString = "iif(ofType(Coding).where(code = '373572006').exists(), %factory.Coding('http://snomed.info/sct', '373572006', 'Clinical finding absent (situation)'), ofType(Coding))"
+
+// The onset, except for "keine": no value and no data-absent-reason then, even when a renderer keeps
+// the answers of the hidden date and its "Unbekannt" box.
+RuleSet: RuleSetOnsetDateManifestationBeginUnlessNone
+* insert RuleSetOnsetDateManifestationBeginUnknown
+* onsetDateTime.extension[0].extension[0].valueString = "%resource.descendants().where(linkId='manifestationBeginUnknown').answer.value.ofType(Coding).where(code = '261665006' and %resource.descendants().where(linkId='manifestationBeginDate').answer.exists().not() and %resource.descendants().where(linkId='manifestationPresent').answer.value.ofType(Coding).where(code = '373572006').exists().not())"
+* onsetDateTime.extension[1].valueString = "iif(%resource.descendants().where(linkId='manifestationPresent').answer.value.ofType(Coding).where(code = '373572006').exists(), {}, %resource.descendants().where(linkId='manifestationBeginDate').answer.value.first())"

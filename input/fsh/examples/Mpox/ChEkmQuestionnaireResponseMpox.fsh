@@ -84,18 +84,22 @@ Description: "Example Mpox QuestionnaireResponse used as input to SDC template-b
 // The first one is a post-coordinated SNOMED expression (skin lesion + finding site), which also
 // checks that such codes survive the identity pass-through unchanged.
 * item[0].item[1].linkId = "manifestation-group"
-* item[0].item[1].item[0].linkId = "manifestation"
-* item[0].item[1].item[0].answer[0].valueCoding = $sct#"95324001:{363698007=73897004}" "Skin lesion of face"
-* item[0].item[1].item[0].answer[1].valueCoding = $sct#386661006 "Fever (finding)"
-* item[0].item[1].item[0].answer[2].valueCoding = $sct#25064002 "Headache (finding)"
-* item[0].item[1].item[0].answer[3].valueCoding = $sct#74964007 "Other (qualifier value)"
+// "Manifestationen vorhanden?" ja (issue #38): opens the list, not reported itself.
+* item[0].item[1].item[0].linkId = "manifestationPresent"
+* item[0].item[1].item[0].answer.valueCoding = $sct#373066001 "Yes (qualifier value)"
+* item[0].item[1].item[1].linkId = "manifestation"
+* item[0].item[1].item[1].answer[0].valueCoding = $sct#"95324001:{363698007=73897004}" "Skin lesion of face"
+* item[0].item[1].item[1].answer[1].valueCoding = $sct#386661006 "Fever (finding)"
+* item[0].item[1].item[1].answer[2].valueCoding = $sct#25064002 "Headache (finding)"
+* item[0].item[1].item[1].answer[3].valueCoding = $sct#74964007 "Other (qualifier value)"
 // "Andere" ticked -> the free text is enabled and becomes code.text of the "Other" evidence.
-* item[0].item[1].item[1].linkId = "manifestationOther"
-* item[0].item[1].item[1].answer.valueString = "Proktitis"
+* item[0].item[1].item[2].linkId = "manifestationOther"
+* item[0].item[1].item[2].answer.valueString = "Proktitis"
 // Manifestationsbeginn known -> onsetDateTime is asserted (no data-absent-reason).
 // A date is answered, so the "Unbekannt" box is disabled and absent (issue #41).
-* item[0].item[1].item[2].linkId = "manifestationBeginDate"
-* item[0].item[1].item[2].answer.valueDate = "2026-07-20"
+* item[0].item[1].item[3].linkId = "manifestationBegin"
+* item[0].item[1].item[3].item[0].linkId = "manifestationBeginDate"
+* item[0].item[1].item[3].item[0].answer.valueDate = "2026-07-20"
 
 // --- Labor (issue #42) ---
 // The analysing laboratory — its own section (tab), between Diagnose and Verlauf, the same module

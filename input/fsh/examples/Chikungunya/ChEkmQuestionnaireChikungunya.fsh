@@ -42,17 +42,19 @@ Description: "Modular root questionnaire for the Chikungunya fever clinical find
 * insert RuleSetQrPersonContact
 
 // --- Diagnose und Manifestation -----------------------------------------------------------------
-// Manifestationen — multiple choice, check boxes, bound to ChEkmChikungunyaManifestation (Fieber,
-// Gelenkschmerzen, Muskelschmerzen, Hautausschlag, hämorrhagische Zeichen, Kopfschmerzen, Andere).
-// "Keine" / "Unbekannt" are on the draft but not offered — see OPEN QUESTIONS #2.
+// "Manifestationen vorhanden?" ja / keine / unbekannt (issue #38), then for "ja" the list: multiple
+// choice, check boxes, ChEkmChikungunyaManifestationFormChoice (Fieber, Gelenkschmerzen,
+// Muskelschmerzen, Hautausschlag, hämorrhagische Zeichen, Kopfschmerzen, Andere). The
+// Manifestationsbeginn is hidden for "keine".
 * insert RuleSetQrGroupManifestation
+* insert RuleSetQrManifestationPresent
 * insert RuleSetQrLevel3Item("manifestation", "Manifestations", "Manifestationen", "Manifestations", "Manifestazioni")
 * item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmChikungunyaManifestationForm#ChEkmChikungunyaManifestationForm.manifestation"
 * item[=].item[=].item[=].type = #choice
 * item[=].item[=].item[=].repeats = true
 * item[=].item[=].item[=].extension[+].url = $choiceOrientation
 * item[=].item[=].item[=].extension[=].valueCode = #vertical
-* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmChikungunyaManifestation"
+* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmChikungunyaManifestationFormChoice"
 * item[=].item[=].item[=].answerValueSet.extension[+].url = $binding-parameter
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[+].url = "name"
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueCode = #useSupplement
@@ -60,10 +62,11 @@ Description: "Modular root questionnaire for the Chikungunya fever clinical find
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueString = "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
 * item[=].item[=].item[=].extension[+].url = $questionnaire-itemControl
 * item[=].item[=].item[=].extension[=].valueCodeableConcept = $item-control#check-box
+* insert RuleSetQrManifestationWhenPresent
 // The list offers "Andere", so the free text comes with it (issue #40)
 * insert RuleSetQrManifestationOther
 
-* insert RuleSetQrManifestationBeginUnknown
+* insert RuleSetQrManifestationBeginUnlessNone
 
 // --- Labor ---------------------------------------------------------------------------------------
 // The draft asks "Labor: Name/Tel." and "Entnahmedatum" in the Diagnose block; here, as on every
@@ -117,8 +120,8 @@ Description: "Modular root questionnaire for the Chikungunya fever clinical find
 //     Zeichen". "Muskelschmerzen" (68962001) shows as "Myalgie" in German, the label Mpox gave that
 //     code in the shared language supplement (one designation per code and language).
 //
-//  2. "KEINE" / "UNBEKANNT" in the manifestation list — on the draft, not offered here, as for Mpox
-//     and Hepatitis C: the item repeats, so "Fieber + keine" would be tickable (issue #38).
+//  2. "KEINE" / "UNBEKANNT" — DECIDED (#38): not in the list but answers of the question in front of
+//     it, "Manifestationen vorhanden?", as on every form with a list of manifestations.
 //
 //  3. LABOR — DECIDED: the Labor block (the shared nine fields, name required), the Entnahmedatum
 //     and the Serokonversion; no Material (ChEkmQuestionnaireLaboratorySpecimenCollectionDate).

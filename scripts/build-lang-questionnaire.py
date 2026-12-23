@@ -357,6 +357,13 @@ def expand(canonical):
                   f"falling back to the untranslated expansion")
             localized = base
 
+    # Labels the value set itself gives (compose.include.concept.designation) are chosen for the form
+    # and win over every other translation. tx ranks them below the supplement and the edition.
+    own_labels = {(inc.get("system"), concept["code"]): d["value"]
+                  for inc in (vs_resource or {}).get("compose", {}).get("include", [])
+                  for concept in inc.get("concept", [])
+                  for d in concept.get("designation", []) if d.get("language") == LANG}
+
     # Merge: prefer the localized display, fall back to the default display (e.g. eCH-7 cantons
     # have no de-CH designation, so displayLanguage returns no display for them).
     out = []
@@ -385,6 +392,7 @@ def expand(canonical):
             supp = SUPPLEMENT_DESIGNATIONS.get((c["system"], c["code"], LANG))
             if supp:
                 display = supp
+        display = own_labels.get((c["system"], c["code"]), display)
         if display:
             coding["display"] = display
         out.append({"valueCoding": coding})

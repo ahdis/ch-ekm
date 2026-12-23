@@ -243,15 +243,22 @@
                       "coding": [
                         {
                           "system": "http://snomed.info/sct",
-                          "code": "91302008",
-                          "display": "Sepsis (disorder)"
+                          "code": "261665006",
+                          "display": "Unknown (qualifier value)"
                         }
                       ]
                     }
                   ]
                 }
               ],
-              "onsetDateTime": "2026-01-27"
+              "_onsetDateTime": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+                    "valueCode": "asked-unknown"
+                  }
+                ]
+              }
             }
           },
           {

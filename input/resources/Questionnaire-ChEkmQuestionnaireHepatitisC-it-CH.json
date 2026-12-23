@@ -574,7 +574,7 @@
                 "extension": [
                   {
                     "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-                    "valueString": "%resource.descendants().where(linkId='manifestation').answer.value"
+                    "valueString": "iif(%resource.descendants().where(linkId='manifestationPresent').answer.value.ofType(Coding).where(code = '373066001').exists(), %resource.descendants().where(linkId='manifestation').answer.value, %resource.descendants().where(linkId='manifestationPresent').answer.value.ofType(Coding).where(code = '373572006' or code = '261665006').first())"
                   }
                 ],
                 "code": [
@@ -584,7 +584,7 @@
                         "extension": [
                           {
                             "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                            "valueString": "ofType(Coding)"
+                            "valueString": "iif(ofType(Coding).where(code = '373572006').exists(), %factory.Coding('http://snomed.info/sct', '373572006', 'Clinical finding absent (situation)'), ofType(Coding))"
                           }
                         ],
                         "code": "18165001",
@@ -611,7 +611,7 @@
                   "extension": [
                     {
                       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-                      "valueString": "%resource.descendants().where(linkId='manifestationBeginUnknown').answer.value.ofType(Coding).where(code = '261665006' and %resource.descendants().where(linkId='manifestationBeginDate').answer.exists().not())"
+                      "valueString": "%resource.descendants().where(linkId='manifestationBeginUnknown').answer.value.ofType(Coding).where(code = '261665006' and %resource.descendants().where(linkId='manifestationBeginDate').answer.exists().not() and %resource.descendants().where(linkId='manifestationPresent').answer.value.ofType(Coding).where(code = '373572006').exists().not())"
                     },
                     {
                       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
@@ -621,7 +621,7 @@
                 },
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-                  "valueString": "%resource.descendants().where(linkId='manifestationBeginDate').answer.value.first()"
+                  "valueString": "iif(%resource.descendants().where(linkId='manifestationPresent').answer.value.ofType(Coding).where(code = '373572006').exists(), {}, %resource.descendants().where(linkId='manifestationBeginDate').answer.value.first())"
                 }
               ]
             }
@@ -4823,6 +4823,52 @@
               ]
             },
             {
+              "linkId": "manifestationPresent",
+              "text": "Manifestazioni presenti?",
+              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmManifestationForm#ChEkmManifestationForm.manifestationPresent",
+              "type": "choice",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "code": "radio-button",
+                        "system": "http://hl7.org/fhir/questionnaire-item-control"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-choiceOrientation",
+                  "valueCode": "horizontal"
+                }
+              ],
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "373066001",
+                    "display": "Sì"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "373572006",
+                    "display": "Nessuna"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "261665006",
+                    "display": "sconosciuto/a"
+                  }
+                }
+              ]
+            },
+            {
               "linkId": "manifestation",
               "text": "Manifestazioni",
               "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmHepatitisCManifestationForm#ChEkmHepatitisCManifestationForm.manifestation",
@@ -4842,6 +4888,17 @@
                         "system": "http://hl7.org/fhir/questionnaire-item-control"
                       }
                     ]
+                  }
+                }
+              ],
+              "required": true,
+              "enableWhen": [
+                {
+                  "question": "manifestationPresent",
+                  "operator": "=",
+                  "answerCoding": {
+                    "code": "373066001",
+                    "system": "http://snomed.info/sct"
                   }
                 }
               ],
@@ -4877,42 +4934,72 @@
               ]
             },
             {
-              "linkId": "manifestationBeginDate",
-              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmManifestationForm#ChEkmManifestationForm.manifestationBeginDate",
-              "text": "Inizio delle manifestazioni",
-              "type": "date"
-            },
-            {
-              "linkId": "manifestationBeginUnknown",
-              "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmManifestationForm#ChEkmManifestationForm.manifestationBeginUnknown",
-              "type": "choice",
-              "extension": [
-                {
-                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
-                  "valueCodeableConcept": {
-                    "coding": [
-                      {
-                        "code": "check-box",
-                        "system": "http://hl7.org/fhir/questionnaire-item-control"
-                      }
-                    ]
-                  }
-                }
-              ],
+              "linkId": "manifestationBegin",
+              "type": "group",
               "enableWhen": [
                 {
-                  "question": "manifestationBeginDate",
+                  "question": "manifestationPresent",
                   "operator": "exists",
                   "answerBoolean": false
+                },
+                {
+                  "question": "manifestationPresent",
+                  "operator": "=",
+                  "answerCoding": {
+                    "code": "373066001",
+                    "system": "http://snomed.info/sct"
+                  }
+                },
+                {
+                  "question": "manifestationPresent",
+                  "operator": "=",
+                  "answerCoding": {
+                    "code": "261665006",
+                    "system": "http://snomed.info/sct"
+                  }
                 }
               ],
-              "answerOption": [
+              "enableBehavior": "any",
+              "item": [
                 {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "261665006",
-                    "display": "sconosciuto/a"
-                  }
+                  "linkId": "manifestationBeginDate",
+                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmManifestationForm#ChEkmManifestationForm.manifestationBeginDate",
+                  "text": "Inizio delle manifestazioni",
+                  "type": "date"
+                },
+                {
+                  "linkId": "manifestationBeginUnknown",
+                  "definition": "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmManifestationForm#ChEkmManifestationForm.manifestationBeginUnknown",
+                  "type": "choice",
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "code": "check-box",
+                            "system": "http://hl7.org/fhir/questionnaire-item-control"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "enableWhen": [
+                    {
+                      "question": "manifestationBeginDate",
+                      "operator": "exists",
+                      "answerBoolean": false
+                    }
+                  ],
+                  "answerOption": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "261665006",
+                        "display": "sconosciuto/a"
+                      }
+                    }
+                  ]
                 }
               ]
             },
@@ -7076,6 +7163,6 @@
     }
   ],
   "version": "0.0.1",
-  "date": "2026-12-02T22:01:12+01:00",
+  "date": "2026-12-23T11:42:51+01:00",
   "description": "GENERATED FILE — do not edit by hand. Assembled from the modular questionnaire ChEkmQuestionnaireHepatitisC and its sub-questionnaires via Questionnaire/$assemble (scripts/assemble-questionnaire.sh). Re-run that script after changing any child questionnaire to keep this resource in sync."
 }

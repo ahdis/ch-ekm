@@ -86,7 +86,7 @@ Description: "Logical model for the form section 'Diagnosis and manifestation' (
 Characteristics: #can-be-target
 
 * manifestation ^short = "Manifestations (fever / joint pain / muscle pain / rash / haemorrhagic signs / headache / other)"
-* manifestation from ChEkmChikungunyaManifestation (required)
+* manifestation from ChEkmChikungunyaManifestationFormChoice (required)
 * manifestationOther ^short = "Other manifestations (free text), asked when 'other' is ticked"
 
 Mapping: ChikungunyaManifestationToCondition
@@ -95,7 +95,7 @@ Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-condition-chikungun
 Id: chikungunya-manifestation-to-condition
 Title: "Manifestation Form to CH EKM Condition Chikungunya"
 * -> "%condition" "Maps the form section to the ChEkmConditionChikungunya profile; Condition.code is fixed to sct#111864006" #text/fhirpath
-* manifestation -> "%condition.evidence.code" "One evidence per ticked manifestation" #text/fhirpath
+* manifestation -> "%condition.evidence.code.where(coding.where(code = '373572006' or code = '261665006').empty())" "One evidence per ticked manifestation" #text/fhirpath
 * manifestationOther -> "%condition.evidence.code.where(coding.code = '74964007').text" "Free text of the evidence coded sct#74964007 'Other'" #text/fhirpath
 
 // One row of the Impfstatus section; the form has five (Chikungunya, Dengue, FSME, Gelbfieber,

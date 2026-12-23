@@ -237,7 +237,8 @@ Located in `input/fsh/logical/`. Each is a `Logical` with `Characteristics: #can
 and one element per form item, plus a `Mapping` to the corresponding profile.
 
 - **`ChEkmPersonForm`** → maps to `ChEkmPatient` (Person to Patient).
-- **`ChEkmManifestationForm`** → maps to `ChEkmCondition`.
+- **`ChEkmManifestationForm`** → maps to `ChEkmCondition`. `manifestationPresent` ("Manifestationen
+  vorhanden?", #38) is for the forms with a list of manifestations; Gonorrhoea sets it 0..0.
 - **`ChEkmExposureForm`** → maps to `ChEkmExposure` (the "Wo"/where part).
 - **`ChEkmHospitalisationForm`** → maps to `ChEkmEncounter` (the Verlauf / Hospitalisation part).
 - **`ChEkmDeathForm`** → maps to `ChEkmPatient.deceasedDateTime` + `ChEkmObservationCauseOfDeath`
@@ -298,7 +299,9 @@ These logical models are the **master** for building the SDC Questionnaires — 
   pointer to the disease this report is about, not a clinical concept).
 - **ValueSets**: per-disease manifestation sets (`ChEkmGonorrhoeaManifestation`,
   `ChEkmHepatitisCManifestation`, `ChEkmInvasivePneumococcalDiseaseManifestation`,
-  `ChEkmHIVManifestation`, …), `ChEkmExposureClass`, `ChEkmExposureTransmissionRoute`,
+  `ChEkmHIVManifestation`, …), the bindings of `Condition.evidence.code`; the lists the forms offer
+  are the subsets `ChEkm<Disease>ManifestationFormChoice`, without "none" / "unknown", which are
+  answers of `ChEkmManifestationPresence` (yes / none / unknown, #38); `ChEkmExposureClass`, `ChEkmExposureTransmissionRoute`,
   `ChEkmExposureRelationshipType`, `ChEkmExposureContactRoute`, `ChEkmExposureOccupationalActivity`, `ChEkmPatientAdministrativeSex` (female/male only — `Patient.gender`
   is bound to it, issue #32), `ChEkmExposureSexualContactPartner` (female / male / `sct#261665006` unknown —
   "other" dropped too, still open in #32; bound by the Gonorrhoea/Mpox exposure profiles), `ChEkmGenderIdentity` (trans man / trans woman, International Edition
@@ -398,11 +401,13 @@ renders the IG into `output/`.
 
 ```bash
 sushi .                 # compile FSH → fsh-generated/ (syntax + basic checks)
-./_genonce.sh           # or _updatePublisher.sh / _genonce.bat — full IG Publisher build
 
-# If the _genonce.sh helper / input-cache/publisher.jar are not set up in the checkout, run the
-# jar shipped with the VS Code FHIR Tools extension directly (same build, no download needed):
-java -jar "/Users/oegger/.vscode/extensions/yannick-lagger.vscode-fhir-tools-1.5.1/publisher.jar" -ig ig.ini
+# Everything: assemble, extract, question table, IG Publisher. PUBLISHER_JAR names the Publisher jar;
+# without it the script looks for input-cache/publisher.jar, then for the jar of the VS Code FHIR
+# Tools extension.
+PUBLISHER_JAR=/path/to/publisher.jar ./scripts/build.sh
+
+./scripts/build.sh --no-publisher   # all generated files, without the IG Publisher
 ```
 
 **Validate examples/profiles with the IG Publisher** (the project's preferred validator —
@@ -488,7 +493,7 @@ decision for each, in an `OPEN QUESTIONS` block at the bottom of the root's FSH 
   in `section[past-illness]`, extraction `RuleSetPreviousIllness.fsh`) and
   `ChEkmQuestionnaireImmunizationVectorBorne` (five Impfstatus rows; extraction
   `RuleSetImmunizationEntriesVectorBorne` / `…SectionVectorBorne`, the 4 x 5 instances declared in the
-  disease template, typed by its own profiles). Open: manifestation codes, Keine/Unbekannt (#38),
+  disease template, typed by its own profiles). Open: manifestation codes,
   which Impfstatus rows (#51), Exposition (#37, #39).
 
 Sub-questionnaires are disease-agnostic and live in `input/fsh/questionnnaire/`; the per-disease
@@ -517,7 +522,16 @@ puts the Entnahmedatum alone directly in the tab (Chikungunya: no Material); sam
 `RuleSetQrLaboratorySeroconversion` -> `ChEkmQuestionnaireLaboratorySeroconversion`, adds
 "Dokumentierte Serokonversion" as the last item of the tab (Chikungunya):
 `$assemble` cannot include a child conditionally, so a form that asks more says so with one more
-insert rather than by branching inside a shared module. **"Andere" in a manifestation list always comes with a free text** (issue #40): the form inserts
+insert rather than by branching inside a shared module. **A form that offers a LIST of manifestations asks "Manifestationen vorhanden?" first** (issue #38):
+ja / keine / unbekannt, `RuleSetQrManifestationPresent`, then the list with
+`RuleSetQrManifestationWhenPresent` (shown for "ja" only, then required) and the onset with
+`RuleSetQrManifestationBeginUnlessNone` (hidden for "keine"). Hepatitis C, Mpox, invasive
+pneumococcal disease and Chikungunya. Gonorrhoea has no list, only symptomatic / asymptomatic, so it
+does not ask the question and inserts `RuleSetQrManifestationBeginUnknown` directly. On the wire "keine"
+is ONE evidence `sct#373572006` and no onset, "unbekannt" ONE evidence `sct#261665006`; "ja" is not
+reported itself. The templates of these forms use `RuleSetEvidenceManifestationList` and
+`RuleSetOnsetDateManifestationBeginUnlessNone`, which ignore answers a renderer keeps for hidden items.
+**"Andere" in a manifestation list always comes with a free text** (issue #40): the form inserts
 `RuleSetQrManifestationOther` right after its `manifestation` item (Mpox, invasive pneumococcal
 disease and Chikungunya today), an item enabled while "Andere" (`sct#74964007`) is ticked; the shared
 `RuleSetEvidenceManifestation` writes the text into `code.text` of the evidence coded "Other". The

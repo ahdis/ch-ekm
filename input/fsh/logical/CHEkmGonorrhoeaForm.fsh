@@ -71,4 +71,6 @@ Parent: ChEkmManifestationForm
 Title: "CH EKM Form: Gonorrhoea - Diagnosis and Manifestation"
 Description: "Logical model for the form section 'Diagnosis and manifestation' (German form: 'Diagnose und Manifestation') of the Gonorrhoea clinical findings report. One element per form item."
 
+// No list of manifestations, hence no "Manifestationen vorhanden?" in front of it (issue #38).
+* manifestationPresent 0..0
 * manifestation ^short = "Manifestations (symptomatic / oral / genital / anal / systemic / none / unknown)"

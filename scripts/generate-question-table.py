@@ -162,14 +162,24 @@ def answer_label(item, answer):
 
 
 def enable_when(entry, items):
-    it = entry['item']
+    """When the question is asked: its own condition and those of the groups around it."""
+    parts = [c for c in (item_condition(it, items) for it in entry['parents'] + [entry['item']]) if c]
+    if len(parts) > 1:
+        parts = [f"({c})" if ' or ' in c else c for c in parts]
+    return ' and '.join(parts)
+
+
+def item_condition(it, items):
     conds = []
     for ew in it.get('enableWhen', []):
         q = items.get(ew['question'], {}).get('item', {})
         op = ew.get('operator')
         value = answer_label(q, ew)
         label = q.get('text', ew['question'])
-        conds.append(f"{label} {'=' if op == '=' else op} {value}" if op != 'exists' else f"{label} answered")
+        if op == 'exists':
+            conds.append(f"{label} {'answered' if ew.get('answerBoolean') else 'not answered'}")
+        else:
+            conds.append(f"{label} {'=' if op == '=' else op} {value}")
     joiner = ' or ' if it.get('enableBehavior') == 'any' else ' and '
     return joiner.join(conds)
 

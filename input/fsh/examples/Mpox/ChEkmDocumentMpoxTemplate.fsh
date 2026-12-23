@@ -11,8 +11,8 @@ Usage: #inline
 * recorder.reference = "PractitionerRole/ExtractedTreatingPractitionerRole"
 // Hospitalisation: reference the Encounter, gated on there being one (see RuleSetEncounterReference)
 * insert RuleSetEncounterReference(encounter, ExtractedEncounter)
-* insert RuleSetOnsetDateManifestationBeginUnknown
-* insert RuleSetEvidenceManifestation
+* insert RuleSetOnsetDateManifestationBeginUnlessNone
+* insert RuleSetEvidenceManifestationList
 * evidence[0].code[0].coding[0] = $sct#95324001 "Skin lesion (disorder)"
 
 // ---------------------------------------------------------------------------

@@ -41,10 +41,10 @@ Description: "Modular root questionnaire for the Hepatitis C clinical findings r
 * insert RuleSetQrPersonGenderIdentity
 
 // --- Diagnose und Manifestation -----------------------------------------------------------------
-// Manifestationen — multiple-choice, check-boxes, bound to ChEkmHepatitisCManifestation
-// (Ikterus, erhöhte Leberenzyme/Transaminasen). Andere/Keine/Unbekannt from ChEkmOtherNoneUnknown are
-// commented out of the value set for now, as for Mpox (see ChEkmHepatitisCManifestation). Same shape
-// as Mpox; Gonorrhoea is the single-choice variant.
+// "Manifestationen vorhanden?" ja / keine / unbekannt (issue #38), then for "ja" the list: multiple
+// choice, check boxes, ChEkmHepatitisCManifestationFormChoice (Ikterus, erhöhte Leberenzyme /
+// Transaminasen; no "Andere"). The Manifestationsbeginn is hidden for "keine". Same shape as Mpox;
+// Gonorrhoea is the single-choice variant without the question.
 //
 // `definition` points at ChEkmHepatitisCManifestationForm, as the Gonorrhoea root does at its own
 // manifestation sub-form.
@@ -57,13 +57,14 @@ Description: "Modular root questionnaire for the Hepatitis C clinical findings r
 // document answers. Two modules, two places on the form, one definition each.
 * insert RuleSetQrBloodDonationHepatitisC
 
+* insert RuleSetQrManifestationPresent
 * insert RuleSetQrLevel3Item("manifestation", "Manifestations", "Manifestationen", "Manifestations", "Manifestazioni")
 * item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmHepatitisCManifestationForm#ChEkmHepatitisCManifestationForm.manifestation"
 * item[=].item[=].item[=].type = #choice
 * item[=].item[=].item[=].repeats = true
 * item[=].item[=].item[=].extension[+].url = $choiceOrientation
 * item[=].item[=].item[=].extension[=].valueCode = #vertical
-* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmHepatitisCManifestation"
+* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmHepatitisCManifestationFormChoice"
 * item[=].item[=].item[=].answerValueSet.extension[+].url = $binding-parameter
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[+].url = "name"
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueCode = #useSupplement
@@ -71,8 +72,9 @@ Description: "Modular root questionnaire for the Hepatitis C clinical findings r
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueString = "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
 * item[=].item[=].item[=].extension[+].url = $questionnaire-itemControl
 * item[=].item[=].item[=].extension[=].valueCodeableConcept = $item-control#check-box
+* insert RuleSetQrManifestationWhenPresent
 
-* insert RuleSetQrManifestationBeginUnknown
+* insert RuleSetQrManifestationBeginUnlessNone
 
 // --- Krankheitsverlauf --------------------------------------------------------------------------
 // akut / chronisch / Zirrhose / Hepatokarzinom / General wellbeing. A LEVEL-3 child of this section,
@@ -130,11 +132,9 @@ Description: "Modular root questionnaire for the Hepatitis C clinical findings r
 //
 //  1. LOGICAL MODEL — IMPLEMENTED. ChEkmHepatitisCForm is the disease-level aggregate, with
 //     ChEkmHepatitisCPersonForm and ChEkmHepatitisCManifestationForm (incl. Krankheitsverlauf) as its
-//     own sub-forms; the manifestation and hepatitisc-course-of-disease items point at the latter. Still
-//     to discuss: how to answer "Keine"/"Unbekannt"/"Andere". Mixed into the value set while the item is
-//     `repeats = true`, "Ikterus + keine" was tickable, so the ChEkmOtherNoneUnknown include is commented
-//     out (as for Mpox) and an unanswered item now covers all three. (Same latent problem in Gonorrhoea.)
-//     Decided (meeting 4.5): coded answers only, "Andere" without free text.
+//     own sub-forms; the manifestation and hepatitisc-course-of-disease items point at the latter.
+//     DECIDED (#38): "Keine" / "Unbekannt" are answers of "Manifestationen vorhanden?" in front of the
+//     list. The list has no "Andere", so with "ja" one of its four findings has to be ticked.
 //     NASURE: MT-DAT and P&P prefer reducing the manifestation to symptomatisch / asymptomatisch (as
 //     Gonorrhoea); EPI wants several boxes tickable and no "Transaminasen nicht erhöht". If the
 //     reduction wins, the item takes the Gonorrhoea two-option shape and the "Ikterus + keine" problem

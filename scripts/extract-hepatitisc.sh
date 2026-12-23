@@ -89,19 +89,19 @@ command -v jq >/dev/null 2>&1 && jq -r '
 # Hepatitis C regression checks.
 if command -v jq >/dev/null 2>&1; then
   echo
-  echo "Condition.evidence (expect one entry per answered manifestation):"
-  # `evidence` is absent when `manifestation` was not answered — e.g. when the input QR came
+  echo "Condition.evidence (\"Manifestationen vorhanden?\" keine: expect EXACTLY ONE entry, 373572006):"
+  # `evidence` is absent when `manifestationPresent` was not answered — e.g. when the input QR came
   # straight from $populate, which has no initialExpression for it. Guard with `// []` so that is
   # reported as "none" instead of a jq null error.
   jq -r '
     ([.entry[].resource | select(.resourceType == "Condition")][0].evidence // [])
-    | if length == 0 then "    (none — manifestation unanswered)"
+    | if length == 0 then "    (none — manifestationPresent unanswered)"
       else to_entries[]
         | "    evidence[\(.key)].code[0].coding[0] = \(.value.code[0].coding[0].code) (\(.value.code[0].coding[0].display))"
       end
   ' "$OUT" || true
   echo
-  echo "Manifestationsbeginn unbekannt (expect _onsetDateTime with a data-absent-reason, no value):"
+  echo "Manifestationsbeginn not asked for keine (expect no onsetDateTime and no _onsetDateTime):"
   jq -r '[.entry[].resource | select(.resourceType == "Condition")][0]
          | "    onsetDateTime = \(.onsetDateTime // "(absent)")  _onsetDateTime = \(._onsetDateTime.extension[0].valueCode // "(none)")"' "$OUT" || true
   echo

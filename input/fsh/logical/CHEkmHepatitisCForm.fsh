@@ -96,8 +96,8 @@ Title: "CH EKM Form: Hepatitis C - Diagnosis and Manifestation"
 Description: "Logical model for the form section 'Diagnosis and manifestation' (German form: 'Diagnose und Manifestation') of the Hepatitis C clinical findings report, including the course of the disease (German form: 'Krankheitsverlauf'). One element per form item."
 Characteristics: #can-be-target
 
-* manifestation ^short = "Manifestations (jaundice / elevated liver enzymes / elevated ALT / elevated AST / other / none / unknown)"
-* manifestation from ChEkmHepatitisCManifestation (required)
+* manifestation ^short = "Manifestations (jaundice / elevated liver enzymes / elevated ALT / elevated AST)"
+* manifestation from ChEkmHepatitisCManifestationFormChoice (required)
 * bloodDonation 0..1 CodeableConcept "Diagnosis made in the context of a blood donation (Diagnose im Rahmen einer Blutspende): yes / no / unknown"
 * bloodDonation from ChEkmYesNoUnknown (required)
 * courseOfDisease 0..* CodeableConcept "Course of the disease (Krankheitsverlauf): acute / chronic / cirrhosis / hepatocellular carcinoma / general wellbeing"
@@ -109,8 +109,7 @@ Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-condition-hepatitis
 Id: hepatitisc-manifestation-to-condition
 Title: "Manifestation Form to CH EKM Condition Hepatitis C"
 * -> "%condition" "Maps the form section to the ChEkmConditionHepatitisC profile; Condition.code is fixed to sct#50711007" #text/fhirpath
-* manifestation -> "%condition.evidence.code" "One evidence per ticked manifestation" #text/fhirpath
-* manifestation -> "%condition.evidence.code" "Unknown: the evidence coded sct#261665006, like any other answer" #text/fhirpath
+* manifestation -> "%condition.evidence.code.where(coding.where(code = '373572006' or code = '261665006').empty())" "One evidence per ticked manifestation" #text/fhirpath
 
 Mapping: HepatitisCManifestationToQuestionnaireResponse
 Source: ChEkmHepatitisCManifestationForm

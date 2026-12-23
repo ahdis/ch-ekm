@@ -105,6 +105,30 @@ Description: "This CH EKM value set includes the codes for specimen types."
 * $sct#373572006  "Clinical finding absent (situation)"
 * $sct#261665006  "Unknown (qualifier value)"
 
+// "Manifestationen vorhanden?" (issue #38): asked before the list of manifestations, on every form
+// that has such a list (RuleSetQrManifestationPresent). "Yes" opens the list and is not reported
+// itself; "none" and "unknown" are written to Condition.evidence.code, so the disease's manifestation
+// value set must contain them. The designations are the labels of the form ("Keine", not the Swiss
+// Edition's "Ohne vorliegenden klinischen Befund"). The language supplement has the same labels, for a
+// server that expands with it; scripts/build-lang-questionnaire.py takes the ones given here.
+ValueSet: ChEkmManifestationPresence
+Title: "CH EKM Manifestation Presence"
+Description: "This CH EKM value set contains the answers to the question whether manifestations are present: yes / none / unknown. It is asked on the reporting forms that offer a list of manifestations."
+* ^status = #active
+* ^experimental = false
+
+* $sct#373066001 "Yes (qualifier value)"
+* $sct#373572006 "Clinical finding absent (situation)"
+* $sct#373572006 ^designation[0].language = #en
+* $sct#373572006 ^designation[=].value = "None"
+* $sct#373572006 ^designation[+].language = #de-CH
+* $sct#373572006 ^designation[=].value = "Keine"
+* $sct#373572006 ^designation[+].language = #fr-CH
+* $sct#373572006 ^designation[=].value = "Aucune"
+* $sct#373572006 ^designation[+].language = #it-CH
+* $sct#373572006 ^designation[=].value = "Nessuna"
+* $sct#261665006 "Unknown (qualifier value)"
+
 // The answers to "trans Person" (https://github.com/ahdis/ch-ekm/issues/32). International Edition
 // concepts, NOT the US Edition 911621000124109 / 911581000124109 the issue first named: those are not
 // in the Swiss Edition, while these two are (same definition, and also children of 1384187000
@@ -151,12 +175,24 @@ Description: "This CH EKM value set includes the codes for the manifestation of 
 * ^status = #active
 * ^experimental = false
 
-// TODO to discuss * include codes from valueset ChEkmOtherNoneUnknown   // "andere" (Other), "Keine" (finding absent), "unbekannt" (Unknown) — as for Mpox.
-// Taken out for now: the item is a check-box (repeats), so "Keine"/"Unbekannt" could be ticked
-// together with a finding, matchbox's internal terminology server rejects codes from a nested include
-// (https://github.com/ahdis/matchbox/issues/649), and tx.fhir.ch does not translate them (TODO.md).
-// If it comes back, "Andere" brings the free text with it: insert RuleSetQrManifestationOther in the
-// Hepatitis C root (issue #40).
+// The binding of Condition.evidence.code. The form list is ChEkmHepatitisCManifestationFormChoice;
+// "none" and "unknown" come from the question in front of the list (ChEkmManifestationPresence,
+// issue #38). Listed one by one, not through ChEkmOtherNoneUnknown: matchbox's internal terminology
+// server rejects codes from a nested include (https://github.com/ahdis/matchbox/issues/649). No
+// "Andere": the form does not offer it.
+* $sct#18165001   "Jaundice"
+* $sct#707724006  "Liver enzymes level above reference range"
+* $sct#409673008  "Alanine aminotransferase above reference range"
+* $sct#166669000  "Aspartate aminotransferase serum level above reference range"
+* $sct#373572006  "Clinical finding absent (situation)"                        // "Manifestationen vorhanden?": keine
+* $sct#261665006  "Unknown (qualifier value)"                                  // "Manifestationen vorhanden?": unbekannt
+
+ValueSet: ChEkmHepatitisCManifestationFormChoice
+Title: "CH EKM Hepatitis C Manifestation (Form)"
+Description: "The list of manifestations offered on the Hepatitis C reporting form, asked when manifestations are present. A subset of ChEkmHepatitisCManifestation, without 'none' and 'unknown', which are answers of the preceding question (ChEkmManifestationPresence)."
+* ^status = #active
+* ^experimental = false
+
 * $sct#18165001   "Jaundice"
 * $sct#707724006  "Liver enzymes level above reference range"
 * $sct#409673008  "Alanine aminotransferase above reference range"
@@ -181,6 +217,18 @@ Description: "This CH EKM value set includes the codes for the manifestation of 
 * ^experimental = false
 
 * include codes from valueset ChEkmOtherNoneUnknown
+* $sct#233604007 "Pneumonia (disorder)"
+* $sct#91302008 "Sepsis (disorder)"
+* $sct#7180009 "Meningitis (disorder)"
+
+// The form list: "Andere" stays, "none" and "unknown" are answers of the question in front of it (#38).
+ValueSet: ChEkmInvasivePneumococcalDiseaseManifestationFormChoice
+Title: "CH EKM InvasivePneumococcalDisease Manifestation (Form)"
+Description: "The list of manifestations offered on the invasive pneumococcal disease reporting form, asked when manifestations are present. A subset of ChEkmInvasivePneumococcalDiseaseManifestation, without 'none' and 'unknown', which are answers of the preceding question (ChEkmManifestationPresence)."
+* ^status = #active
+* ^experimental = false
+
+* $sct#74964007 "Other (qualifier value)"
 * $sct#233604007 "Pneumonia (disorder)"
 * $sct#91302008 "Sepsis (disorder)"
 * $sct#7180009 "Meningitis (disorder)"
@@ -390,13 +438,13 @@ Description: "This CH EKM value set contains the answers to the 'Source of infor
 
 // Chikungunya manifestations (issue #53), in the order of the reporting form. "Andere" comes with
 // the free text "Andere Manifestationen" (RuleSetQrManifestationOther, issue #40). "Keine" and
-// "Unbekannt" are NOT offered, as for Mpox and Hepatitis C: the item repeats, and mixing findings
-// with "none" / "unknown" in one check-box list makes "Fieber + keine" tickable (issue #38).
+// "Unbekannt" are in this set, the binding of Condition.evidence.code, but not in the form's list
+// (ChEkmChikungunyaManifestationFormChoice): they are answers of the question in front of it (#38).
 // Two codes to confirm (#53): 35678005 is the polyarthralgia "Pain of multiple joints" while the
 // form label says "Polyarthritis", and 131148009 "Bleeding" is broad for "hämorrhagische Zeichen".
 ValueSet: ChEkmChikungunyaManifestation
 Title: "CH EKM Chikungunya Manifestation"
-Description: "This CH EKM value set includes the codes for the manifestation of Chikungunya fever: fever, joint pain, muscle pain, rash, haemorrhagic signs, headache, and 'other' (the manifestation is then described as free text in Condition.evidence.code.text)."
+Description: "This CH EKM value set includes the codes for the manifestation of Chikungunya fever: fever, joint pain, muscle pain, rash, haemorrhagic signs, headache, 'other' (the manifestation is then described as free text in Condition.evidence.code.text), and 'none' and 'unknown', the answers when no list of manifestations is given."
 * ^status = #active
 * ^experimental = false
 
@@ -407,6 +455,22 @@ Description: "This CH EKM value set includes the codes for the manifestation of 
 * $sct#131148009 "Bleeding"                                                   // hämorrhagische Zeichen
 * $sct#25064002  "Headache (finding)"                                         // Kopfschmerzen
 * $sct#74964007  "Other (qualifier value)"                                    // Andere -> free text "Andere Manifestationen"
+* $sct#373572006  "Clinical finding absent (situation)"                        // "Manifestationen vorhanden?": keine
+* $sct#261665006  "Unknown (qualifier value)"                                  // "Manifestationen vorhanden?": unbekannt
+
+ValueSet: ChEkmChikungunyaManifestationFormChoice
+Title: "CH EKM Chikungunya Manifestation (Form)"
+Description: "The list of manifestations offered on the Chikungunya reporting form, asked when manifestations are present. A subset of ChEkmChikungunyaManifestation, without 'none' and 'unknown', which are answers of the preceding question (ChEkmManifestationPresence)."
+* ^status = #active
+* ^experimental = false
+
+* $sct#386661006 "Fever (finding)"
+* $sct#35678005  "Pain of multiple joints"
+* $sct#68962001  "Myalgia (finding)"
+* $sct#271807003 "Eruption"
+* $sct#131148009 "Bleeding"
+* $sct#25064002  "Headache (finding)"
+* $sct#74964007  "Other (qualifier value)"
 
 // Yes / No — the answers of a closed question that has no "unknown" on the form, such as
 // "Dokumentierte Serokonversion" (issue #53). The answer value set of the FORM item only: the

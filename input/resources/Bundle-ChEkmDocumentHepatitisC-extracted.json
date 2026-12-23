@@ -200,35 +200,14 @@
                 "coding": [
                   {
                     "system": "http://snomed.info/sct",
-                    "code": "18165001",
-                    "display": "Jaundice"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "code": [
-              {
-                "coding": [
-                  {
-                    "system": "http://snomed.info/sct",
-                    "code": "707724006",
-                    "display": "Liver enzymes level above reference range"
+                    "code": "373572006",
+                    "display": "Clinical finding absent (situation)"
                   }
                 ]
               }
             ]
           }
         ],
-        "_onsetDateTime": {
-          "extension": [
-            {
-              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-              "valueCode": "asked-unknown"
-            }
-          ]
-        },
         "encounter": {
           "reference": "Encounter/ExtractedEncounterHepatitisC"
         }

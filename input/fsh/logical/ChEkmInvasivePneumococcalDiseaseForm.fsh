@@ -79,8 +79,8 @@ Title: "CH EKM Form: Invasive Pneumococcal Disease - Diagnosis and Manifestation
 Description: "Logical model for the form section 'Diagnosis and manifestation' (German form: 'Diagnose und Manifestation') of the invasive pneumococcal disease clinical findings report. One element per form item."
 Characteristics: #can-be-target
 
-* manifestation ^short = "Manifestations (pneumonia / sepsis / meningitis / other / none / unknown)"
-* manifestation from ChEkmInvasivePneumococcalDiseaseManifestation (required)
+* manifestation ^short = "Manifestations (pneumonia / sepsis / meningitis / other)"
+* manifestation from ChEkmInvasivePneumococcalDiseaseManifestationFormChoice (required)
 * manifestationOther ^short = "Other manifestations (free text), asked when 'other' is ticked"
 
 Mapping: InvasivePneumococcalDiseaseManifestationToCondition
@@ -89,8 +89,7 @@ Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-condition-invasivep
 Id: invasivepneumococcaldisease-manifestation-to-condition
 Title: "Manifestation Form to CH EKM Condition Invasive Pneumococcal Disease"
 * -> "%condition" "Maps the form section to the ChEkmConditionInvasivePneumococcalDisease profile; Condition.code is fixed to sct#406617004" #text/fhirpath
-* manifestation -> "%condition.evidence.code" "One evidence per ticked manifestation" #text/fhirpath
-* manifestation -> "%condition.evidence.code" "Unknown: the evidence coded sct#261665006, like any other answer" #text/fhirpath
+* manifestation -> "%condition.evidence.code.where(coding.where(code = '373572006' or code = '261665006').empty())" "One evidence per ticked manifestation" #text/fhirpath
 * manifestationOther -> "%condition.evidence.code.where(coding.code = '74964007').text" "Free text of the evidence coded sct#74964007 'Other'" #text/fhirpath
 
 // The single "Pneumokokkenimpfung" row. The conjugate and the polysaccharide vaccines share it; the

@@ -195,6 +195,22 @@ whose `entry[0].resource` is the child), so **no FHIR server and no upload step 
   >   must have the item's type, so a `date` item cannot offer a coded "unknown"; neither Smart Forms
   >   nor LHC-Forms supports it anyway. One line needs a renderer change.
 
+  > **"Manifestationen vorhanden?" in front of a list of manifestations (issue #38).** A form gets
+  > this question only when it offers a list (Hepatitis C, invasive pneumococcal disease, Mpox,
+  > Chikungunya). Gonorrhoea has no list and keeps symptomatic / asymptomatic (§3).
+  > - `manifestationPresent`: `choice`, radio buttons, `ChEkmManifestationPresence` (ja / keine /
+  >   unbekannt), not required. As boxes of the repeating list, "Keine" and "Unbekannt" could be ticked
+  >   together with a finding.
+  > - `manifestation` is shown for "ja" and is `required` then; `manifestationOther` repeats that
+  >   condition (`enableBehavior = all`).
+  > - The onset is hidden for "keine" and stays for "ja", "unbekannt" and while the question is
+  >   unanswered. Its module is shared with Gonorrhoea, so the condition sits on an unlabelled group
+  >   `manifestationBegin` around the module's placeholder. "Not none" is written as
+  >   `exists = false` OR `= yes` OR `= unknown`: `!=` is not met by an unanswered question.
+  > - The labels "Keine" / "Aucune" / "Nessuna" of sct#373572006 are designations in the value set. tx
+  >   ranks them below the supplement and the Swiss Edition ("Ohne vorliegenden klinischen Befund"),
+  >   so the language builder applies a value set's own designations last; the supplement repeats them.
+
   > **A dropdown that also takes free text = `open-choice` (R4).** Smart Forms renders every
   > open-choice item control *other than* `autocomplete` / `check-box` / `radio-button` as `Select`
   > (`getOpenChoiceControlType`), and both Select fields — answerOption and answerValueSet — are MUI
@@ -905,6 +921,22 @@ warnings, all template extensions stripped. One intentional difference from the
 hand-written `ChEkmBundleGonorrhoea`: `evidence.code` = `$sct#264931009` ("Symptomatic", the form
 code per the §3 decision) rather than the disease code `15628003`. The `onsetDateTime` /
 data-absent handling (next) matches the example bundle.
+
+### Evidence by "Manifestationen vorhanden?" (issue #38)
+`RuleSetEvidenceManifestationList` keeps the one-evidence-per-context-result idiom and only changes the
+context: for "ja" the answers of the list, otherwise the answer "keine" / "unbekannt" itself, so the
+same template element yields n evidence entries or exactly one.
+
+| `manifestationPresent` | `Condition.evidence` | `onsetDateTime` |
+| --- | --- | --- |
+| ja | one per ticked manifestation ("Andere" with its text) | as answered |
+| keine | one, `sct#373572006` | absent, no data-absent-reason |
+| unbekannt | one, `sct#261665006` | as answered |
+| not answered | none | as answered |
+
+The list is read for "ja" only and the onset is dropped for "keine", whatever a renderer keeps for
+hidden items. The coding of "keine" is built with `%factory.Coding`, because the form's label is no
+SNOMED CT term and would otherwise reach `display`.
 
 ### Conditional `data-absent-reason` on `onsetDateTime` (manifestationBeginUnknown)
 Three cases, all handled and all producing a **valid** template + correct output:
@@ -1883,6 +1915,7 @@ forces every reader to check two places, and — as `obs-6` proved for the cause
 | Form item | On the wire |
 | --- | --- |
 | `hospitalisationReason` (Hospitalisationsgrund) | `Encounter.reasonCode` — `RuleSetEncounterHospitalisation` |
+| `manifestationPresent` = unknown (Manifestationen vorhanden?) | `Condition.evidence.code` — `RuleSetEvidenceManifestationList` (#38) |
 | `deathCause` (Todesursache) | `Observation.valueCodeableConcept` — `RuleSetObservationCauseOfDeath` (#28) |
 | `exposureHowUnknown` (Übertragungsweg unbekannt) | `ChEkmExposure.component[transmissionRoute].valueCodeableConcept` — `RuleSetComponentExposure` |
 | `exposureHowSexualContactPartner` = unknown (Sexualkontakt – Geschlecht) | `ChEkmExposure.component[sexualContactPartner].valueCodeableConcept` — `RuleSetComponentExposure` (#32) |

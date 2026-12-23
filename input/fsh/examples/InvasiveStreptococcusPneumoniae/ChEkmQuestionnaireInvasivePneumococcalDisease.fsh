@@ -50,21 +50,22 @@ Description: "Modular root questionnaire for the invasive pneumococcal disease (
 // * insert RuleSetQrPersonGenderIdentity
 
 // --- Diagnose und Manifestation -----------------------------------------------------------------
-// Manifestationen — multiple-choice, check-boxes, bound to
-// ChEkmInvasivePneumococcalDiseaseManifestation (Pneumonie, Sepsis, Meningitis, plus
-// Andere/Keine/Unbekannt from ChEkmOtherNoneUnknown). Same shape as Mpox and Hepatitis C;
-// Gonorrhoea is the single-choice variant.
+// "Manifestationen vorhanden?" ja / keine / unbekannt (issue #38), then for "ja" the list: multiple
+// choice, check boxes, ChEkmInvasivePneumococcalDiseaseManifestationFormChoice (Pneumonie, Sepsis,
+// Meningitis, Andere). The Manifestationsbeginn is hidden for "keine". Same shape as Mpox and
+// Hepatitis C; Gonorrhoea is the single-choice variant without the question.
 //
 // `definition` points at ChEkmInvasivePneumococcalDiseaseManifestationForm, as the Gonorrhoea root
 // does at its own manifestation sub-form.
 * insert RuleSetQrGroupManifestation
+* insert RuleSetQrManifestationPresent
 * insert RuleSetQrLevel3Item("manifestation", "Manifestations", "Manifestationen", "Manifestations", "Manifestazioni")
 * item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmInvasivePneumococcalDiseaseManifestationForm#ChEkmInvasivePneumococcalDiseaseManifestationForm.manifestation"
 * item[=].item[=].item[=].type = #choice
 * item[=].item[=].item[=].repeats = true
 * item[=].item[=].item[=].extension[+].url = $choiceOrientation
 * item[=].item[=].item[=].extension[=].valueCode = #vertical
-* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmInvasivePneumococcalDiseaseManifestation"
+* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmInvasivePneumococcalDiseaseManifestationFormChoice"
 * item[=].item[=].item[=].answerValueSet.extension[+].url = $binding-parameter
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[+].url = "name"
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueCode = #useSupplement
@@ -72,10 +73,11 @@ Description: "Modular root questionnaire for the invasive pneumococcal disease (
 * item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueString = "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
 * item[=].item[=].item[=].extension[+].url = $questionnaire-itemControl
 * item[=].item[=].item[=].extension[=].valueCodeableConcept = $item-control#check-box
-// The list offers "Andere" (from ChEkmOtherNoneUnknown), so the free text comes with it, as for Mpox
+* insert RuleSetQrManifestationWhenPresent
+// The list offers "Andere", so the free text comes with it, as for Mpox
 * insert RuleSetQrManifestationOther
 
-* insert RuleSetQrManifestationBeginUnknown
+* insert RuleSetQrManifestationBeginUnlessNone
 
 // --- Labor -------------------------------------------------------------------------------------
 // The analysing laboratory — a section (tab) of its own, directly after "Diagnose und
@@ -150,9 +152,8 @@ Description: "Modular root questionnaire for the invasive pneumococcal disease (
 //     …ImmunizationForm (the one Pneumokokkenimpfung row). Labor, Verlauf, Exposition and the
 //     treating physician are the generic models. The manifestation item's `definition` now points
 //     at the disease sub-form; the shared sub-questionnaires keep pointing at the generic ones.
-//     Also unresolved, identically to Hepatitis C: ChEkmInvasivePneumococcalDiseaseManifestation
-//     mixes real findings with "Keine"/"Unbekannt"/"Anderes" from ChEkmOtherNoneUnknown while the
-//     item is `repeats = true`, so "Sepsis + keine" is tickable.
+//     DECIDED (#38): "Keine" / "Unbekannt" are answers of "Manifestationen vorhanden?" in front of
+//     the list, so "Sepsis + keine" is no longer tickable.
 //
 //  1a. WHICH MANIFESTATION VALUE SET? There are TWO in ValueSet.fsh and they are not the same list:
 //     * `ChEkmInvasivePneumococcalDiseaseManifestation` — GENERIC findings plus

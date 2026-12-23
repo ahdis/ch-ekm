@@ -68,14 +68,17 @@ Description: "Example Chikungunya QuestionnaireResponse used as input to SDC tem
 // --- Diagnose und Manifestation ---
 // Three manifestations, one of them "Andere" with its free text (issue #40).
 * item[0].item[1].linkId = "manifestation-group"
-* item[0].item[1].item[0].linkId = "manifestation"
-* item[0].item[1].item[0].answer[0].valueCoding = $sct#386661006 "Fever (finding)"
-* item[0].item[1].item[0].answer[+].valueCoding = $sct#35678005 "Pain of multiple joints"
-* item[0].item[1].item[0].answer[+].valueCoding = $sct#74964007 "Other (qualifier value)"
-* item[0].item[1].item[1].linkId = "manifestationOther"
-* item[0].item[1].item[1].answer.valueString = "Konjunktivitis"
-* item[0].item[1].item[2].linkId = "manifestationBeginDate"
-* item[0].item[1].item[2].answer.valueDate = "2026-11-28"
+* item[0].item[1].item[0].linkId = "manifestationPresent"
+* item[0].item[1].item[0].answer.valueCoding = $sct#373066001 "Yes (qualifier value)"
+* item[0].item[1].item[1].linkId = "manifestation"
+* item[0].item[1].item[1].answer[0].valueCoding = $sct#386661006 "Fever (finding)"
+* item[0].item[1].item[1].answer[+].valueCoding = $sct#35678005 "Pain of multiple joints"
+* item[0].item[1].item[1].answer[+].valueCoding = $sct#74964007 "Other (qualifier value)"
+* item[0].item[1].item[2].linkId = "manifestationOther"
+* item[0].item[1].item[2].answer.valueString = "Konjunktivitis"
+* item[0].item[1].item[3].linkId = "manifestationBegin"
+* item[0].item[1].item[3].item[0].linkId = "manifestationBeginDate"
+* item[0].item[1].item[3].item[0].answer.valueDate = "2026-11-28"
 
 // --- Labor ---
 // Name and phone, as the draft asks ("Name/Tel."); the Entnahmedatum, directly in the tab (no

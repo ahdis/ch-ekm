@@ -4,9 +4,10 @@
 // linkIds mirror the ASSEMBLED Hepatitis C questionnaire (hepatitisc-form > person /
 // manifestation-group / laboratory / course / exposure / treatingPhysician). Answers are chosen so that ONE
 // round trip exercises the branches that differ from the Mpox/Gonorrhoea test inputs:
-//   1. `manifestation` repeats (check-box): TWO answers -> two Condition.evidence entries.
-//   2. manifestationBeginUnknown ticked -> the DATA-ABSENT onset branch
-//      (onsetDateTime carries data-absent-reason#asked-unknown and no value).
+//   1. "Manifestationen vorhanden?" KEINE (issue #38) -> ONE Condition.evidence, coded
+//      sct#373572006. The list of manifestations is not shown, so it carries no answer.
+//   2. With "keine" the Manifestationsbeginn is not shown either -> no onsetDateTime at all, neither
+//      a value nor a data-absent-reason.
 //   3. Hospitalisation answered "unbekannt" -> an Encounter carrying nothing but
 //      hospitalization.extension[data-absent-reason]; the third branch, neither Mpox ("ja") nor a
 //      dropped entry ("nein") covers it.
@@ -89,26 +90,21 @@ Description: "Example Hepatitis C QuestionnaireResponse used as input to SDC tem
 // questionnnaire/extract/ChEkmDocumentTemplate.fsh.
 
 // --- Diagnose und Manifestation ---
-// TWO manifestations (repeats = true) -> two Condition.evidence entries after $extract.
 * item[0].item[1].linkId = "manifestation-group"
 // Diagnose im Rahmen einer Blutspende — "nein". The FIRST question of the section and, like the
 // Krankheitsverlauf below, not extracted into a resource: $extract copies this item into the
 // disease-specific QuestionnaireResponse of the document.
 * item[0].item[1].item[0].linkId = "blood-donation"
 * item[0].item[1].item[0].answer.valueCoding = $sct#373067005 "No (qualifier value)"
-* item[0].item[1].item[1].linkId = "manifestation"
-* item[0].item[1].item[1].answer[0].valueCoding = $sct#18165001 "Jaundice"
-* item[0].item[1].item[1].answer[1].valueCoding = $sct#707724006 "Liver enzymes level above reference range"
-// Manifestationsbeginn UNKNOWN -> onsetDateTime has no value and carries
-// data-absent-reason#asked-unknown; manifestationBeginDate is left empty (issue #41).
-* item[0].item[1].item[2].linkId = "manifestationBeginUnknown"
-* item[0].item[1].item[2].answer.valueCoding = $sct#261665006 "Unknown (qualifier value)"
+// Manifestationen vorhanden? KEINE -> neither the list nor the Manifestationsbeginn is asked.
+* item[0].item[1].item[1].linkId = "manifestationPresent"
+* item[0].item[1].item[1].answer.valueCoding = $sct#373572006 "Clinical finding absent (situation)"
 // Krankheitsverlauf — TWO answers (repeats = true). Not extracted into a resource: $extract copies
 // this item into the disease-specific QuestionnaireResponse of the document.
 // See OPEN QUESTIONS #7 in ChEkmQuestionnaireHepatitisC.fsh.
-* item[0].item[1].item[3].linkId = "hepatitisc-course-of-disease"
-* item[0].item[1].item[3].answer[0].valueCoding = $sct#235866006 "Acute hepatitis C (disorder)"
-* item[0].item[1].item[3].answer[1].valueCoding = $sct#76783007 "Chronic hepatitis (disorder)"
+* item[0].item[1].item[2].linkId = "hepatitisc-course-of-disease"
+* item[0].item[1].item[2].answer[0].valueCoding = $sct#235866006 "Acute hepatitis C (disorder)"
+* item[0].item[1].item[2].answer[1].valueCoding = $sct#76783007 "Chronic hepatitis (disorder)"
 
 // --- Labor ---
 // The analysing laboratory — its own section (tab), between Diagnose and Verlauf. Values from the CSV's example column. Deliberately answers ONLY the mandatory `labName` plus the

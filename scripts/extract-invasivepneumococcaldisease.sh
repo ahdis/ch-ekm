@@ -98,16 +98,16 @@ command -v jq >/dev/null 2>&1 && jq -r '
 # Invasive pneumococcal disease regression checks.
 if command -v jq >/dev/null 2>&1; then
   echo
-  echo "Condition.evidence (expect EXACTLY ONE entry — Sepsis):"
+  echo "Condition.evidence (\"Manifestationen vorhanden?\" unbekannt: expect EXACTLY ONE entry, 261665006):"
   jq -r '
     ([.entry[].resource | select(.resourceType == "Condition")][0].evidence // [])
-    | if length == 0 then "    (none — manifestation unanswered)"
+    | if length == 0 then "    (none — manifestationPresent unanswered)"
       else to_entries[]
         | "    evidence[\(.key)].code[0].coding[0] = \(.value.code[0].coding[0].code) (\(.value.code[0].coding[0].display))"
       end
   ' "$OUT" || true
   echo
-  echo "Manifestationsbeginn known (expect onsetDateTime = 2026-01-27, no data-absent-reason):"
+  echo "Manifestationsbeginn unbekannt (expect _onsetDateTime with a data-absent-reason, no value):"
   jq -r '[.entry[].resource | select(.resourceType == "Condition")][0]
          | "    onsetDateTime = \(.onsetDateTime // "(absent)")  _onsetDateTime = \(._onsetDateTime.extension[0].valueCode // "(none)")"' "$OUT" || true
   echo

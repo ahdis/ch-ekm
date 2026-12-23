@@ -129,13 +129,15 @@ Description: "CodeSystem supplement adding draft German, French and Italian (Swi
 * #444071008 ^designation[+].language = #it-CH
 * #444071008 ^designation[=].value = "Esposizione a un organismo"
 
+// The answer "Keine" of "Manifestationen vorhanden?" (issue #38), the only form question that offers this
+// code: the label of the form, not a translation of the SNOMED CT term.
 * #373572006 "Clinical finding absent (situation)"
 * #373572006 ^designation[+].language = #de-CH
-* #373572006 ^designation[=].value = "Klinischer Befund nicht vorhanden"
+* #373572006 ^designation[=].value = "Keine"
 * #373572006 ^designation[+].language = #fr-CH
-* #373572006 ^designation[=].value = "Constatation clinique absente"
+* #373572006 ^designation[=].value = "Aucune"
 * #373572006 ^designation[+].language = #it-CH
-* #373572006 ^designation[=].value = "Reperto clinico assente"
+* #373572006 ^designation[=].value = "Nessuna"
 
 // trans man / trans woman - the labels FOPH gave in https://github.com/ahdis/ch-ekm/issues/32
 // (not draft translations).

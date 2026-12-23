@@ -23,8 +23,8 @@ Usage: #inline
 * recorder.reference = "PractitionerRole/ExtractedTreatingPractitionerRole"
 // Hospitalisation: reference the Encounter, gated on there being one (see RuleSetEncounterReference)
 * insert RuleSetEncounterReference(encounter, ExtractedEncounterChikungunya)
-* insert RuleSetOnsetDateManifestationBeginUnknown
-* insert RuleSetEvidenceManifestation
+* insert RuleSetOnsetDateManifestationBeginUnlessNone
+* insert RuleSetEvidenceManifestationList
 // PLACEHOLDER DEFAULT — replaced at extraction by the answered manifestation Coding(s).
 // `evidence.code` has a required binding to ChEkmChikungunyaManifestation, so the TEMPLATE needs a
 // member of that value set to validate standalone.

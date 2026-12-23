@@ -61,8 +61,8 @@ Title: "CH EKM Form: Mpox - Diagnosis and Manifestation"
 Description: "Logical model for the form section 'Diagnosis and manifestation' (German form: 'Diagnose und Manifestation') of the Mpox clinical findings report. One element per form item."
 Characteristics: #can-be-target
 
-* manifestation ^short = "Manifestations (skin lesions by site / anogenital symptoms / lymphadenopathy / systemic symptoms / asymptomatic / other)"
-* manifestation from ChEkmMpoxManifestation (required)
+* manifestation ^short = "Manifestations (skin lesions by site / anogenital symptoms / lymphadenopathy / systemic symptoms / other)"
+* manifestation from ChEkmMpoxManifestationFormChoice (required)
 * manifestationOther ^short = "Other manifestations (free text), asked when 'other' is ticked"
 
 Mapping: MpoxManifestationToCondition
@@ -71,7 +71,7 @@ Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-condition-mpox"
 Id: mpox-manifestation-to-condition
 Title: "Manifestation Form to CH EKM Condition Mpox"
 * -> "%condition" "Maps the form section to the ChEkmConditionMpox profile; Condition.code is fixed to sct#359814004" #text/fhirpath
-* manifestation -> "%condition.evidence.code" "One evidence per ticked manifestation" #text/fhirpath
+* manifestation -> "%condition.evidence.code.where(coding.where(code = '373572006' or code = '261665006').empty())" "One evidence per ticked manifestation" #text/fhirpath
 * manifestationOther -> "%condition.evidence.code.where(coding.code = '74964007').text" "Free text of the evidence coded sct#74964007 'Other'" #text/fhirpath
 
 // Wo and Wann come from ChEkmExposureForm; "Wie" is the same four questions the Gonorrhoea form asks

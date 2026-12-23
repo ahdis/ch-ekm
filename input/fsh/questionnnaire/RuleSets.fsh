@@ -314,12 +314,55 @@ RuleSet: RuleSetQrGroupManifestation
 * insert RuleSetQrLevel2Group("manifestation-group", "Diagnosis and manifestation", "Diagnose und Manifestation", "Diagnostic et manifestation", "Diagnosi e manifestazione")
 * insert RuleSetQrLevel2ShortText("Diagnosis", "Diagnose", "Diagnostic", "Diagnosi")
 
+// "Manifestationen vorhanden?" — ja / keine / unbekannt, asked BEFORE the list of manifestations
+// (issue #38). RULE FOR EVERY DISEASE: a form gets this question only when it offers a LIST of
+// manifestations (Hepatitis C, invasive pneumococcal disease, Mpox, Chikungunya). Gonorrhoea has no
+// list: its symptomatic / asymptomatic item already says it, so it does not ask this.
+//
+// The list is a check-box item, so "Keine" or "Unbekannt" as further boxes could be ticked together
+// with a finding ("Fieber + keine"). As a single-choice question in front of the list they cannot.
+// A form with a list inserts, in this order:
+//   RuleSetQrManifestationPresent          this question
+//   its own `manifestation` item, followed by RuleSetQrManifestationWhenPresent
+//   RuleSetQrManifestationOther            only when the list offers "Andere"
+//   RuleSetQrManifestationBeginUnlessNone  the onset, hidden for "keine"
+// and its document template uses RuleSetEvidenceManifestationList and
+// RuleSetOnsetDateManifestationBeginUnlessNone. The list binds a value set of its own
+// (ChEkm<Disease>ManifestationFormChoice) without the "none" / "unknown" codes, which the binding of
+// Condition.evidence.code (ChEkm<Disease>Manifestation) does contain.
+//
+// NOT required, like the list it precedes: unanswered produces no evidence.
+RuleSet: RuleSetQrManifestationPresent
+* insert RuleSetQrLevel3Item("manifestationPresent", "Manifestations present?", "Manifestationen vorhanden?", "Manifestations présentes ?", "Manifestazioni presenti?")
+* item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmManifestationForm#ChEkmManifestationForm.manifestationPresent"
+* item[=].item[=].item[=].type = #choice
+* item[=].item[=].item[=].answerValueSet = "http://fhir.ch/ig/ch-ekm/ValueSet/ChEkmManifestationPresence"
+* item[=].item[=].item[=].answerValueSet.extension[+].url = $binding-parameter
+* item[=].item[=].item[=].answerValueSet.extension[=].extension[+].url = "name"
+* item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueCode = #useSupplement
+* item[=].item[=].item[=].answerValueSet.extension[=].extension[+].url = "expression"
+* item[=].item[=].item[=].answerValueSet.extension[=].extension[=].valueString = "http://fhir.ch/ig/ch-ekm/CodeSystem/ch-ekm-snomed-language-supplement"
+* item[=].item[=].item[=].extension[+].url = $questionnaire-itemControl
+* item[=].item[=].item[=].extension[=].valueCodeableConcept = $item-control#radio-button
+* item[=].item[=].item[=].extension[+].url = $choiceOrientation
+* item[=].item[=].item[=].extension[=].valueCode = #horizontal
+
+// The list is shown only for "ja", and then at least one manifestation is required (`required` only
+// applies while the item is enabled). Insert directly after the `manifestation` item's own rules.
+// No display on the answerCoding, for the reason given in RuleSetQrManifestationOther.
+RuleSet: RuleSetQrManifestationWhenPresent
+* item[=].item[=].item[=].required = true
+* item[=].item[=].item[=].enableWhen[+].question = "manifestationPresent"
+* item[=].item[=].item[=].enableWhen[=].operator = #=
+* item[=].item[=].item[=].enableWhen[=].answerCoding = $sct#373066001
+
 // "Andere Manifestationen" — free text, enabled once "Andere" (sct#74964007) is ticked in the
-// `manifestation` check boxes (issue #40). RULE FOR EVERY DISEASE: a form whose manifestation value
-// set offers "Andere" inserts this directly after its `manifestation` item (today Mpox and invasive
-// pneumococcal disease; Hepatitis C as soon as its ChEkmOtherNoneUnknown include comes back), and a
-// form without "Andere" does not. Extracted by the shared RuleSetEvidenceManifestation into code.text
-// of the evidence coded "Other".
+// `manifestation` check boxes (issue #40). RULE FOR EVERY DISEASE: a form whose manifestation list
+// offers "Andere" inserts this directly after its `manifestation` item (today Mpox, invasive
+// pneumococcal disease and Chikungunya; Hepatitis C offers no "Andere"), and a form without "Andere"
+// does not. Extracted by the shared RuleSetEvidenceManifestation into code.text of the evidence coded
+// "Other". The second condition repeats the one of the list: whether the kept answer of a disabled
+// item still satisfies an enableWhen is up to the renderer.
 RuleSet: RuleSetQrManifestationOther
 * insert RuleSetQrLevel3Item("manifestationOther", "Other manifestations", "Andere Manifestationen", "Autres manifestations", "Altre manifestazioni")
 * item[=].item[=].item[=].definition = "http://fhir.ch/ig/ch-ekm/StructureDefinition/ChEkmManifestationForm#ChEkmManifestationForm.manifestationOther"
@@ -329,9 +372,39 @@ RuleSet: RuleSetQrManifestationOther
 // No display: enableWhen matches on system + code, and a display would be checked against the
 // language of each pre-expanded questionnaire (de-CH "Andere", ...), which the builder does not translate.
 * item[=].item[=].item[=].enableWhen[=].answerCoding = $sct#74964007
+* item[=].item[=].item[=].enableWhen[+].question = "manifestationPresent"
+* item[=].item[=].item[=].enableWhen[=].operator = #=
+* item[=].item[=].item[=].enableWhen[=].answerCoding = $sct#373066001
+* item[=].item[=].item[=].enableBehavior = #all
 
 RuleSet: RuleSetQrManifestationBeginUnknown
 * insert RuleSetQrLevel3SubQuestionnaire("manifestationBeginUnknown", "Onset of manifestation", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireManifestationBeginUnknown")
+
+// The same onset module for the forms that ask "Manifestationen vorhanden?" (issue #38): hidden for
+// "keine", shown for "ja", "unbekannt" and while the question is unanswered. The module itself is
+// shared with Gonorrhoea, which does not ask the question, so the condition sits on an unlabelled
+// GROUP around it, not on its items. (It could not sit on the "Unbekannt" box anyway: that has an
+// enableWhen of its own, and one item cannot combine "all" and "any".)
+// "not none" is spelled out as three alternatives, because `!=` is not satisfied by an unanswered
+// question.
+RuleSet: RuleSetQrManifestationBeginUnlessNone
+* item[=].item[=].item[+].linkId = "manifestationBegin"
+* item[=].item[=].item[=].type = #group
+* item[=].item[=].item[=].enableWhen[+].question = "manifestationPresent"
+* item[=].item[=].item[=].enableWhen[=].operator = #exists
+* item[=].item[=].item[=].enableWhen[=].answerBoolean = false
+* item[=].item[=].item[=].enableWhen[+].question = "manifestationPresent"
+* item[=].item[=].item[=].enableWhen[=].operator = #=
+* item[=].item[=].item[=].enableWhen[=].answerCoding = $sct#373066001
+* item[=].item[=].item[=].enableWhen[+].question = "manifestationPresent"
+* item[=].item[=].item[=].enableWhen[=].operator = #=
+* item[=].item[=].item[=].enableWhen[=].answerCoding = $sct#261665006
+* item[=].item[=].item[=].enableBehavior = #any
+* item[=].item[=].item[=].item[+].linkId = "manifestationBeginUnknown"
+* item[=].item[=].item[=].item[=].type = #display
+* item[=].item[=].item[=].item[=].text = "Onset of manifestation"
+* item[=].item[=].item[=].item[=].extension[+].url = $sdc-subQuestionnaire
+* item[=].item[=].item[=].item[=].extension[=].valueCanonical = "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireManifestationBeginUnknown"
 
 // "Labor" — the analysing laboratory, a SECTION (tab) of its own, inserted directly after the
 // "Diagnose und Manifestation" section. Disease-agnostic: Hepatitis C, Mpox and invasive pneumococcal
