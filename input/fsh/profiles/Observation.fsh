@@ -15,8 +15,11 @@ Description: "This CH EKM base profile constrains the Observation resource to re
 * subject 1..1
 * subject only Reference(ChEkmPatient)
 
-* extension contains ChEkmExtExposureAddress named exposureAddress 0..1
-* extension[exposureAddress] ^short = "Place/address of exposure (Where)"
+// Where - one address per place. The forms of the vector-borne diseases ask for several places, the most
+// likely one first (issue #37); the others ask for one. The cardinality is open HERE because a
+// disease profile can only narrow it: ChEkmExposureGonorrhoea and ChEkmExposureMpox set 0..1.
+* extension contains ChEkmExtExposureAddress named exposureAddress 0..*
+* extension[exposureAddress] ^short = "Place/address of exposure (Where); several places in order of likelihood, the most likely one first"
 
 // When - the form asks for the date of the last entry into Switzerland when the point in time of
 // infection itself is unknown. That date is NOT the exposure time (it only bounds the window in

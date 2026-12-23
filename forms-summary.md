@@ -426,6 +426,7 @@ ChEkmQuestionnairePersonContact       (assemble-child)  ← ChEkmPersonForm (str
 ChEkmQuestionnairePersonGenderIdentity(assemble-child)  ← ChEkmPersonForm (gender identity)
 ChEkmQuestionnaireManifestation       (assemble-child)  ← ChEkmManifestationForm
 ChEkmQuestionnaireExposureWhere       (assemble-child)  ← ChEkmExposureForm.where         (input/fsh/questionnnaire/)
+ChEkmQuestionnaireExposureWhereVectorBorne (assemble-child, ONE place) ← ChEkmExposureVectorBorneForm.where (input/fsh/questionnnaire/)
 ChEkmQuestionnaireExposureWhen        (assemble-child)  ← ChEkmExposureForm.when          (input/fsh/questionnnaire/)
 ChEkmQuestionnaireExposureHow     (assemble-child)  ← ChEkmExposureForm.transmission  (input/fsh/questionnnaire/)
 ChEkmQuestionnaireTreatingPhysician   (assemble-child)  ← ChEkmTreatingPhysician{Practitioner,Organization}Form
@@ -1136,6 +1137,17 @@ reach (it would set the string itself). The unknown branch is
 > `"_city": {}`. Set plain values through the type's own constructor (`%factory.Address({}, city)`,
 > which also omits the field when the value is empty) and reserve `withProperty` for the
 > extension-carrying branch.
+
+**Several places (vector-borne forms, issue #37).** The group `exposureWhere` repeats, one per place, the
+most likely one first. `RuleSetExposureWhereVectorBorne` uses the same value expression
+(`RuleSetExposureAddress(focus, items)`), but its context returns the GROUPS that hold an answer. The
+engine emits the carrier once per context result, in order, so there is one `extension[exposureAddress]`
+per place and the first is the most likely one. The expression starts at `$this` and reads
+`item.where(linkId=…)` instead of `%resource.descendants()`: country and precise location of one row stay
+together, also when one of them is unknown or blank. `ChEkmExposure.extension[exposureAddress]` is `0..*`
+for this; a disease profile can only narrow it, so the Gonorrhoea and Mpox profiles set `0..1`.
+The repeating group stands in the disease root and not in the module, because its text names the
+incubation period (12 days for Chikungunya) and `$assemble` cannot parameterise a child.
 
 **Why not annotate a pre-declared `extension[exposureAddress]` field by field?** Because a whole
 extension cannot be context-gated (§ above): the gate would have to be a `templateExtractContext`

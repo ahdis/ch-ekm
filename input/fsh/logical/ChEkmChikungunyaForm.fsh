@@ -4,7 +4,7 @@
 // Source: the NASURE draft of the Chikungunya form (December 2026). Only the sections where this
 // form differs from the generic models get their own sub-form (Person, Manifestation, the sample
 // without the material, the Impfstatus rows); the laboratory, the seroconversion, Verlauf, the
-// previous illnesses, Exposition and the treating physician reuse the generic models unchanged,
+// previous illnesses, the vector-borne Exposition and the treating physician reuse shared models unchanged,
 // exactly as the questionnaire reuses the shared sub-questionnaires.
 
 Logical: ChEkmChikungunyaForm
@@ -37,8 +37,8 @@ Characteristics: #can-be-target
   * tickBorneEncephalitis 0..1 ChEkmChikungunyaImmunizationForm "Tick-borne encephalitis vaccination (FSME)"
   * yellowFever 0..1 ChEkmChikungunyaImmunizationForm "Yellow fever vaccination (Gelbfieber)"
   * japaneseEncephalitis 0..1 ChEkmChikungunyaImmunizationForm "Japanese encephalitis vaccination"
-// Wo and Wann; the form has no "Wie".
-* exposure 0..1 ChEkmExposureForm "Exposure"
+// Wo (several places, issue #37) and Wann, shared by the vector-borne forms; the form has no "Wie".
+* exposure 0..1 ChEkmExposureVectorBorneForm "Exposure"
 * treatingPhysician 1..1 Base "Treating physician"
   * practitioner 1..1 ChEkmTreatingPhysicianPractitionerForm "Practitioner"
   * organization 1..1 ChEkmTreatingPhysicianOrganizationForm "Organization"

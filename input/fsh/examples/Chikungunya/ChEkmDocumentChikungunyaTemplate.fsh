@@ -42,8 +42,8 @@ Usage: #inline
 * subject.reference = "Patient/ExtractedPatient"
 // Wann — effectiveDateTime.
 * insert RuleSetEffectiveExposureWhen
-// Wo — only touches the `extension` array.
-* insert RuleSetExposureWhere
+// Wo — several places, one exposure address each (issue #37). Only touches the `extension` array.
+* insert RuleSetExposureWhereVectorBorne
 
 // ---------------------------------------------------------------------------
 // Encounter (ChEkmEncounter) — the hospitalisation. Emitted only when the Hospitalisation question

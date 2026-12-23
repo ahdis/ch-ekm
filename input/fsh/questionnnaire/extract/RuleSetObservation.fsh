@@ -58,6 +58,25 @@ RuleSet: RuleSetExposureWhere
 * extension[+].url = $sdc-templateExtractExtension
 * extension[=].extension[+].url = $sdc-templateExtractContext
 * extension[=].extension[=].valueString = "iif(%resource.descendants().where(linkId='exposureWhereCountry').answer.value.exists() or %resource.descendants().where(linkId='exposureWherePreciseLocation').answer.value.exists(), true, {})"
+* insert RuleSetExposureAddress([[%resource]], [[%resource.descendants()]])
+
+// "Wo" of the VECTOR-BORNE forms (issue #37): the group `exposureWhere` repeats, one per place, the most
+// likely one first -> one extension[exposureAddress] per place, in the order of the form.
+//
+// The context returns the GROUPS and not a sentinel: the engine emits the carrier once per context
+// result, in order, and evaluates the value with that group as the focus. So the country and the
+// precise location are read from the same group (`item.where(...)`, never %resource) and stay
+// together, also when one of them is unknown or blank. A group without any answer is left out.
+RuleSet: RuleSetExposureWhereVectorBorne
+* extension[+].url = $sdc-templateExtractExtension
+* extension[=].extension[+].url = $sdc-templateExtractContext
+* extension[=].extension[=].valueString = "%resource.descendants().where(linkId='exposureWhere').where(item.where(linkId='exposureWhereCountry' or linkId='exposureWherePreciseLocation').answer.value.exists())"
+* insert RuleSetExposureAddress([[$this]], [[item]])
+
+// The value directive of both: ONE complete exposure-address extension from the answers found in
+// {items} - all items of the response for the forms with a single place, the items of the focused
+// group for the vector-borne forms. {focus} must be exactly one node.
+RuleSet: RuleSetExposureAddress(focus, items)
 // Four chained `defineVariable`s (fhirpath.js supports them, and they chain - the last one even
 // binds a value built by %factory), so every answer is read exactly once:
 //   %ctry        - the answered country, restricted to real ISO 3166 codes: sct#261665006 "Unknown"
@@ -66,7 +85,7 @@ RuleSet: RuleSetExposureWhere
 //   %loc         - the precise location as TYPED (`ofType(string)` - the open-choice item's other
 //                  possible answer is the Coding handled by %locUnknown).
 //   %base        - the Address with the city part settled, shared by all three country branches.
-// `%resource.…select(…)` fixes the focus to exactly one node, so the result is always a single
+// `{focus}.…select(…)` fixes the focus to exactly one node, so the result is always a single
 // Extension no matter what the engine passes in as the focus.
 //
 // The city part has to branch rather than always going through `withProperty`: `withProperty` copies
@@ -80,7 +99,7 @@ RuleSet: RuleSetExposureWhere
 // could reach); "unknown" -> `%factory.string({}, …)` leaves the value empty and puts the
 // data-absent-reason on `_country`; unanswered -> %base unchanged.
 * extension[=].extension[+].url = $sdc-templateExtractValue
-* extension[=].extension[=].valueString = "%resource.defineVariable('ctry', %resource.descendants().where(linkId='exposureWhereCountry').answer.value.ofType(Coding).where(system='urn:iso:std:iso:3166').first()).defineVariable('ctryUnknown', %resource.descendants().where(linkId='exposureWhereCountry').answer.value.ofType(Coding).where(system='http://snomed.info/sct' and code='261665006').exists()).defineVariable('loc', %resource.descendants().where(linkId='exposureWherePreciseLocation').answer.value.ofType(string).first()).defineVariable('base', iif(%loc.empty() and %resource.descendants().where(linkId='exposureWherePreciseLocation').answer.value.ofType(Coding).where(system='http://snomed.info/sct' and code='261665006').exists(), %factory.withProperty(%factory.Address({}), 'city', %factory.string({}, %factory.Extension('http://hl7.org/fhir/StructureDefinition/data-absent-reason', %factory.code('asked-unknown')))), %factory.Address({}, %loc))).select(%factory.Extension('http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-ext-exposure-address', iif(%ctry.exists(), %factory.withProperty(%base, 'country', %factory.string(%ctry.code, %factory.Extension('http://hl7.org/fhir/StructureDefinition/iso21090-codedString', %ctry))), iif(%ctryUnknown, %factory.withProperty(%base, 'country', %factory.string({}, %factory.Extension('http://hl7.org/fhir/StructureDefinition/data-absent-reason', %factory.code('asked-unknown')))), %base))))"
+* extension[=].extension[=].valueString = "{focus}.defineVariable('ctry', {items}.where(linkId='exposureWhereCountry').answer.value.ofType(Coding).where(system='urn:iso:std:iso:3166').first()).defineVariable('ctryUnknown', {items}.where(linkId='exposureWhereCountry').answer.value.ofType(Coding).where(system='http://snomed.info/sct' and code='261665006').exists()).defineVariable('loc', {items}.where(linkId='exposureWherePreciseLocation').answer.value.ofType(string).first()).defineVariable('base', iif(%loc.empty() and {items}.where(linkId='exposureWherePreciseLocation').answer.value.ofType(Coding).where(system='http://snomed.info/sct' and code='261665006').exists(), %factory.withProperty(%factory.Address({}), 'city', %factory.string({}, %factory.Extension('http://hl7.org/fhir/StructureDefinition/data-absent-reason', %factory.code('asked-unknown')))), %factory.Address({}, %loc))).select(%factory.Extension('http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-ext-exposure-address', iif(%ctry.exists(), %factory.withProperty(%base, 'country', %factory.string(%ctry.code, %factory.Extension('http://hl7.org/fhir/StructureDefinition/iso21090-codedString', %ctry))), iif(%ctryUnknown, %factory.withProperty(%base, 'country', %factory.string({}, %factory.Extension('http://hl7.org/fhir/StructureDefinition/data-absent-reason', %factory.code('asked-unknown')))), %base))))"
 
 RuleSet: RuleSetEffectiveExposureWhen
 // Exposure "Wann" (https://github.com/ahdis/ch-ekm/issues/25) — two mutually exclusive answers:

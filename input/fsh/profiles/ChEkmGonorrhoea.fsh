@@ -27,6 +27,7 @@ Parent: ChEkmExposure
 Id: ch-ekm-exposure-gonorrhoea
 Title: "CH EKM Exposure: Gonorrhoea"
 Description: "This CH EKM base profile constrains the Exposure observation for the purpose of clinical findings for Gonorrhoea, adding the transmission route, the sex of the infected sexual contact partner and the type of relationship (Wie / Übertragungsweg)."
+* extension[exposureAddress] 0..1 // the form asks for ONE place (several: vector-borne, issue #37)
 * component ^slicing.discriminator.type = #pattern
 * component ^slicing.discriminator.path = "code"
 * component ^slicing.rules = #open

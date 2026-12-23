@@ -180,9 +180,14 @@ Instance: ChEkmExposureExample-Chikungunya
 InstanceOf: ChEkmExposure
 Usage: #example
 Description: "Example for a CH EKM Exposure: Chikungunya, most probably infected in Recife, Brazil, on 20 November 2026"
-* extension[exposureAddress].valueAddress.city = "Recife"
-* extension[exposureAddress].valueAddress.country = "BR"
-* extension[exposureAddress].valueAddress.country.extension[countryCoding].valueCoding = $iso3166#BR "Brazil"
+// Two places, the most likely one first (issue #37); the precise location of the second is unknown.
+* extension[exposureAddress][0].valueAddress.city = "Recife"
+* extension[exposureAddress][0].valueAddress.country = "BR"
+* extension[exposureAddress][0].valueAddress.country.extension[countryCoding].valueCoding = $iso3166#BR "Brazil"
+* extension[exposureAddress][1].valueAddress.city.extension[+].url = "http://hl7.org/fhir/StructureDefinition/data-absent-reason"
+* extension[exposureAddress][1].valueAddress.city.extension[=].valueCode = #asked-unknown
+* extension[exposureAddress][1].valueAddress.country = "PY"
+* extension[exposureAddress][1].valueAddress.country.extension[countryCoding].valueCoding = $iso3166#PY "Paraguay"
 * status = #final
 * category = $v3-ActClass#AEXPOS "acquisition exposure"
 * code = $v3-ParticipationType#EXPAGNT "Exposure Agent"

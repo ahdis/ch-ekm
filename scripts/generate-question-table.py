@@ -353,7 +353,8 @@ def answers_by_link(qr):
     def walk(items):
         for it in items or []:
             if it.get('answer'):
-                out[it['linkId']] = it['answer']
+                # a repeating group (several places of exposure) has the same linkId once per group
+                out.setdefault(it['linkId'], []).extend(it['answer'])
             walk(it.get('item'))
             for a in it.get('answer', []):
                 walk(a.get('item'))

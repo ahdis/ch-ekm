@@ -40,3 +40,34 @@ Title: "Exposure Form to CH EKM Exposure"
 * where.preciseLocation -> "%exposure.extension(%exposureAddress).value.city.extension(%dar).value" "Unknown: no city string is written, the city element carries data-absent-reason = asked-unknown; the answered country is kept alongside it" #text/fhirpath
 * when.exposureDate -> "%exposure.effective.ofType(dateTime)" "Most probable point in time of infection" #text/fhirpath
 // * when.lastEntryDate -> "%exposure.component.where(code.coding.code = '161097008').value" "When the point in time of infection is unknown - date of the last entry into Switzerland" #text/fhirpath
+
+// ---------------------------------------------------------------------------------------------------
+// The "Wo" / "Wann" of the VECTOR-BORNE forms (Chikungunya today). A model of its own and not a child of
+// ChEkmExposureForm, because it asks for SEVERAL places (issue #37) and a child cannot widen `where 0..1`.
+// ---------------------------------------------------------------------------------------------------
+Logical: ChEkmExposureVectorBorneForm
+Parent: Base
+Title: "CH EKM Form: Exposure (vector-borne diseases)"
+Description: "Logical model for the form section 'Exposure' (German form: 'Exposition') of the vector-borne diseases. Unlike the other forms it asks for several places of infection, the most likely one first. One element per form item."
+Characteristics: #can-be-target
+
+* where 0..* Base "Wo: the places of infection, the most likely one first"
+  * country 0..1 CodeableConcept "Land"
+  * country from ChEkmCountryCodesInclUnknown (required)
+  * preciseLocation 0..1 string "Precise location (in Switzerland/Liechtenstein or abroad), or explicitly reported as unknown; optional"
+* when 0..1 Base "Wann"
+  * exposureDate 0..1 dateTime "Most probable point in time of infection. May be a partial date (year / year-month)."
+
+Mapping: ExposureVectorBorneFormToExposure
+Source: ChEkmExposureVectorBorneForm
+Target: "http://fhir.ch/ig/ch-ekm/StructureDefinition/ch-ekm-exposure"
+Id: exposure-vectorborne-form-to-exposure
+Title: "Exposure Form (vector-borne diseases) to CH EKM Exposure"
+* -> "%exposure" "Maps the form section to the ChEkmExposure profile (Composition.section[social-history])" #text/fhirpath
+* where -> "%exposure.extension(%exposureAddress)" "One exposure address per place, in the order of the form: the first is the most likely one" #text/fhirpath
+* where.country -> "%exposure.extension(%exposureAddress).value.country" "The answered country of each place as an ISO 3166 code" #text/fhirpath
+* where.country -> "%exposure.extension(%exposureAddress).value.country.extension(%codedString).value" "The same country as a Coding (iso21090-codedString), Address.country itself being a plain string" #text/fhirpath
+* where.country -> "%exposure.extension(%exposureAddress).value.country.extension(%dar).value" "Unknown: no country string is written, the country element of this place carries data-absent-reason = asked-unknown" #text/fhirpath
+* where.preciseLocation -> "%exposure.extension(%exposureAddress).value.city" "The entered free text, in the address of the same place as the country" #text/fhirpath
+* where.preciseLocation -> "%exposure.extension(%exposureAddress).value.city.extension(%dar).value" "Unknown: no city string is written, the city element of this place carries data-absent-reason = asked-unknown" #text/fhirpath
+* when.exposureDate -> "%exposure.effective.ofType(dateTime)" "Most probable point in time of infection" #text/fhirpath

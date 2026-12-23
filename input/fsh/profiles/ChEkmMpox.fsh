@@ -35,6 +35,7 @@ Parent: ChEkmExposure
 Id: ch-ekm-exposure-mpox
 Title: "CH EKM Exposure: Mpox"
 Description: "TODO: This CH EKM base profile constrains the Exposure observation for the purpose of clinical findings for Mpox, adding the transmission route, the sex of the infected sexual contact partner, the type of relationship, the other routes of transmission through contact (as medical / nursing staff, in the household) and the contact with a laboratory-confirmed mpox case (Wie / Übertragungsweg)."
+* extension[exposureAddress] 0..1 // the form asks for ONE place (several: vector-borne, issue #37)
 * component ^slicing.discriminator.type = #pattern
 * component ^slicing.discriminator.path = "code"
 * component ^slicing.rules = #open

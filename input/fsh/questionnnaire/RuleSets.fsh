@@ -450,6 +450,22 @@ RuleSet: RuleSetQrGroupExposure
 RuleSet: RuleSetQrExposureWhere
 * insert RuleSetQrLevel3SubQuestionnaire("exposurewhere", "Exposure: where", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireExposureWhere")
 
+// "Wo" for the VECTOR-BORNE forms (issue #37): SEVERAL places, the most likely one first. Inserted
+// INSTEAD of RuleSetQrExposureWhere. The repeating group stands HERE, in the root, because its text
+// names the incubation period of the disease (12 days before the onset for Chikungunya) and $assemble
+// cannot parameterise a module; the two questions of one place come from the shared module. Same
+// linkIds as the single place, one `exposureWhere` group per place in the response.
+// Extraction: RuleSetExposureWhereVectorBorne.
+RuleSet: RuleSetQrExposureWhereVectorBorne(text, text-de-CH, text-fr-CH, text-it-CH)
+* insert RuleSetQrLevel3Item("exposureWhere", {text}, {text-de-CH}, {text-fr-CH}, {text-it-CH})
+* item[=].item[=].item[=].type = #group
+* item[=].item[=].item[=].repeats = true
+* item[=].item[=].item[=].item[+].linkId = "exposurewherevectorborne"
+* item[=].item[=].item[=].item[=].type = #display
+* item[=].item[=].item[=].item[=].text = "Exposure: one place"
+* item[=].item[=].item[=].item[=].extension[+].url = $sdc-subQuestionnaire
+* item[=].item[=].item[=].item[=].extension[=].valueCanonical = "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireExposureWhereVectorBorne"
+
 RuleSet: RuleSetQrExposureWhen
 * insert RuleSetQrLevel3SubQuestionnaire("exposurewhen", "Exposure: when", "http://fhir.ch/ig/ch-ekm/Questionnaire/ChEkmQuestionnaireExposureWhen")
 

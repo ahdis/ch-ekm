@@ -130,6 +130,7 @@ Each case pins one branch of the template. All five are already exercised — by
 | `mpox/transmission-unknown` | `exposureHowUnknown = true` gate | `component[409496000] = 261665006`; no free-text component |
 | `mpox/transmission-other` | `exposureHowOtherTransmission` free text | `component[74964007].valueString`; `component[409496000] = 74964007` |
 | `mpox/contacts` | the two contact questions (#44): "Andere Übertragungswege" = Kontakt im Haushalt, confirmed case = unknown; and unanswered | one component each (`contact-route = ch-ekm-contact-route#household-contact`, `confirmed-case-contact = 261665006`); unanswered → none |
+| `chikungunya/places-several` | repeating `exposureWhere` (#37): one place with a blank, one with an unknown precise location, one with an unknown country; an empty group in between | one `extension[exposureAddress]` per answered group, in the order of the form; country and city of a row in the same address; `_city` / `_country` DAR only in the row answered "unknown" |
 | `<list form>/manifestation-none` | "Manifestationen vorhanden?" = keine (#38), with kept answers of the hidden list and onset | exactly one `evidence`, `373572006`; no `onsetDateTime`, no `_onsetDateTime` |
 | `<list form>/manifestation-unknown` | = unbekannt, with kept answers of the hidden list | exactly one `evidence`, `261665006`; onset as answered |
 | `<list form>/manifestation-unanswered` | not answered, with kept answers of the list | no `evidence` |
