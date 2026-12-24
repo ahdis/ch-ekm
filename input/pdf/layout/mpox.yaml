@@ -4,8 +4,8 @@ title: {de: Mpox, fr: Mpox, it: Mpox}
 version: "2027"
 deadline:
   de: "Bitte ausgefüllt innerhalb 24h an\nKantonsärztin/-arzt senden (nicht\ndirekt ans BAG)."
-  fr: "Prière d'envoyer le formulaire rempli\ndans les 24h au médecin cantonal\n(pas directement à l'OFSP)."
-  it: "Inviare il modulo compilato entro 24h\nal medico cantonale (non\ndirettamente all'UFSP)."
+  fr: "S.v.p. à renvoyer rempli dans\nles 24h au médecin cantonal\n(pas directement à l'OFSP)."
+  it: "Si prega di rispedire completato\nentro 24 ore al medico cantonale\n(non direttamente all'UFSP)."
 header: {body: 108.6}
 
 sections:

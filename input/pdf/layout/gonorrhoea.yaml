@@ -4,8 +4,8 @@ title: {de: Gonorrhoe, fr: Gonorrhée, it: Gonorrea}
 version: "2027"
 deadline:
   de: "Bitte ausgefüllt innerhalb 1 Woche\nan Kantonsärztin/-arzt senden\n(nicht direkt ans BAG)."
-  fr: "Prière d'envoyer le formulaire rempli\ndans un délai d'une semaine au médecin\ncantonal (pas directement à l'OFSP)."
-  it: "Inviare il modulo compilato entro\n1 settimana al medico cantonale\n(non direttamente all'UFSP)."
+  fr: "S.v.p. à renvoyer rempli d'ici une\nsemaine au médecin cantonal\n(pas directement à l'OFSP)."
+  it: "Si prega di rispedire completato\nentro 1 settimana al medico cantonale\n(non direttamente all'UFSP)."
 header: {body: 121.3}
 
 sections:
@@ -68,4 +68,4 @@ sections:
         cells:
           - label: footnote-b.2
             x: 74.8
-            text: {de: "Neugeborene mit Konjunktivitis.", fr: "tout nouveau-né présentant une conjonctivite.", it: "qualsiasi neonato con congiuntivite."}
+            text: {de: "Neugeborene mit Konjunktivitis.", fr: "tout nouveau-né atteint de conjonctivite.", it: "qualsiasi neonato con congiuntivite."}

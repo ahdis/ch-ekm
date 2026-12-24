@@ -2396,7 +2396,7 @@
     "en": "Measures: yes / no",
     "de": "Massnahmen: ja / nein",
     "fr": "Mesures: oui / non",
-    "it": "Provvedimenti: sì / no"
+    "it": "Misure: sì / no"
    },
    "note": "Filled in by the cantonal physician."
   },
@@ -2405,7 +2405,7 @@
     "en": "Measures: which",
     "de": "Massnahmen: welche",
     "fr": "Mesures: lesquelles",
-    "it": "Provvedimenti: quali"
+    "it": "Misure: quali"
    },
    "note": "Filled in by the cantonal physician."
   }

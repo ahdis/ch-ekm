@@ -1,6 +1,6 @@
 # Parts the PDF forms share: header, blocks, questions left out on every form.
-# The layout language is described in ../README.md. French and Italian texts of this file are drafts:
-# only the German forms are generated today.
+# The layout language is described in ../README.md. The French and Italian
+# texts of the layout files are drafts.
 
 header:
   year: "2027"
@@ -11,13 +11,13 @@ header:
     fr: Département fédéral de l'intérieur DFI
     it: Dipartimento federale dell'interno DFI
   office: {de: Bundesamt für Gesundheit BAG, fr: Office fédéral de la santé publique OFSP, it: Ufficio federale della sanità pubblica UFSP}
-  division: {de: Direktionsbereich Öffentliche Gesundheit, fr: Unité de direction Santé publique, it: Unità di direzione Sanità pubblica}
-  subtitle: {de: Meldung zum klinischen Befund, fr: Déclaration de résultats cliniques, it: Dichiarazione di referto clinico}
+  division: {de: Direktionsbereich Öffentliche Gesundheit, fr: Unité de direction Santé publique, it: Unità di direzione sanità pubblica}
+  subtitle: {de: Meldung zum klinischen Befund, fr: Déclaration de résultats cliniques, it: Dichiarazione del referto clinico}
   leave-empty: {de: leer lassen, fr: laisser vide, it: lasciare vuoto}
   deadline:                        # a form with a known deadline replaces this text
     de: "Bitte ausgefüllt an\nKantonsärztin/-arzt senden\n(nicht direkt ans BAG)."
-    fr: "Prière d'envoyer le formulaire rempli\nau médecin cantonal\n(pas directement à l'OFSP)."
-    it: "Inviare il modulo compilato\nal medico cantonale\n(non direttamente all'UFSP)."
+    fr: "S.v.p. à renvoyer rempli\nau médecin cantonal\n(pas directement à l'OFSP)."
+    it: "Si prega di rispedire completato\nal medico cantonale\n(non direttamente all'UFSP)."
   confidential: {de: Vertraulich, fr: Confidentiel, it: Confidenziale}
   stamp: {de: "ENTWURF / nicht freigegeben", fr: "PROJET / non validé", it: "BOZZA / non approvato"}
 
@@ -25,11 +25,11 @@ blocks:
   # ---- person --------------------------------------------------------------------------------------
   person-residence:
     cells:
-      - {label: zipCity, text: {de: "PLZ / Wohnort:", fr: "NPA / Domicile:", it: "NPA / Domicilio:"}}
+      - {label: zipCity, text: {de: "PLZ / Wohnort:", fr: "NPA / Domicile:", it: "NPA / Luogo di residenza:"}}
       - {line: zipCity, x: 121.4, to: 276.5, split: {zipCode: 0.2, city: 0.8}}
       - {label: canton, x: 281}
       - {line: canton, x: 308, to: 369}
-      - {label: country, x: 374.5, text: {de: "Wohnsitzland, falls nicht CH:", fr: "Pays de domicile, si pas CH:", it: "Paese di domicilio, se non CH:"}}
+      - {label: country, x: 374.5, text: {de: "Wohnsitzland, falls nicht CH:", fr: "Pays de résidence, si pas CH:", it: "Paese di residenza, se non CH:"}}
       - {line: country, x: 480, to: 577.5}
 
   person-gender:
@@ -122,23 +122,23 @@ blocks:
       - h: 13
         cells:
           - {label: hospitalisation}
-          - {check: hospitalisationStatus#373066001, x: 122, text: {de: "ja, Eintrittsdatum:", fr: "oui, date d'admission:", it: "sì, data di ricovero:"}}
+          - {check: hospitalisationStatus#373066001, x: 122, text: {de: "ja, Eintrittsdatum:", fr: "oui, date d'admission:", it: "sì, data del ricovero:"}}
           - {line: hospitalisationAdmissionDate, x: 196, format: date}
           - {check: hospitalisationStatus#373067005, x: 254}
           - {check: hospitalisationStatus#261665006, x: 287}
           - {label: hospitalisationReason, x: 343}
           - {check: hospitalisationReason#reported-pathogen, x: 417, text: $(pathogen)}
           - {check: hospitalisationReason#74964007, x: 500}
-          - {check: hospitalisationReason#261665006, x: 537, text: {de: unbek., fr: inc., it: sconosc.}}
+          - {check: hospitalisationReason#261665006, x: 537, text: {de: unbek., fr: Inconnu, it: sconosciuto/a}}
       - h: 14
         cells:
           - {label: death}
-          - {check: deceased#true, x: 122, text: {de: "Tod, Datum:", fr: "décès, date:", it: "decesso, data:"}}
+          - {check: deceased#true, x: 122, text: {de: "Tod, Datum:", fr: "décès, date:", it: "deceduto/a, data:"}}
           - {line: deathDate, x: 196, format: date}
           - {label: deathCause, x: 343}
           - {check: deathCause#reported-pathogen, x: 417, text: $(pathogen)}
           - {check: deathCause#74964007, x: 500}
-          - {check: deathCause#261665006, x: 537, text: {de: unbek., fr: inc., it: sconosc.}}
+          - {check: deathCause#261665006, x: 537, text: {de: unbek., fr: Inconnu, it: sconosciuto/a}}
 
   # ---- vaccination of one kind: two rows -----------------------------------------------------------
   vaccination:                     # with: v (end of the linkIds), name (print label)
@@ -236,8 +236,8 @@ blocks:
     rows:
       - {area: "pdf:cantonalPhysician", h: 10, height: 12, stretch: true}
       - cells:
-          - {label: "pdf:measures", text: {de: "Massnahmen:", fr: "Mesures:", it: "Provvedimenti:"}}
-          - {check: "pdf:measures#no", x: 123.9, text: {de: nein, fr: non, it: no}}
+          - {label: "pdf:measures", text: {de: "Massnahmen:", fr: "Mesures:", it: "Misure:"}}
+          - {check: "pdf:measures#no", x: 123.9, text: {de: nein, fr: non, it: "no"}}
           - {check: "pdf:measures#yes", x: 157.8, text: {de: "ja:", fr: "oui:", it: "sì:"}}
           - {line: "pdf:measuresText", x: 185, w: 152}
 
@@ -248,8 +248,8 @@ blocks:
         x: 74.8
         text:
           de: "Aktuelle Formulare abrufbar unter https://www.bag.admin.ch/infreporting"
-          fr: "Formulaires actuels disponibles sous https://www.bag.admin.ch/infreporting"
-          it: "Moduli attuali disponibili su https://www.bag.admin.ch/infreporting"
+          fr: "Formulaires: versions actualisées disponibles sous https://www.bag.admin.ch/infreporting"
+          it: "I formulari attuali possono essere scaricati da https://www.bag.admin.ch/infreporting"
 
   footnotes:
     id: footnotes
@@ -298,10 +298,10 @@ pdf-only:
     text: {en: Cantonal physician, de: Kantonsarzt/-ärztin, fr: Médecin cantonal, it: Medico cantonale}
     note: "Filled in by the cantonal physician."
   "pdf:measures":
-    text: {en: "Measures: yes / no", de: "Massnahmen: ja / nein", fr: "Mesures: oui / non", it: "Provvedimenti: sì / no"}
+    text: {en: "Measures: yes / no", de: "Massnahmen: ja / nein", fr: "Mesures: oui / non", it: "Misure: sì / no"}
     note: "Filled in by the cantonal physician."
   "pdf:measuresText":
-    text: {en: "Measures: which", de: "Massnahmen: welche", fr: "Mesures: lesquelles", it: "Provvedimenti: quali"}
+    text: {en: "Measures: which", de: "Massnahmen: welche", fr: "Mesures: lesquelles", it: "Misure: quali"}
     note: "Filled in by the cantonal physician."
 
 # Answers a form implies without a check box of their own; set when a filled form is read back.

@@ -17,6 +17,7 @@ PDF_DIR = os.path.join(ROOT, "input", "pdf")
 RESOURCES = os.path.join(ROOT, "input", "resources")
 IMAGES = os.path.join(ROOT, "input", "images")
 LANGS = ("de", "fr", "it")
+MADE_FOR = "de"                      # the fixed positions of the layout files were set for this language
 
 WIDTH, HEIGHT = 595.28, 841.89
 LEFT, RIGHT = 68.0, 578.5            # text; the rules start a little further left
@@ -27,6 +28,10 @@ BOX = 8.5
 PITCH = 14.0                         # baseline to baseline
 OPTIONS_X = 150.0                    # where the answers start in an automatic block
 DATE = {"date": "___/___/______", "month-year": "______/______"}
+MIN_SIZE = 6.5                       # smallest font a row is reduced to when its texts do not fit
+MIN_TIGHT = 0.88                     # how much closer the rows may get when the page is too short
+AFTER = {"label": 4, "check": 9, "line": 8}              # space behind a cell ...
+LEAST = {"label": 3, "check": 5, "line": 3}              # ... and what must remain of it
 MAX_OPTIONS = 14                     # an automatic block writes longer answer lists on a line
 
 FONT, BOLD = "LiberationSans", "LiberationSans-Bold"
@@ -167,6 +172,7 @@ class Compiler:
         self.errors, self.warnings = [], []
         self.placed = set()           # linkIds and linkId#code
         self.stretch, self.section = {}, None
+        self.columns, self.tight = {}, 1.0
         self.compile()
 
     # ---- texts
@@ -179,6 +185,8 @@ class Compiler:
             if self.lang not in spec:
                 self.errors.append(f"{where}: no {self.lang} text")
                 return spec.get("de", "?")
+            if isinstance(spec[self.lang], bool):        # YAML reads an unquoted `no` as false
+                self.errors.append(f"{where}: put the {self.lang} text in quotes")
             return str(spec[self.lang])
         return str(spec)
 
@@ -304,9 +312,12 @@ class Compiler:
         return end
 
     def cell_width(self, c):
+        return self.cell_end({k: v for k, v in c.items() if k != "x"}, 0)
+
+    def cell_end(self, c, x):
         keep = self.atoms, self.fields, self.errors, self.placed
         self.atoms, self.fields, self.errors, self.placed = {}, {}, [], set()
-        end = self.cell({k: v for k, v in c.items() if k != "x"}, 0, 0)
+        end = self.cell(c, x, 0)
         self.atoms, self.fields, self.errors, self.placed = keep
         return end
 
@@ -318,7 +329,7 @@ class Compiler:
             return y
         if not self.exists(r):
             return y
-        y = r["y"] if "y" in r else y + (r.get("h", PITCH) if not first else 0)
+        y = r["y"] if "y" in r else y + (r.get("h", PITCH) * self.tight if not first else 0)
         if "area" in r:
             key = r["area"]
             link, _ = self.known(key)
@@ -333,9 +344,17 @@ class Compiler:
                        **({"covers": [k for k in r["covers"] if k in self.q.items]} if "covers" in r else {}))
             return y - 6 + h
         cells = [c for c in r.get("cells") or [] if self.exists(c)]
-        x, start = r.get("x", LEFT), None
+        x, start, behind = r.get("x", LEFT), None, None
+        if not r.get("wrap"):
+            for n, line in enumerate(self.fit(cells, x)):
+                y += PITCH - 1 if n else 0
+                for c in line:
+                    x = self.cell(c, x, y)
+            return y
         for c in cells:
             if r.get("wrap"):
+                if "x" in c:
+                    c = {**c, "x": self.column(c["x"], behind)}
                 x0 = c.get("x", x)
                 if start is None and "check" in c:
                     start = x0
@@ -343,7 +362,102 @@ class Compiler:
                     c = {k: v for k, v in c.items() if k != "x"}
                     x, y = start, y + r.get("pitch", 13)
             x = self.cell(c, x, y)
+            behind = self.behind(c, x)
         return y
+
+    # ---- fitting: the texts of one language can be longer than the columns of the layout file
+
+    @staticmethod
+    def kind(c):
+        return next((k for k in AFTER if k in c), None)
+
+    def behind(self, c, x):
+        """(end of the cell, first place for the next one), from what cell() returned."""
+        k = self.kind(c)
+        return (x - AFTER[k], x - AFTER[k] + LEAST[k]) if k else (x, x)
+
+    def column(self, x, behind):
+        """Where a cell with the fixed position x starts: moved right if the cell before it reaches into it. The
+        other rows of the section that use the same position move with it."""
+        key = (self.section, x)
+        at = self.columns.get(key, x)
+        if behind and at < (behind[0] + 1.5 if self.lang == MADE_FOR else behind[1] - 0.01):
+            at = behind[1]
+            self.columns[key] = at
+        return at
+
+    def fit(self, cells, x):
+        """The cells as one or more lines that fit: moved right behind a longer text, moved back from the right margin,
+        lines shortened, a smaller font (not below MIN_SIZE), at last continued on a new line. Cells that fit as they
+        are stay untouched."""
+        placed, behind, at, fits = [], None, x, True
+        for c in cells:
+            if "x" in c:
+                moved = self.column(c["x"], behind)
+                fits = fits and moved == c["x"]
+                c = {**c, "x": moved}
+            start = c.get("x", at)
+            at = self.cell_end(c, start)
+            behind = self.behind(c, at)
+            placed.append(c)
+        if not cells or behind[0] <= RIGHT + 3.5 and (fits or all(self.length(c) is None or self.length(c) >= self.least(c) for c in placed)):
+            return [placed if not fits else cells]
+        size = SIZE
+        while size >= MIN_SIZE - 0.01:
+            line = self.squeeze(placed, x, size)
+            if line:
+                return [line]
+            size -= 0.1
+        for n in range(len(cells) - 1, 0, -1):           # continue on a new line, under the first answer
+            if self.kind(cells[n]) != "line" and (head := self.squeeze(placed[:n], x, SIZE)):
+                first = next((c["x"] for c in head if "check" in c), OPTIONS_X)
+                rest = [{**cells[n], "x": first}] + [{k: v for k, v in c.items() if k not in ("x", "to")} for c in cells[n + 1:]]
+                return [head] + self.fit(rest, first)
+        return [placed]                                  # does not fit: check_geometry reports it
+
+    @staticmethod
+    def length(c):
+        """The length of a write-in line that may be shortened; None for anything else."""
+        if "line" not in c or c.get("format", "text") in DATE:
+            return None
+        return c["to"] - c["x"] if "to" in c and "x" in c else c.get("w", 100)
+
+    @staticmethod
+    def least(c):
+        """The shortest a write-in line may get."""
+        return 30 if "to" in c else min(30, c.get("w", 100))
+
+    def squeeze(self, cells, x, size):
+        """The cells in this font size between x and the right margin, or None."""
+        cells = [c if c.get("size", SIZE) < size else {**c, "size": size} if size < SIZE else c for c in cells]
+        spans, at = [], x                                # [start, end, shortest length, least space behind]
+        for c in cells:
+            if spans and "x" in c:
+                at = max(c["x"], spans[-1][1] + spans[-1][3])
+            elif "x" in c:
+                at = c["x"]
+            k = self.kind(c)
+            length = self.length({**c, "x": at} if "to" in c else c)
+            if length is not None:
+                length = max(length, self.least(c))
+                spans.append([at, at + length, max(self.least(c), 0.6 * length), LEAST[k]])
+            else:
+                end = self.cell_end({**c, "x": at}, at) - AFTER[k]
+                spans.append([at, end, end - at, LEAST[k]])
+            at = spans[-1][1] + AFTER[k]
+        limit = RIGHT + 1
+        for s in reversed(spans):
+            if s[1] > limit:
+                over = s[1] - limit
+                shorter = min(over, s[1] - s[0] - s[2])
+                s[1] = limit
+                s[0] -= over - shorter
+            limit = s[0] - LEAST["check"]
+        if spans[0][0] < cells[0].get("x", x) - 0.01:
+            return None
+        return [{**{k: v for k, v in c.items() if k != "to"}, "x": round(s[0], 2),
+                 **({"w": round(s[1] - s[0], 2)} if self.length({**c, "x": s[0]}) is not None else {})}
+                for c, s in zip(cells, spans)]
 
     # ---- automatic rows
 
@@ -424,15 +538,17 @@ class Compiler:
             self.label(f"header.{key}", self.words(h[key], key), 242.3, y, 7.5, bold)
         self.add("header.office-use", kind="frame", x=453.3, y=27.4, w=124.7, h=44.2, dashed=True)
         self.label("header.year", str(h["year"]), 443, 52, 9, colour="#808080", rotated=True)
-        self.label("header.leave-empty", self.words(h["leave-empty"], "leave-empty"), 450.5, 58, 6, rotated=True)
+        word = self.words(h["leave-empty"], "leave-empty")
+        self.label("header.leave-empty", word, 450.5, max(58, 25 + text_width(word, 6)), 6, rotated=True)
         title, subtitle = self.words(self.layout["title"], "title"), self.words(h["subtitle"], "subtitle")
         room = 453.3 - 8 - text_width(subtitle, 10) - 10 - 66.6
         self.label("header.title", title, 66.6, 98.5, min(20, max(11, 20 * room / text_width(title, 20, True))), True)
         x = max(242.1, self.atoms["header.title"]["x"] + self.atoms["header.title"]["w"] + 10)
         self.label("header.subtitle", subtitle, x, 98.5, 10)
         lines = self.words(self.layout.get("deadline", h["deadline"]), "deadline").split("\n")
+        size = min(8, 8 * (RIGHT - 453.3) / max(text_width(line, 8) for line in lines))
         for n, line in enumerate(lines):
-            a = self.label(f"header.deadline-{n + 1}", line, 453.3, 84 + 9.7 * n, 8)
+            a = self.label(f"header.deadline-{n + 1}", line, 453.3, 84 + 9.7 * n, size)
         self.label("header.deadline.note", "a", a["x"] + a["w"] + 0.5, a["y"] - 3.4, 5.5)
 
     def place(self):
@@ -468,8 +584,20 @@ class Compiler:
         a["x"] -= a["w"]
         return y
 
+    def settle(self):
+        """Place everything, again until no column has to move any more."""
+        for _ in range(12):
+            before = dict(self.columns)
+            end = self.place()
+            if self.columns == before:
+                break
+        return end
+
     def compile(self):
-        end = self.place()
+        end = self.settle()
+        while end > BOTTOM and self.tight > MIN_TIGHT:   # rows a little closer, before giving up on one page
+            self.tight = round(self.tight - 0.01, 2)
+            end = self.settle()
         free = []                     # sections with a `stretch` area: fill up to the next section with a fixed y,
         for i, s in enumerate(self.sections):                               # or share what is left on the page
             following = [n for n in self.sections[i + 1:] if "y" in n]
@@ -606,6 +734,7 @@ class Compiler:
             if r[0] < 30 or r[2] > RIGHT + 3.5 or r[1] < 15 or r[3] > HEIGHT - 4:
                 self.errors.append(f"{a['id']}: outside the page margins (x {r[0]:.0f} to {r[2]:.0f}, y {r[3]:.0f})")
             rects.append((a, r))
+        self.check_fields([(a, r) for a, r in rects if a["kind"] in ("label", "box")])
         rects.sort(key=lambda t: t[1][1])
         for i, (a, r) in enumerate(rects):
             for b, s in rects[i + 1:]:
@@ -616,6 +745,24 @@ class Compiler:
                     msg = f"{a['id']} and {b['id']} overlap"
                     # A position the reviewer chose is taken as it is, but reported.
                     (self.warnings if a.get("adjusted") or b.get("adjusted") else self.errors).append(msg)
+
+    def check_fields(self, drawn):
+        """No form field covers another one, a text or the check box of another field, or leaves the margins."""
+        fields = [(n, f, (f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"])) for n, f in self.fields.items()]
+
+        def overlap(r, s):
+            return min(r[2], s[2]) - max(r[0], s[0]) > 0.8 and min(r[3], s[3]) - max(r[1], s[1]) > 0.8
+        for i, (n, f, r) in enumerate(fields):
+            owner = self.atoms[f["owner"]]
+            found = [f"field {n} and field {m} overlap" for m, _, s in fields[i + 1:] if overlap(r, s)]
+            found += [f"field {n} and {a['id']} overlap" for a, s in drawn if a is not owner and overlap(r, s)]
+            if r[0] < 30 or r[2] > RIGHT + 3.5 or r[1] < 15 or r[3] > HEIGHT - 4:
+                found.append(f"field {n}: outside the page margins")
+            (self.warnings if self.adjust else self.errors).extend(found)
+
+    def smallest(self):
+        """The smallest font of the texts, without the raised letters of footnotes."""
+        return min(a["size"] for a in self.atoms.values() if a["kind"] == "label" and len(a["text"]) > 1)
 
     # ---- result
 

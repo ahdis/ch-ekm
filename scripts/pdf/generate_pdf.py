@@ -9,12 +9,16 @@ Per form and language:
 It FAILS, without writing the PDF, when the content does not fit one page, when elements overlap or lie outside the
 margins, and when a question or answer option is neither on the form nor listed under `omit` with a reason.
 
-Usage:  generate_pdf.py [FORM ...] [--lang de ...] [--release] [--out DIR] [--guide]
+Without --lang it writes German, French and Italian. A French or Italian form is only written when it has the same
+questions, form fields and reasons as the German one.
+
+Usage:  generate_pdf.py [FORM ...] [--lang de fr it] [--release] [--out DIR] [--guide]
   --release   without the "draft" stamp
   --out DIR   write PDF and sidecar there instead of into the IG
   --guide     print the elements left out and those only on the PDF
 """
 import argparse
+import functools
 import json
 import os
 import sys
@@ -22,7 +26,7 @@ import sys
 from reportlab.lib.colors import HexColor
 from reportlab.pdfgen import canvas
 
-from form_layout import (BOLD, BOX, DATE, FONT, HEIGHT, IMAGES, LANGS, PDF_DIR, WIDTH, Compiler, LayoutError,
+from form_layout import (BOLD, BOX, DATE, FONT, HEIGHT, IMAGES, LANGS, PDF_DIR, WIDTH, Compiler, LayoutError, MADE_FOR,
                          form_names)
 
 BLACK, GREY = HexColor("#000000"), HexColor("#b4b4b4")
@@ -151,10 +155,35 @@ def write_pdf(compiler, path, release=False):
     return side
 
 
+@functools.lru_cache
+def reference(form):
+    return Compiler(form, MADE_FOR)
+
+
+def differences(compiler, other):
+    """What two languages of a form do not have in common: questions, parts only on the PDF, form fields, reasons.
+    Only texts and positions may differ."""
+    def content(c):
+        return {"question": {k: q["as"] for k, q in c.questions.items()}, "left out": c.left_out,
+                "only on the PDF": {k: None for k in c.only_on_pdf},
+                "form field": {n: {k: v for k, v in f.items() if k not in ("x", "y", "w", "h", "span")}
+                               for n, f in c.fields.items()}}
+    if other.errors:
+        return [f"the {other.lang} form has errors"]
+    a, b, out = content(compiler), content(other), []
+    for kind in a:
+        for k in sorted(a[kind].keys() | b[kind].keys()):
+            if k not in a[kind] or k not in b[kind]:
+                out.append(f"{kind} {k}: only in {compiler.lang if k in a[kind] else other.lang}")
+            elif a[kind][k] != b[kind][k]:
+                out.append(f"{kind} {k}: {a[kind][k]} instead of {b[kind][k]}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("form", nargs="*")
-    ap.add_argument("--lang", nargs="+", default=["de"], choices=LANGS)
+    ap.add_argument("--lang", nargs="+", default=list(LANGS), choices=LANGS)
     ap.add_argument("--release", action="store_true")
     ap.add_argument("--out")
     ap.add_argument("--guide", action="store_true")
@@ -176,6 +205,13 @@ def main():
                 for e in compiler.errors:
                     print(f"  {e}")
                 continue
+            different = differences(compiler, reference(name)) if lang != MADE_FOR else []
+            if different:
+                failed = True
+                print(f"ERROR {name} ({lang}): not generated, not the same content as the {MADE_FOR} form")
+                for d in different:
+                    print(f"  {d}")
+                continue
             pdf = os.path.join(args.out or IMAGES, pdf_name(name, lang))
             side = write_pdf(compiler, pdf, args.release)
             target = os.path.join(args.out or os.path.join(PDF_DIR, "elements"), f"{name}-{lang}.json")
@@ -187,7 +223,7 @@ def main():
             pdf_only = [n for n, f in compiler.fields.items() if f["linkId"].startswith("pdf:")]
             print(f"OK {name} ({lang}): 1 page, ends at {compiler.end:.0f} of 830 pt; {len(leaves)} questions, "
                   f"{len(leaves) - len(whole)} on the form, {len(whole)} left out, {len(compiler.left_out) - len(whole)} "
-                  f"options left out; {len(compiler.fields)} form fields, {len(pdf_only)} of them only on the PDF")
+                  f"options left out; {len(compiler.fields)} form fields, {len(pdf_only)} of them only on the PDF; smallest font {compiler.smallest():.1f} pt")
             if args.guide:
                 for k, why in compiler.left_out.items():
                     print(f"  left out: {k}: {why}")

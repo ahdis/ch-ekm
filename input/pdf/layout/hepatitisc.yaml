@@ -4,8 +4,8 @@ title: {de: Hepatitis C, fr: Hépatite C, it: Epatite C}
 version: "2027"
 deadline:
   de: "Bitte ausgefüllt innerhalb 1 Woche\nan Kantonsärztin/-arzt senden\n(nicht direkt ans BAG)."
-  fr: "Prière d'envoyer le formulaire rempli\ndans un délai d'une semaine au médecin\ncantonal (pas directement à l'OFSP)."
-  it: "Inviare il modulo compilato entro\n1 settimana al medico cantonale\n(non direttamente all'UFSP)."
+  fr: "S.v.p. à renvoyer rempli d'ici une\nsemaine au médecin cantonal\n(pas directement à l'OFSP)."
+  it: "Si prega di rispedire completato\nentro 1 settimana al medico cantonale\n(non direttamente all'UFSP)."
 header: {body: 108.6}
 
 sections:
@@ -38,7 +38,7 @@ sections:
       - {cells: [{check: hepatitisc-course-of-disease#831000119103, x: 157}]}
       - {h: 17, block: laboratory-row, with: {date: "pdf:specimenCollectionDate"}}   # not in the questionnaire of Hepatitis C
 
-  - {block: course, with: {pathogen: Hepatitis C}, after: 8}
+  - {block: course, with: {pathogen: {de: Hepatitis C, fr: Hépatite C, it: Epatite C}}, after: 8}
 
   - id: exposure
     title: {item: exposure}
