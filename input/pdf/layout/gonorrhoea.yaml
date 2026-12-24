@@ -1,0 +1,71 @@
+# PDF form "Gonorrhoe". Language of this file: ../README.md
+questionnaire: ChEkmQuestionnaireGonorrhoea
+title: {de: Gonorrhoe, fr: Gonorrhée, it: Gonorrea}
+version: "2027"
+deadline:
+  de: "Bitte ausgefüllt innerhalb 1 Woche\nan Kantonsärztin/-arzt senden\n(nicht direkt ans BAG)."
+  fr: "S.v.p. à renvoyer rempli d'ici une\nsemaine au médecin cantonal\n(pas directement à l'OFSP)."
+  it: "Si prega di rispedire completato\nentro 7 giorni al medico cantonale\n(non direttamente all'UFSP)."
+header: {body: 121.3}
+
+sections:
+  - {block: person-initials}
+
+  - id: manifestation
+    y: 212.5
+    title: {item: manifestation-group}
+    rows:
+      - h: 17
+        cells:
+          - {label: manifestation, text: {de: "Manifestation:", fr: "Manifestations:", it: "Manifestazioni:"}}
+          - {check: manifestation#264931009, x: 152.8, note: b}
+      - {h: 17, cells: [{check: manifestation#84387000, x: 152.8}]}
+      - {h: 24, block: manifestation-begin}
+
+  - id: exposure
+    y: 357.3
+    title: {item: exposure}
+    beside:
+      - label: exposure.hint
+        text:
+          de: "(aus Sicht des Arztes / der Ärztin; bitte die wahrscheinlichste Möglichkeit angeben)"
+          fr: "(merci d'indiquer la réponse la plus probable du point de vue du médecin)"
+          it: "(dal punto di vista medico si prega di indicare la possibilità più probabile)"
+    rows:
+      - {block: exposure-sexual-contact, with: {x: 175.7, sex: 342.8, relLabel: 243.8, rel: 307.5, first: 19.5, pitch: 16.3}}
+      - {block: exposure-other, with: {x: 175.7, h: 21.5, pitch: 14.5}}
+
+  - id: physician
+    y: 578.4
+    title: {de: "Arzt/Ärztin", fr: Médecin, it: Medico}
+    beside:
+      - {label: physician.hint, x: 123.5, text: {de: "(Name, Adresse, Tel., E-Mail)", fr: "(nom, adresse, tél., e-mail)", it: "(nome, indirizzo, tel., e-mail)"}}
+      - {label: "pdf:remarks", x: 342.2, bold: true, text: {de: Bemerkungen, fr: Remarques, it: Osservazioni}}
+    after: 6.7
+    rows:
+      - {block: physician-area, h: 10, height: 62, w: 264, stretch: false}
+      - {area: "pdf:remarks", h: 0, y: 598.2, height: 62, x: 342.2}
+      - {y: 669, block: signature}
+
+  - id: canton
+    y: 675.7
+    block: canton
+
+  - id: footnotes
+    y: 746.7
+    after: 0
+    rows:
+      - {h: 6, block: footnote-forms}
+      - cells:
+          - {label: footnote-b.mark, text: b, size: 5}
+          - label: footnote-b
+            x: 74.8
+            text:
+              de: "Gemäss ECDC-Falldefinition 2012: Urethritis, akute Salpingitis, Beckenentzündung, Zervizitis, Epididymitis, Proktitis, Pharyngitis, Arthritis ODER jedes"
+              fr: "Selon la définition de cas ECDC 2012: urétrite, salpingite aiguë, maladie inflammatoire pelvienne, cervicite, épididymite, proctite, pharyngite, arthrite OU"
+              it: "Secondo la definizione ECDC 2012: uretrite, salpingite acuta, infiammazione del bacino, cervicite, epididimite, proctite, faringite, artrite oppure ogni"
+      - h: 8.4
+        cells:
+          - label: footnote-b.2
+            x: 74.8
+            text: {de: "Neugeborene mit Konjunktivitis.", fr: "tout nouveau-né atteint de conjonctivite.", it: "neonato con congiuntivite."}

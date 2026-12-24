@@ -1,0 +1,2503 @@
+{
+ "id": "hepatitisc-de-e1082373f5ac",
+ "form": "hepatitisc",
+ "language": "de",
+ "questionnaire": "ChEkmQuestionnaireHepatitisC",
+ "implied": [
+  {
+   "set": "manifestationPresent#373066001",
+   "when": [
+    "manifestation",
+    "manifestationOther"
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "header.logo",
+   "kind": "placeholder",
+   "x": 37,
+   "y": 28,
+   "w": 160,
+   "h": 38,
+   "text": "Platzhalter Logo Bund"
+  },
+  {
+   "id": "header.department",
+   "kind": "label",
+   "text": "Eidgenössisches Departement des Innern EDI",
+   "x": 242.3,
+   "y": 35.7,
+   "w": 153.83,
+   "size": 7.5,
+   "bold": false
+  },
+  {
+   "id": "header.office",
+   "kind": "label",
+   "text": "Bundesamt für Gesundheit BAG",
+   "x": 242.3,
+   "y": 48.7,
+   "w": 115.01,
+   "size": 7.5,
+   "bold": true
+  },
+  {
+   "id": "header.division",
+   "kind": "label",
+   "text": "Direktionsbereich Öffentliche Gesundheit",
+   "x": 242.3,
+   "y": 57.7,
+   "w": 136.32,
+   "size": 7.5,
+   "bold": false
+  },
+  {
+   "id": "header.office-use",
+   "kind": "frame",
+   "x": 453.3,
+   "y": 27.4,
+   "w": 124.7,
+   "h": 44.2,
+   "dashed": true
+  },
+  {
+   "id": "header.year",
+   "kind": "label",
+   "text": "2027",
+   "x": 443,
+   "y": 52,
+   "w": 20.02,
+   "size": 9,
+   "bold": false,
+   "colour": "#808080",
+   "rotated": true
+  },
+  {
+   "id": "header.leave-empty",
+   "kind": "label",
+   "text": "leer lassen",
+   "x": 450.5,
+   "y": 58,
+   "w": 29.02,
+   "size": 6,
+   "bold": false,
+   "rotated": true
+  },
+  {
+   "id": "header.title",
+   "kind": "label",
+   "text": "Hepatitis C",
+   "x": 66.6,
+   "y": 98.5,
+   "w": 104.46,
+   "size": 20,
+   "bold": true
+  },
+  {
+   "id": "header.subtitle",
+   "kind": "label",
+   "text": "Meldung zum klinischen Befund",
+   "x": 242.1,
+   "y": 98.5,
+   "w": 141.19,
+   "size": 10,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-1",
+   "kind": "label",
+   "text": "Bitte ausgefüllt innerhalb 1 Woche",
+   "x": 453.3,
+   "y": 84.0,
+   "w": 121.41,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-2",
+   "kind": "label",
+   "text": "an Kantonsärztin/-arzt senden",
+   "x": 453.3,
+   "y": 93.7,
+   "w": 106.73,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-3",
+   "kind": "label",
+   "text": "(nicht direkt ans BAG).",
+   "x": 453.3,
+   "y": 103.4,
+   "w": 80.47,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline.note",
+   "kind": "label",
+   "text": "a",
+   "x": 534.27,
+   "y": 100.0,
+   "w": 3.06,
+   "size": 5.5,
+   "bold": false
+  },
+  {
+   "id": "person.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 108.6,
+   "w": 512.1
+  },
+  {
+   "id": "person.title",
+   "kind": "label",
+   "text": "Angaben zur betroffenen Person",
+   "x": 68.0,
+   "y": 118.4,
+   "w": 111.61,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "surname.label",
+   "kind": "label",
+   "text": "Name:",
+   "x": 68.0,
+   "y": 131.4,
+   "w": 21.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "surname.line",
+   "kind": "line",
+   "format": "text",
+   "x": 94.2,
+   "y": 132.4,
+   "w": 177.6,
+   "size": 7.2
+  },
+  {
+   "id": "givenname.label",
+   "kind": "label",
+   "text": "Vorname:",
+   "x": 281.5,
+   "y": 131.4,
+   "w": 31.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "givenname.line",
+   "kind": "line",
+   "format": "text",
+   "x": 317.8,
+   "y": 132.4,
+   "w": 148.1,
+   "size": 7.2
+  },
+  {
+   "id": "dateOfBirth.label",
+   "kind": "label",
+   "text": "Geburtsdatum:",
+   "x": 473.5,
+   "y": 131.4,
+   "w": 47.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "dateOfBirth.line",
+   "kind": "line",
+   "format": "date",
+   "x": 525.1,
+   "y": 132.4,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "zipCity.label",
+   "kind": "label",
+   "text": "PLZ / Wohnort:",
+   "x": 68.0,
+   "y": 146.4,
+   "w": 48.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "zipCity.line",
+   "kind": "line",
+   "format": "text",
+   "x": 121.4,
+   "y": 147.4,
+   "w": 155.1,
+   "size": 7.2
+  },
+  {
+   "id": "canton.label",
+   "kind": "label",
+   "text": "Kanton:",
+   "x": 281,
+   "y": 146.4,
+   "w": 24.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "canton.line",
+   "kind": "line",
+   "format": "text",
+   "x": 308,
+   "y": 147.4,
+   "w": 61,
+   "size": 7.2
+  },
+  {
+   "id": "country.label",
+   "kind": "label",
+   "text": "Wohnsitzland, falls nicht CH:",
+   "x": 374.5,
+   "y": 146.4,
+   "w": 91.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "country.line",
+   "kind": "line",
+   "format": "text",
+   "x": 480,
+   "y": 147.4,
+   "w": 97.5,
+   "size": 7.2
+  },
+  {
+   "id": "phone.label",
+   "kind": "label",
+   "text": "Telefon:",
+   "x": 68.0,
+   "y": 161.4,
+   "w": 26.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "phone.line",
+   "kind": "line",
+   "format": "text",
+   "x": 96.6,
+   "y": 162.4,
+   "w": 112.4,
+   "size": 7.2
+  },
+  {
+   "id": "email.label",
+   "kind": "label",
+   "text": "E-Mail:",
+   "x": 213.1,
+   "y": 161.4,
+   "w": 22.4,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "email.line",
+   "kind": "line",
+   "format": "text",
+   "x": 239.6,
+   "y": 162.4,
+   "w": 177.4,
+   "size": 7.2
+  },
+  {
+   "id": "nationality.label",
+   "kind": "label",
+   "text": "Nationalität:",
+   "x": 421.1,
+   "y": 161.4,
+   "w": 38.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "nationality.line",
+   "kind": "line",
+   "format": "text",
+   "x": 462,
+   "y": 162.4,
+   "w": 115.7,
+   "size": 7.2
+  },
+  {
+   "id": "administrativeGender.label",
+   "kind": "label",
+   "text": "Administratives Geschlecht:",
+   "x": 68.0,
+   "y": 176.8,
+   "w": 88.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "administrativeGender#male.box",
+   "kind": "box",
+   "x": 166.9,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "administrativeGender#male.label",
+   "kind": "label",
+   "text": "männlich",
+   "x": 178.9,
+   "y": 176.8,
+   "w": 28.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "administrativeGender#female.box",
+   "kind": "box",
+   "x": 214.2,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "administrativeGender#female.label",
+   "kind": "label",
+   "text": "weiblich",
+   "x": 226.2,
+   "y": 176.8,
+   "w": 25.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "genderIdentity.label",
+   "kind": "label",
+   "text": "trans Person:",
+   "x": 343.6,
+   "y": 176.8,
+   "w": 42.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "genderIdentity#373067005.box",
+   "kind": "box",
+   "x": 394.2,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "genderIdentity#373067005.label",
+   "kind": "label",
+   "text": "Nein",
+   "x": 406.2,
+   "y": 176.8,
+   "w": 14.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "genderIdentity#1332083003.box",
+   "kind": "box",
+   "x": 427.2,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "genderIdentity#1332083003.label",
+   "kind": "label",
+   "text": "trans Mann",
+   "x": 439.2,
+   "y": 176.8,
+   "w": 36.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "genderIdentity#1332082008.box",
+   "kind": "box",
+   "x": 481.8,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "genderIdentity#1332082008.label",
+   "kind": "label",
+   "text": "trans Frau",
+   "x": 493.8,
+   "y": 176.8,
+   "w": 32.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 182.8,
+   "w": 512.1
+  },
+  {
+   "id": "manifestation.title",
+   "kind": "label",
+   "text": "Diagnose und Manifestation",
+   "x": 68.0,
+   "y": 192.6,
+   "w": 96.0,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "blood-donation.label",
+   "kind": "label",
+   "text": "Wurde die Diagnose im Rahmen einer Blutspende gestellt?",
+   "x": 68.0,
+   "y": 209.6,
+   "w": 188.91,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "blood-donation#373066001.box",
+   "kind": "box",
+   "x": 300,
+   "y": 203.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "blood-donation#373066001.label",
+   "kind": "label",
+   "text": "Ja",
+   "x": 312.0,
+   "y": 209.6,
+   "w": 7.6,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "blood-donation#373067005.box",
+   "kind": "box",
+   "x": 328.6,
+   "y": 203.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "blood-donation#373067005.label",
+   "kind": "label",
+   "text": "Nein",
+   "x": 340.6,
+   "y": 209.6,
+   "w": 14.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "blood-donation#261665006.box",
+   "kind": "box",
+   "x": 364.41,
+   "y": 203.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "blood-donation#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 376.41,
+   "y": 209.6,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation.label",
+   "kind": "label",
+   "text": "Manifestation:",
+   "x": 68.0,
+   "y": 226.6,
+   "w": 44.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#18165001.box",
+   "kind": "box",
+   "x": 157,
+   "y": 220.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#18165001.label",
+   "kind": "label",
+   "text": "Ikterus",
+   "x": 169.0,
+   "y": 226.6,
+   "w": 21.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#707724006.box",
+   "kind": "box",
+   "x": 210,
+   "y": 220.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#707724006.label",
+   "kind": "label",
+   "text": "Leberenzyme über dem Referenzbereich",
+   "x": 222.0,
+   "y": 226.6,
+   "w": 130.87,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationPresent#373572006.box",
+   "kind": "box",
+   "x": 482,
+   "y": 220.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationPresent#373572006.label",
+   "kind": "label",
+   "text": "Keine",
+   "x": 494.0,
+   "y": 226.6,
+   "w": 18.41,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationPresent#261665006.box",
+   "kind": "box",
+   "x": 521,
+   "y": 220.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationPresent#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 533.0,
+   "y": 226.6,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#409673008.box",
+   "kind": "box",
+   "x": 210,
+   "y": 234.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#409673008.label",
+   "kind": "label",
+   "text": "Alanin-Aminotransferase über dem Referenzbereich",
+   "x": 222.0,
+   "y": 240.6,
+   "w": 166.09,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#166669000.box",
+   "kind": "box",
+   "x": 210,
+   "y": 248.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#166669000.label",
+   "kind": "label",
+   "text": "Aspartat-Aminotransferase im Serum über dem Referenzbereich",
+   "x": 222.0,
+   "y": 254.6,
+   "w": 205.69,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationBeginDate.label",
+   "kind": "label",
+   "text": "Manifestationsbeginn:",
+   "x": 68.0,
+   "y": 271.6,
+   "w": 70.05,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationBeginDate.date.label",
+   "kind": "label",
+   "text": "Datum:",
+   "x": 150,
+   "y": 271.6,
+   "w": 23.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationBeginDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 177,
+   "y": 272.6,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "manifestationBeginUnknown#261665006.box",
+   "kind": "box",
+   "x": 242.5,
+   "y": 265.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationBeginUnknown#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 254.5,
+   "y": 271.6,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hepatitisc-course-of-disease.label",
+   "kind": "label",
+   "text": "Krankheitsverlauf:",
+   "x": 68.0,
+   "y": 288.6,
+   "w": 57.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hepatitisc-course-of-disease#235866006.box",
+   "kind": "box",
+   "x": 157,
+   "y": 282.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hepatitisc-course-of-disease#235866006.label",
+   "kind": "label",
+   "text": "Akute Hepatitis C",
+   "x": 169.0,
+   "y": 288.6,
+   "w": 55.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hepatitisc-course-of-disease#76783007.box",
+   "kind": "box",
+   "x": 250,
+   "y": 282.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hepatitisc-course-of-disease#76783007.label",
+   "kind": "label",
+   "text": "Chronische Hepatitis",
+   "x": 262.0,
+   "y": 288.6,
+   "w": 66.43,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hepatitisc-course-of-disease#109841003.box",
+   "kind": "box",
+   "x": 370,
+   "y": 282.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hepatitisc-course-of-disease#109841003.label",
+   "kind": "label",
+   "text": "Leberzellkarzinom",
+   "x": 382.0,
+   "y": 288.6,
+   "w": 58.43,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hepatitisc-course-of-disease#363800008.box",
+   "kind": "box",
+   "x": 460,
+   "y": 282.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hepatitisc-course-of-disease#363800008.label",
+   "kind": "label",
+   "text": "Allgemeines Wohlbefinden",
+   "x": 472.0,
+   "y": 288.6,
+   "w": 85.25,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hepatitisc-course-of-disease#831000119103.box",
+   "kind": "box",
+   "x": 157,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hepatitisc-course-of-disease#831000119103.label",
+   "kind": "label",
+   "text": "Leberzirrhose infolge chronischer Hepatitis C",
+   "x": 169.0,
+   "y": 302.6,
+   "w": 143.67,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "laboratory.label",
+   "kind": "label",
+   "text": "Labor:",
+   "x": 68.0,
+   "y": 319.6,
+   "w": 20.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "laboratory.contact.label",
+   "kind": "label",
+   "text": "Name / Tel.:",
+   "x": 110.7,
+   "y": 319.6,
+   "w": 39.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "laboratory.contact.line",
+   "kind": "line",
+   "format": "text",
+   "x": 153,
+   "y": 320.6,
+   "w": 297.6,
+   "size": 7.2
+  },
+  {
+   "id": "pdf:specimenCollectionDate.label",
+   "kind": "label",
+   "text": "Entnahmedatum:",
+   "x": 460.5,
+   "y": 319.6,
+   "w": 54.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:specimenCollectionDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 520.2,
+   "y": 320.6,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "course.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 327.6,
+   "w": 512.1
+  },
+  {
+   "id": "course.title",
+   "kind": "label",
+   "text": "Verlauf",
+   "x": 68.0,
+   "y": 337.4,
+   "w": 24.41,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "hospitalisation.label",
+   "kind": "label",
+   "text": "Hospitalisation:",
+   "x": 68.0,
+   "y": 350.4,
+   "w": 48.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationStatus#373066001.box",
+   "kind": "box",
+   "x": 122,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#373066001.label",
+   "kind": "label",
+   "text": "ja, Eintrittsdatum:",
+   "x": 134.0,
+   "y": 350.4,
+   "w": 55.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationAdmissionDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 196,
+   "y": 351.4,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "hospitalisationStatus#373067005.box",
+   "kind": "box",
+   "x": 254,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#373067005.label",
+   "kind": "label",
+   "text": "Nein",
+   "x": 266.0,
+   "y": 350.4,
+   "w": 14.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationStatus#261665006.box",
+   "kind": "box",
+   "x": 287,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 299.0,
+   "y": 350.4,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason.label",
+   "kind": "label",
+   "text": "Hospitalisationsgrund:",
+   "x": 343,
+   "y": 350.4,
+   "w": 70.84,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#reported-pathogen.box",
+   "kind": "box",
+   "x": 417,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#reported-pathogen.label",
+   "kind": "label",
+   "text": "Hepatitis C",
+   "x": 429.0,
+   "y": 350.4,
+   "w": 35.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#74964007.box",
+   "kind": "box",
+   "x": 500,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#74964007.label",
+   "kind": "label",
+   "text": "Andere",
+   "x": 512.0,
+   "y": 350.4,
+   "w": 23.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#261665006.box",
+   "kind": "box",
+   "x": 537,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#261665006.label",
+   "kind": "label",
+   "text": "unbek.",
+   "x": 549.0,
+   "y": 350.4,
+   "w": 21.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "death.label",
+   "kind": "label",
+   "text": "Zustand:",
+   "x": 68.0,
+   "y": 364.4,
+   "w": 28.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deceased#true.box",
+   "kind": "box",
+   "x": 122,
+   "y": 357.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deceased#true.label",
+   "kind": "label",
+   "text": "Tod, Datum:",
+   "x": 134.0,
+   "y": 364.4,
+   "w": 39.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 196,
+   "y": 365.4,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "deathCause.label",
+   "kind": "label",
+   "text": "Todesursache:",
+   "x": 343,
+   "y": 364.4,
+   "w": 47.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#reported-pathogen.box",
+   "kind": "box",
+   "x": 417,
+   "y": 357.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#reported-pathogen.label",
+   "kind": "label",
+   "text": "Hepatitis C",
+   "x": 429.0,
+   "y": 364.4,
+   "w": 35.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#74964007.box",
+   "kind": "box",
+   "x": 500,
+   "y": 357.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#74964007.label",
+   "kind": "label",
+   "text": "Andere",
+   "x": 512.0,
+   "y": 364.4,
+   "w": 23.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#261665006.box",
+   "kind": "box",
+   "x": 537,
+   "y": 357.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#261665006.label",
+   "kind": "label",
+   "text": "unbek.",
+   "x": 549.0,
+   "y": 364.4,
+   "w": 21.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposure.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 372.4,
+   "w": 512.1
+  },
+  {
+   "id": "exposure.title",
+   "kind": "label",
+   "text": "Angaben zur Exposition",
+   "x": 68.0,
+   "y": 382.2,
+   "w": 82.4,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "exposure.hint.label",
+   "kind": "label",
+   "text": "≤ 180 Tage vor Manifestationsbeginn (oder zum vermuteten Ansteckungszeitpunkt)",
+   "x": 158.4,
+   "y": 382.2,
+   "w": 265.29,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhere.label",
+   "kind": "label",
+   "text": "Wo:",
+   "x": 68.0,
+   "y": 399.2,
+   "w": 12.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry#CH.box",
+   "kind": "box",
+   "x": 143,
+   "y": 392.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureWhereCountry#CH.label",
+   "kind": "label",
+   "text": "CH/LI",
+   "x": 155.0,
+   "y": 399.2,
+   "w": 18.4,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:abroad.box",
+   "kind": "box",
+   "x": 185,
+   "y": 392.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:abroad.label",
+   "kind": "label",
+   "text": "Ausland, Land:",
+   "x": 197.0,
+   "y": 399.2,
+   "w": 48.04,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry.line",
+   "kind": "line",
+   "format": "text",
+   "x": 254.04,
+   "y": 400.2,
+   "w": 100,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation.label",
+   "kind": "label",
+   "text": "Genauer Ort:",
+   "x": 360,
+   "y": 399.2,
+   "w": 42.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWherePreciseLocation.line",
+   "kind": "line",
+   "format": "text",
+   "x": 406.02,
+   "y": 400.2,
+   "w": 113.98,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWhereCountry#261665006.box",
+   "kind": "box",
+   "x": 530,
+   "y": 392.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureWhereCountry#261665006.label",
+   "kind": "label",
+   "text": "Unbekannt",
+   "x": 542.0,
+   "y": 399.2,
+   "w": 34.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhen.label",
+   "kind": "label",
+   "text": "Wann:",
+   "x": 68.0,
+   "y": 416.2,
+   "w": 20.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhenDate.label",
+   "kind": "label",
+   "text": "Wann war der meistwahrscheinliche Zeitpunkt der Ansteckung?",
+   "x": 143,
+   "y": 416.2,
+   "w": 202.9,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhenDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 349.9,
+   "y": 417.2,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "physician.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 424.2,
+   "w": 512.1
+  },
+  {
+   "id": "physician.title",
+   "kind": "label",
+   "text": "Arzt/Ärztin",
+   "x": 68.0,
+   "y": 434.0,
+   "w": 36.4,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "physician.hint.label",
+   "kind": "label",
+   "text": "(Name, Adresse, Tel., E-Mail)",
+   "x": 123.5,
+   "y": 434.0,
+   "w": 94.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "treatingPhysician.area",
+   "kind": "area",
+   "x": 68.0,
+   "y": 438.0,
+   "w": 510.5,
+   "h": 70.0,
+   "section": "physician"
+  },
+  {
+   "id": "pdf:reportDate.label",
+   "kind": "label",
+   "text": "Datum:",
+   "x": 68.0,
+   "y": 522.0,
+   "w": 23.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:reportDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 98.5,
+   "y": 523.0,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "pdf:signature.label",
+   "kind": "label",
+   "text": "Unterschrift:",
+   "x": 162.9,
+   "y": 522.0,
+   "w": 38.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:signature.line",
+   "kind": "line",
+   "format": "text",
+   "x": 208.7,
+   "y": 523.0,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "canton.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 528.7,
+   "w": 512.1
+  },
+  {
+   "id": "canton.title",
+   "kind": "label",
+   "text": "Kantonsarzt/-ärztin",
+   "x": 68.0,
+   "y": 538.5,
+   "w": 65.2,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "pdf:cantonalPhysician.area",
+   "kind": "area",
+   "x": 68.0,
+   "y": 542.5,
+   "w": 510.5,
+   "h": 52.0,
+   "section": "canton"
+  },
+  {
+   "id": "pdf:measures.label",
+   "kind": "label",
+   "text": "Massnahmen:",
+   "x": 68.0,
+   "y": 608.5,
+   "w": 45.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measures#no.box",
+   "kind": "box",
+   "x": 123.9,
+   "y": 601.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:measures#no.label",
+   "kind": "label",
+   "text": "nein",
+   "x": 135.9,
+   "y": 608.5,
+   "w": 13.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measures#yes.box",
+   "kind": "box",
+   "x": 157.8,
+   "y": 601.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:measures#yes.label",
+   "kind": "label",
+   "text": "ja:",
+   "x": 169.8,
+   "y": 608.5,
+   "w": 7.6,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measuresText.line",
+   "kind": "line",
+   "format": "text",
+   "x": 185,
+   "y": 609.5,
+   "w": 152,
+   "size": 7.2
+  },
+  {
+   "id": "footnotes.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 612.3,
+   "w": 512.1
+  },
+  {
+   "id": "footnote-a.mark.label",
+   "kind": "label",
+   "text": "a",
+   "x": 68.0,
+   "y": 622.1,
+   "w": 2.78,
+   "size": 5,
+   "bold": false
+  },
+  {
+   "id": "footnote-a.label",
+   "kind": "label",
+   "text": "Aktuelle Formulare abrufbar unter https://www.bag.admin.ch/infreporting",
+   "x": 74.8,
+   "y": 622.1,
+   "w": 230.11,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "footer.version",
+   "kind": "label",
+   "text": "2027",
+   "x": 565.15,
+   "y": 836.0,
+   "w": 13.35,
+   "size": 6,
+   "bold": false,
+   "align": "right"
+  }
+ ],
+ "fields": {
+  "surname": {
+   "owner": "surname.line",
+   "type": "text",
+   "linkId": "surname",
+   "x": 94.2,
+   "y": 122.9,
+   "w": 177.6,
+   "h": 10
+  },
+  "givenname": {
+   "owner": "givenname.line",
+   "type": "text",
+   "linkId": "givenname",
+   "x": 317.8,
+   "y": 122.9,
+   "w": 148.1,
+   "h": 10
+  },
+  "dateOfBirth#day": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "day",
+   "x": 525.1,
+   "y": 122.9,
+   "w": 12.01,
+   "h": 10
+  },
+  "dateOfBirth#month": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "month",
+   "x": 539.11,
+   "y": 122.9,
+   "w": 12.01,
+   "h": 10
+  },
+  "dateOfBirth#year": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "year",
+   "x": 553.13,
+   "y": 122.9,
+   "w": 24.03,
+   "h": 10
+  },
+  "zipCode": {
+   "owner": "zipCity.line",
+   "type": "text",
+   "linkId": "zipCode",
+   "span": [
+    0.0,
+    0.2
+   ],
+   "x": 121.4,
+   "y": 137.9,
+   "w": 31.02,
+   "h": 10
+  },
+  "city": {
+   "owner": "zipCity.line",
+   "type": "text",
+   "linkId": "city",
+   "span": [
+    0.2,
+    0.8
+   ],
+   "x": 152.42,
+   "y": 137.9,
+   "w": 124.08,
+   "h": 10
+  },
+  "canton": {
+   "owner": "canton.line",
+   "type": "text",
+   "linkId": "canton",
+   "x": 308,
+   "y": 137.9,
+   "w": 61,
+   "h": 10
+  },
+  "country": {
+   "owner": "country.line",
+   "type": "text",
+   "linkId": "country",
+   "x": 480.0,
+   "y": 137.9,
+   "w": 97.5,
+   "h": 10
+  },
+  "phone": {
+   "owner": "phone.line",
+   "type": "text",
+   "linkId": "phone",
+   "x": 96.6,
+   "y": 152.9,
+   "w": 112.4,
+   "h": 10
+  },
+  "email": {
+   "owner": "email.line",
+   "type": "text",
+   "linkId": "email",
+   "x": 239.6,
+   "y": 152.9,
+   "w": 177.4,
+   "h": 10
+  },
+  "nationality": {
+   "owner": "nationality.line",
+   "type": "text",
+   "linkId": "nationality",
+   "x": 462.0,
+   "y": 152.9,
+   "w": 115.7,
+   "h": 10
+  },
+  "administrativeGender#male": {
+   "owner": "administrativeGender#male.box",
+   "type": "check",
+   "linkId": "administrativeGender",
+   "codes": [
+    "male"
+   ],
+   "x": 166.9,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "administrativeGender#female": {
+   "owner": "administrativeGender#female.box",
+   "type": "check",
+   "linkId": "administrativeGender",
+   "codes": [
+    "female"
+   ],
+   "x": 214.2,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "genderIdentity#373067005": {
+   "owner": "genderIdentity#373067005.box",
+   "type": "check",
+   "linkId": "genderIdentity",
+   "codes": [
+    "373067005"
+   ],
+   "x": 394.2,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "genderIdentity#1332083003": {
+   "owner": "genderIdentity#1332083003.box",
+   "type": "check",
+   "linkId": "genderIdentity",
+   "codes": [
+    "1332083003"
+   ],
+   "x": 427.2,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "genderIdentity#1332082008": {
+   "owner": "genderIdentity#1332082008.box",
+   "type": "check",
+   "linkId": "genderIdentity",
+   "codes": [
+    "1332082008"
+   ],
+   "x": 481.8,
+   "y": 170.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "blood-donation#373066001": {
+   "owner": "blood-donation#373066001.box",
+   "type": "check",
+   "linkId": "blood-donation",
+   "codes": [
+    "373066001"
+   ],
+   "x": 300,
+   "y": 203.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "blood-donation#373067005": {
+   "owner": "blood-donation#373067005.box",
+   "type": "check",
+   "linkId": "blood-donation",
+   "codes": [
+    "373067005"
+   ],
+   "x": 328.6,
+   "y": 203.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "blood-donation#261665006": {
+   "owner": "blood-donation#261665006.box",
+   "type": "check",
+   "linkId": "blood-donation",
+   "codes": [
+    "261665006"
+   ],
+   "x": 364.41,
+   "y": 203.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#18165001": {
+   "owner": "manifestation#18165001.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "18165001"
+   ],
+   "x": 157,
+   "y": 220.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#707724006": {
+   "owner": "manifestation#707724006.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "707724006"
+   ],
+   "x": 210,
+   "y": 220.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationPresent#373572006": {
+   "owner": "manifestationPresent#373572006.box",
+   "type": "check",
+   "linkId": "manifestationPresent",
+   "codes": [
+    "373572006"
+   ],
+   "x": 482,
+   "y": 220.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationPresent#261665006": {
+   "owner": "manifestationPresent#261665006.box",
+   "type": "check",
+   "linkId": "manifestationPresent",
+   "codes": [
+    "261665006"
+   ],
+   "x": 521,
+   "y": 220.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#409673008": {
+   "owner": "manifestation#409673008.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "409673008"
+   ],
+   "x": 210,
+   "y": 234.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#166669000": {
+   "owner": "manifestation#166669000.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "166669000"
+   ],
+   "x": 210,
+   "y": 248.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationBeginDate#day": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "day",
+   "x": 177.0,
+   "y": 263.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "manifestationBeginDate#month": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "month",
+   "x": 191.01,
+   "y": 263.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "manifestationBeginDate#year": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "year",
+   "x": 205.03,
+   "y": 263.1,
+   "w": 24.03,
+   "h": 10
+  },
+  "manifestationBeginUnknown#261665006": {
+   "owner": "manifestationBeginUnknown#261665006.box",
+   "type": "check",
+   "linkId": "manifestationBeginUnknown",
+   "codes": [
+    "261665006"
+   ],
+   "x": 242.5,
+   "y": 265.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hepatitisc-course-of-disease#235866006": {
+   "owner": "hepatitisc-course-of-disease#235866006.box",
+   "type": "check",
+   "linkId": "hepatitisc-course-of-disease",
+   "codes": [
+    "235866006"
+   ],
+   "x": 157,
+   "y": 282.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hepatitisc-course-of-disease#76783007": {
+   "owner": "hepatitisc-course-of-disease#76783007.box",
+   "type": "check",
+   "linkId": "hepatitisc-course-of-disease",
+   "codes": [
+    "76783007"
+   ],
+   "x": 250,
+   "y": 282.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hepatitisc-course-of-disease#109841003": {
+   "owner": "hepatitisc-course-of-disease#109841003.box",
+   "type": "check",
+   "linkId": "hepatitisc-course-of-disease",
+   "codes": [
+    "109841003"
+   ],
+   "x": 370,
+   "y": 282.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hepatitisc-course-of-disease#363800008": {
+   "owner": "hepatitisc-course-of-disease#363800008.box",
+   "type": "check",
+   "linkId": "hepatitisc-course-of-disease",
+   "codes": [
+    "363800008"
+   ],
+   "x": 460,
+   "y": 282.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hepatitisc-course-of-disease#831000119103": {
+   "owner": "hepatitisc-course-of-disease#831000119103.box",
+   "type": "check",
+   "linkId": "hepatitisc-course-of-disease",
+   "codes": [
+    "831000119103"
+   ],
+   "x": 157,
+   "y": 296.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "labName": {
+   "owner": "laboratory.contact.line",
+   "type": "text",
+   "linkId": "labName",
+   "span": [
+    0.0,
+    0.65
+   ],
+   "x": 153.0,
+   "y": 311.1,
+   "w": 193.44,
+   "h": 10
+  },
+  "labPhone": {
+   "owner": "laboratory.contact.line",
+   "type": "text",
+   "linkId": "labPhone",
+   "span": [
+    0.65,
+    0.35
+   ],
+   "x": 346.44,
+   "y": 311.1,
+   "w": 104.16,
+   "h": 10
+  },
+  "pdf:specimenCollectionDate#day": {
+   "owner": "pdf:specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "pdf:specimenCollectionDate",
+   "part": "day",
+   "x": 520.2,
+   "y": 311.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:specimenCollectionDate#month": {
+   "owner": "pdf:specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "pdf:specimenCollectionDate",
+   "part": "month",
+   "x": 534.21,
+   "y": 311.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:specimenCollectionDate#year": {
+   "owner": "pdf:specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "pdf:specimenCollectionDate",
+   "part": "year",
+   "x": 548.23,
+   "y": 311.1,
+   "w": 24.03,
+   "h": 10
+  },
+  "hospitalisationStatus#373066001": {
+   "owner": "hospitalisationStatus#373066001.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "373066001"
+   ],
+   "x": 122,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationAdmissionDate#day": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "day",
+   "x": 196.0,
+   "y": 341.9,
+   "w": 12.01,
+   "h": 10
+  },
+  "hospitalisationAdmissionDate#month": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "month",
+   "x": 210.01,
+   "y": 341.9,
+   "w": 12.01,
+   "h": 10
+  },
+  "hospitalisationAdmissionDate#year": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "year",
+   "x": 224.03,
+   "y": 341.9,
+   "w": 24.03,
+   "h": 10
+  },
+  "hospitalisationStatus#373067005": {
+   "owner": "hospitalisationStatus#373067005.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "373067005"
+   ],
+   "x": 254,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationStatus#261665006": {
+   "owner": "hospitalisationStatus#261665006.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "261665006"
+   ],
+   "x": 287,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#reported-pathogen": {
+   "owner": "hospitalisationReason#reported-pathogen.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "reported-pathogen"
+   ],
+   "x": 417,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#74964007": {
+   "owner": "hospitalisationReason#74964007.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "74964007"
+   ],
+   "x": 500,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#261665006": {
+   "owner": "hospitalisationReason#261665006.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "261665006"
+   ],
+   "x": 537,
+   "y": 343.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deceased#true": {
+   "owner": "deceased#true.box",
+   "type": "check",
+   "linkId": "deceased",
+   "codes": [
+    "true"
+   ],
+   "x": 122,
+   "y": 357.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathDate#day": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "day",
+   "x": 196.0,
+   "y": 355.9,
+   "w": 12.01,
+   "h": 10
+  },
+  "deathDate#month": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "month",
+   "x": 210.01,
+   "y": 355.9,
+   "w": 12.01,
+   "h": 10
+  },
+  "deathDate#year": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "year",
+   "x": 224.03,
+   "y": 355.9,
+   "w": 24.03,
+   "h": 10
+  },
+  "deathCause#reported-pathogen": {
+   "owner": "deathCause#reported-pathogen.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "reported-pathogen"
+   ],
+   "x": 417,
+   "y": 357.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathCause#74964007": {
+   "owner": "deathCause#74964007.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "74964007"
+   ],
+   "x": 500,
+   "y": 357.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathCause#261665006": {
+   "owner": "deathCause#261665006.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "261665006"
+   ],
+   "x": 537,
+   "y": 357.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureWhereCountry#CH": {
+   "owner": "exposureWhereCountry#CH.box",
+   "type": "check",
+   "linkId": "exposureWhereCountry",
+   "codes": [
+    "CH",
+    "LI"
+   ],
+   "x": 143,
+   "y": 392.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:abroad": {
+   "owner": "pdf:abroad.box",
+   "type": "check",
+   "linkId": "pdf:abroad",
+   "codes": [
+    ""
+   ],
+   "when-line": "exposureWhereCountry",
+   "x": 185,
+   "y": 392.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureWhereCountry": {
+   "owner": "exposureWhereCountry.line",
+   "type": "text",
+   "linkId": "exposureWhereCountry",
+   "x": 254.04,
+   "y": 390.7,
+   "w": 100,
+   "h": 10
+  },
+  "exposureWherePreciseLocation": {
+   "owner": "exposureWherePreciseLocation.line",
+   "type": "text",
+   "linkId": "exposureWherePreciseLocation",
+   "x": 406.02,
+   "y": 390.7,
+   "w": 113.98,
+   "h": 10
+  },
+  "exposureWhereCountry#261665006": {
+   "owner": "exposureWhereCountry#261665006.box",
+   "type": "check",
+   "linkId": "exposureWhereCountry",
+   "codes": [
+    "261665006"
+   ],
+   "x": 530,
+   "y": 392.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureWhenDate#day": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "day",
+   "x": 349.9,
+   "y": 407.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenDate#month": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "month",
+   "x": 363.91,
+   "y": 407.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenDate#year": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "year",
+   "x": 377.92,
+   "y": 407.7,
+   "w": 24.03,
+   "h": 10
+  },
+  "treatingPhysician": {
+   "owner": "treatingPhysician.area",
+   "type": "area",
+   "linkId": "treatingPhysician",
+   "covers": [
+    "physicianGivenname",
+    "physicianSurname",
+    "physicianStreetLine",
+    "physicianZipCode",
+    "physicianCity",
+    "physicianPhone",
+    "physicianEmail",
+    "orgName",
+    "orgDepartment",
+    "orgStreetLine",
+    "orgZipCode",
+    "orgCity",
+    "orgPhone",
+    "orgEmail"
+   ],
+   "x": 68.0,
+   "y": 438.0,
+   "w": 510.5,
+   "h": 70.0
+  },
+  "pdf:reportDate#day": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "day",
+   "x": 98.5,
+   "y": 513.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:reportDate#month": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "month",
+   "x": 112.51,
+   "y": 513.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:reportDate#year": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "year",
+   "x": 126.53,
+   "y": 513.5,
+   "w": 24.03,
+   "h": 10
+  },
+  "pdf:cantonalPhysician": {
+   "owner": "pdf:cantonalPhysician.area",
+   "type": "area",
+   "linkId": "pdf:cantonalPhysician",
+   "x": 68.0,
+   "y": 542.5,
+   "w": 510.5,
+   "h": 52.0
+  },
+  "pdf:measures#no": {
+   "owner": "pdf:measures#no.box",
+   "type": "check",
+   "linkId": "pdf:measures",
+   "codes": [
+    "no"
+   ],
+   "x": 123.9,
+   "y": 601.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:measures#yes": {
+   "owner": "pdf:measures#yes.box",
+   "type": "check",
+   "linkId": "pdf:measures",
+   "codes": [
+    "yes"
+   ],
+   "x": 157.8,
+   "y": 601.9,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:measuresText": {
+   "owner": "pdf:measuresText.line",
+   "type": "text",
+   "linkId": "pdf:measuresText",
+   "x": 185,
+   "y": 600.0,
+   "w": 152,
+   "h": 10
+  }
+ },
+ "leftOut": {
+  "ahvn13OrIdn": "requirement of the FOPH: the AHV number is reported electronically only",
+  "streetLine": "the FOPH's forms ask for postal code and city only",
+  "labDepartment": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labStreetLine": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labZipCode": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labCity": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labEmail": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labBer": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labGln": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "physicianGln": "requirement of the FOPH: physician as free text; identifiers are for the electronic report",
+  "physicianReference": "hidden system item, no question",
+  "orgBer": "requirement of the FOPH: physician as free text; identifiers are for the electronic report",
+  "orgGln": "requirement of the FOPH: physician as free text; identifiers are for the electronic report"
+ },
+ "questions": {
+  "surname": {
+   "as": "field",
+   "note": ""
+  },
+  "givenname": {
+   "as": "field",
+   "note": ""
+  },
+  "dateOfBirth": {
+   "as": "field",
+   "note": ""
+  },
+  "nationality": {
+   "as": "field",
+   "note": ""
+  },
+  "zipCode": {
+   "as": "field",
+   "note": ""
+  },
+  "city": {
+   "as": "field",
+   "note": ""
+  },
+  "country": {
+   "as": "field",
+   "note": ""
+  },
+  "canton": {
+   "as": "field",
+   "note": ""
+  },
+  "administrativeGender": {
+   "as": "field",
+   "note": ""
+  },
+  "phone": {
+   "as": "field",
+   "note": ""
+  },
+  "email": {
+   "as": "field",
+   "note": ""
+  },
+  "genderIdentity": {
+   "as": "field",
+   "note": ""
+  },
+  "blood-donation": {
+   "as": "field",
+   "note": ""
+  },
+  "manifestationPresent": {
+   "as": "field",
+   "note": "no check box for 'Ja', it follows from manifestation or manifestationOther"
+  },
+  "manifestation": {
+   "as": "field",
+   "note": ""
+  },
+  "manifestationBeginDate": {
+   "as": "field",
+   "note": ""
+  },
+  "manifestationBeginUnknown": {
+   "as": "field",
+   "note": ""
+  },
+  "hepatitisc-course-of-disease": {
+   "as": "field",
+   "note": ""
+  },
+  "labName": {
+   "as": "field",
+   "note": ""
+  },
+  "labPhone": {
+   "as": "field",
+   "note": ""
+  },
+  "hospitalisationStatus": {
+   "as": "field",
+   "note": ""
+  },
+  "hospitalisationReason": {
+   "as": "field",
+   "note": ""
+  },
+  "hospitalisationAdmissionDate": {
+   "as": "field",
+   "note": ""
+  },
+  "deceased": {
+   "as": "field",
+   "note": ""
+  },
+  "deathDate": {
+   "as": "field",
+   "note": ""
+  },
+  "deathCause": {
+   "as": "field",
+   "note": ""
+  },
+  "exposureWhereCountry": {
+   "as": "less exact",
+   "note": "one check box for CH and LI"
+  },
+  "exposureWherePreciseLocation": {
+   "as": "field",
+   "note": ""
+  },
+  "exposureWhenDate": {
+   "as": "field",
+   "note": ""
+  },
+  "physicianGivenname": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianSurname": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianStreetLine": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianZipCode": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianCity": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianPhone": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianEmail": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgName": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgDepartment": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgStreetLine": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgZipCode": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgCity": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgPhone": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgEmail": {
+   "as": "free text",
+   "note": ""
+  }
+ },
+ "pdfOnly": {
+  "pdf:specimenCollectionDate": {
+   "text": {
+    "en": "Sampling date",
+    "de": "Entnahmedatum",
+    "fr": "Date du prélèvement",
+    "it": "Data del prelievo"
+   },
+   "note": "The questionnaires of other diseases ask it as `specimenCollectionDate`."
+  },
+  "pdf:abroad": {
+   "text": {
+    "en": "Place of exposure: abroad",
+    "de": "Expositionsort: Ausland",
+    "fr": "Lieu d'exposition: étranger",
+    "it": "Luogo dell'esposizione: estero"
+   },
+   "note": "Check box in front of the country, which the questionnaire asks as `exposureWhereCountry`."
+  },
+  "pdf:reportDate": {
+   "text": {
+    "en": "Date of the report",
+    "de": "Datum der Meldung",
+    "fr": "Date de la déclaration",
+    "it": "Data della dichiarazione"
+   },
+   "note": "Next to the signature. The electronic report has it as `QuestionnaireResponse.authored`."
+  },
+  "pdf:signature": {
+   "text": {
+    "en": "Signature of the physician",
+    "de": "Unterschrift Arzt/Ärztin",
+    "fr": "Signature du médecin",
+    "it": "Firma del medico"
+   },
+   "note": "A line to sign on, no form field."
+  },
+  "pdf:cantonalPhysician": {
+   "text": {
+    "en": "Cantonal physician",
+    "de": "Kantonsarzt/-ärztin",
+    "fr": "Médecin cantonal",
+    "it": "Medico cantonale"
+   },
+   "note": "Filled in by the cantonal physician."
+  },
+  "pdf:measures": {
+   "text": {
+    "en": "Measures: yes / no",
+    "de": "Massnahmen: ja / nein",
+    "fr": "Mesures: oui / non",
+    "it": "Misure: sì / no"
+   },
+   "note": "Filled in by the cantonal physician."
+  },
+  "pdf:measuresText": {
+   "text": {
+    "en": "Measures: which",
+    "de": "Massnahmen: welche",
+    "fr": "Mesures: lesquelles",
+    "it": "Misure: quali"
+   },
+   "note": "Filled in by the cantonal physician."
+  }
+ }
+}

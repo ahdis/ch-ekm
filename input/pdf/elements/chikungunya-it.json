@@ -1,0 +1,4581 @@
+{
+ "id": "chikungunya-it-d2c57efb88bb",
+ "form": "chikungunya",
+ "language": "it",
+ "questionnaire": "ChEkmQuestionnaireChikungunya",
+ "implied": [
+  {
+   "set": "manifestationPresent#373066001",
+   "when": [
+    "manifestation",
+    "manifestationOther"
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "header.logo",
+   "kind": "placeholder",
+   "x": 37,
+   "y": 28,
+   "w": 160,
+   "h": 38,
+   "text": "Segnaposto logo Confederazione"
+  },
+  {
+   "id": "header.department",
+   "kind": "label",
+   "text": "Dipartimento federale dell'interno DFI",
+   "x": 242.3,
+   "y": 35.7,
+   "w": 123.99,
+   "size": 7.5,
+   "bold": false
+  },
+  {
+   "id": "header.office",
+   "kind": "label",
+   "text": "Ufficio federale della sanità pubblica UFSP",
+   "x": 242.3,
+   "y": 48.7,
+   "w": 152.12,
+   "size": 7.5,
+   "bold": true
+  },
+  {
+   "id": "header.division",
+   "kind": "label",
+   "text": "Unità di direzione sanità pubblica",
+   "x": 242.3,
+   "y": 57.7,
+   "w": 110.07,
+   "size": 7.5,
+   "bold": false
+  },
+  {
+   "id": "header.office-use",
+   "kind": "frame",
+   "x": 453.3,
+   "y": 27.4,
+   "w": 124.7,
+   "h": 44.2,
+   "dashed": true
+  },
+  {
+   "id": "header.year",
+   "kind": "label",
+   "text": "2027",
+   "x": 443,
+   "y": 52,
+   "w": 20.02,
+   "size": 9,
+   "bold": false,
+   "colour": "#808080",
+   "rotated": true
+  },
+  {
+   "id": "header.leave-empty",
+   "kind": "label",
+   "text": "lasciare libero",
+   "x": 450.5,
+   "y": 62.02,
+   "w": 37.02,
+   "size": 6,
+   "bold": false,
+   "rotated": true
+  },
+  {
+   "id": "header.title",
+   "kind": "label",
+   "text": "Chikungunya",
+   "x": 66.6,
+   "y": 98.5,
+   "w": 126.67,
+   "size": 20,
+   "bold": true
+  },
+  {
+   "id": "header.subtitle",
+   "kind": "label",
+   "text": "Dichiarazione del referto clinico",
+   "x": 242.1,
+   "y": 98.5,
+   "w": 138.96,
+   "size": 10,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-1",
+   "kind": "label",
+   "text": "Si prega di rispedire completato",
+   "x": 453.3,
+   "y": 84.0,
+   "w": 112.5,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-2",
+   "kind": "label",
+   "text": "al medico cantonale",
+   "x": 453.3,
+   "y": 93.7,
+   "w": 71.16,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline-3",
+   "kind": "label",
+   "text": "(non direttamente all'UFSP).",
+   "x": 453.3,
+   "y": 103.4,
+   "w": 100.68,
+   "size": 8,
+   "bold": false
+  },
+  {
+   "id": "header.deadline.note",
+   "kind": "label",
+   "text": "a",
+   "x": 554.48,
+   "y": 100.0,
+   "w": 3.06,
+   "size": 5.5,
+   "bold": false
+  },
+  {
+   "id": "person.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 110.0,
+   "w": 512.1
+  },
+  {
+   "id": "person.title",
+   "kind": "label",
+   "text": "Dati relativi alla persona interessata",
+   "x": 68.0,
+   "y": 119.8,
+   "w": 122.86,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "surname.label",
+   "kind": "label",
+   "text": "Cognome:",
+   "x": 68.0,
+   "y": 132.8,
+   "w": 33.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "surname.line",
+   "kind": "line",
+   "format": "text",
+   "x": 104.22,
+   "y": 133.8,
+   "w": 167.58,
+   "size": 7.2
+  },
+  {
+   "id": "givenname.label",
+   "kind": "label",
+   "text": "Nome:",
+   "x": 281.5,
+   "y": 132.8,
+   "w": 21.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "givenname.line",
+   "kind": "line",
+   "format": "text",
+   "x": 317.8,
+   "y": 133.8,
+   "w": 148.1,
+   "size": 7.2
+  },
+  {
+   "id": "dateOfBirth.label",
+   "kind": "label",
+   "text": "Data di nascita:",
+   "x": 473.5,
+   "y": 132.8,
+   "w": 49.63,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "dateOfBirth.line",
+   "kind": "line",
+   "format": "date",
+   "x": 526.13,
+   "y": 133.8,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "zipCity.label",
+   "kind": "label",
+   "text": "NPA / Luogo di residenza:",
+   "x": 68.0,
+   "y": 147.8,
+   "w": 83.65,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "zipCity.line",
+   "kind": "line",
+   "format": "text",
+   "x": 154.65,
+   "y": 148.8,
+   "w": 121.85,
+   "size": 7.2
+  },
+  {
+   "id": "canton.label",
+   "kind": "label",
+   "text": "Cantone:",
+   "x": 281,
+   "y": 147.8,
+   "w": 29.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "canton.line",
+   "kind": "line",
+   "format": "text",
+   "x": 313.22,
+   "y": 148.8,
+   "w": 55.78,
+   "size": 7.2
+  },
+  {
+   "id": "country.label",
+   "kind": "label",
+   "text": "Paese di residenza, se non CH:",
+   "x": 374.5,
+   "y": 147.8,
+   "w": 101.26,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "country.line",
+   "kind": "line",
+   "format": "text",
+   "x": 480,
+   "y": 148.8,
+   "w": 97.5,
+   "size": 7.2
+  },
+  {
+   "id": "phone.label",
+   "kind": "label",
+   "text": "Telefono:",
+   "x": 68.0,
+   "y": 162.8,
+   "w": 30.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "phone.line",
+   "kind": "line",
+   "format": "text",
+   "x": 101.02,
+   "y": 163.8,
+   "w": 107.98,
+   "size": 7.2
+  },
+  {
+   "id": "email.label",
+   "kind": "label",
+   "text": "E-mail:",
+   "x": 213.1,
+   "y": 162.8,
+   "w": 22.4,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "email.line",
+   "kind": "line",
+   "format": "text",
+   "x": 239.6,
+   "y": 163.8,
+   "w": 177.4,
+   "size": 7.2
+  },
+  {
+   "id": "nationality.label",
+   "kind": "label",
+   "text": "Nazionalità:",
+   "x": 421.1,
+   "y": 162.8,
+   "w": 37.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "nationality.line",
+   "kind": "line",
+   "format": "text",
+   "x": 462,
+   "y": 163.8,
+   "w": 115.7,
+   "size": 7.2
+  },
+  {
+   "id": "administrativeGender.label",
+   "kind": "label",
+   "text": "Sesso amministrativo:",
+   "x": 68.0,
+   "y": 178.2,
+   "w": 70.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "administrativeGender#male.box",
+   "kind": "box",
+   "x": 166.9,
+   "y": 171.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "administrativeGender#male.label",
+   "kind": "label",
+   "text": "sesso maschile",
+   "x": 178.9,
+   "y": 178.2,
+   "w": 49.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "administrativeGender#female.box",
+   "kind": "box",
+   "x": 233.12,
+   "y": 171.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "administrativeGender#female.label",
+   "kind": "label",
+   "text": "sesso femminile",
+   "x": 245.12,
+   "y": 178.2,
+   "w": 51.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation-group.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 183.2,
+   "w": 512.1
+  },
+  {
+   "id": "manifestation-group.title",
+   "kind": "label",
+   "text": "Diagnosi e manifestazione",
+   "x": 68.0,
+   "y": 193.0,
+   "w": 90.42,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "manifestationPresent.label",
+   "kind": "label",
+   "text": "Manifestazioni presenti?",
+   "x": 68.0,
+   "y": 207.0,
+   "w": 77.64,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationPresent#373066001.box",
+   "kind": "box",
+   "x": 149.64,
+   "y": 200.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationPresent#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 161.64,
+   "y": 207.0,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationPresent#373572006.box",
+   "kind": "box",
+   "x": 177.45,
+   "y": 200.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationPresent#373572006.label",
+   "kind": "label",
+   "text": "Nessuna",
+   "x": 189.45,
+   "y": 207.0,
+   "w": 28.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationPresent#261665006.box",
+   "kind": "box",
+   "x": 226.86,
+   "y": 200.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationPresent#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 238.86,
+   "y": 207.0,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation.label",
+   "kind": "label",
+   "text": "Manifestazioni:",
+   "x": 68.0,
+   "y": 221.0,
+   "w": 48.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#386661006.box",
+   "kind": "box",
+   "x": 120.02,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#386661006.label",
+   "kind": "label",
+   "text": "Febbre",
+   "x": 132.02,
+   "y": 221.0,
+   "w": 22.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#35678005.box",
+   "kind": "box",
+   "x": 163.84,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#35678005.label",
+   "kind": "label",
+   "text": "Dolori articolari (poliartrite)",
+   "x": 175.84,
+   "y": 221.0,
+   "w": 84.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#68962001.box",
+   "kind": "box",
+   "x": 269.26,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#68962001.label",
+   "kind": "label",
+   "text": "Mialgia",
+   "x": 281.26,
+   "y": 221.0,
+   "w": 22.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#271807003.box",
+   "kind": "box",
+   "x": 313.07,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#271807003.label",
+   "kind": "label",
+   "text": "Eruzione cutanea",
+   "x": 325.07,
+   "y": 221.0,
+   "w": 56.04,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#131148009.box",
+   "kind": "box",
+   "x": 390.11,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#131148009.label",
+   "kind": "label",
+   "text": "Segni emorragici",
+   "x": 402.11,
+   "y": 221.0,
+   "w": 54.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#25064002.box",
+   "kind": "box",
+   "x": 465.13,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#25064002.label",
+   "kind": "label",
+   "text": "Cefalea",
+   "x": 477.13,
+   "y": 221.0,
+   "w": 24.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestation#74964007.box",
+   "kind": "box",
+   "x": 510.95,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestation#74964007.label",
+   "kind": "label",
+   "text": "Altro",
+   "x": 522.95,
+   "y": 221.0,
+   "w": 14.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationOther.label",
+   "kind": "label",
+   "text": "Altre manifestazioni:",
+   "x": 68.0,
+   "y": 235.0,
+   "w": 64.83,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationOther.line",
+   "kind": "line",
+   "format": "text",
+   "x": 136.83,
+   "y": 236.0,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "manifestationBeginDate.label",
+   "kind": "label",
+   "text": "Inizio delle manifestazioni:",
+   "x": 68.0,
+   "y": 249.0,
+   "w": 84.04,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "manifestationBeginDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 156.04,
+   "y": 250.0,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "manifestationBeginUnknown#261665006.box",
+   "kind": "box",
+   "x": 220.1,
+   "y": 242.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "manifestationBeginUnknown#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 232.1,
+   "y": 249.0,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "laboratory.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 254.0,
+   "w": 512.1
+  },
+  {
+   "id": "laboratory.title",
+   "kind": "label",
+   "text": "Laboratorio",
+   "x": 68.0,
+   "y": 263.8,
+   "w": 40.0,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "laboratory.contact.label",
+   "kind": "label",
+   "text": "Nome / Tel.:",
+   "x": 68.0,
+   "y": 277.8,
+   "w": 39.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "laboratory.contact.line",
+   "kind": "line",
+   "format": "text",
+   "x": 110.21,
+   "y": 278.8,
+   "w": 319.79,
+   "size": 7.2
+  },
+  {
+   "id": "specimenCollectionDate.label",
+   "kind": "label",
+   "text": "Data del prelievo:",
+   "x": 460.5,
+   "y": 277.8,
+   "w": 56.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "specimenCollectionDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 520.2,
+   "y": 278.8,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "seroconversion.label",
+   "kind": "label",
+   "text": "Sieroconversione documentata:",
+   "x": 68.0,
+   "y": 291.8,
+   "w": 101.26,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "seroconversion#373066001.box",
+   "kind": "box",
+   "x": 190,
+   "y": 285.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "seroconversion#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 202.0,
+   "y": 291.8,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "seroconversion#373067005.box",
+   "kind": "box",
+   "x": 217.8,
+   "y": 285.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "seroconversion#373067005.label",
+   "kind": "label",
+   "text": "No",
+   "x": 229.8,
+   "y": 291.8,
+   "w": 9.2,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "course.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 296.8,
+   "w": 512.1
+  },
+  {
+   "id": "course.title",
+   "kind": "label",
+   "text": "Decorso",
+   "x": 68.0,
+   "y": 306.6,
+   "w": 28.81,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "hospitalisation.label",
+   "kind": "label",
+   "text": "Ospedalizzazione:",
+   "x": 68.0,
+   "y": 319.6,
+   "w": 55.57,
+   "size": 6.8,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationStatus#373066001.box",
+   "kind": "box",
+   "x": 128.72,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#373066001.label",
+   "kind": "label",
+   "text": "sì, data del ricovero:",
+   "x": 140.72,
+   "y": 319.6,
+   "w": 61.23,
+   "size": 6.8,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationAdmissionDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 206.95,
+   "y": 320.6,
+   "w": 49.16,
+   "size": 6.8
+  },
+  {
+   "id": "hospitalisationStatus#373067005.box",
+   "kind": "box",
+   "x": 261.11,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#373067005.label",
+   "kind": "label",
+   "text": "No",
+   "x": 273.11,
+   "y": 319.6,
+   "w": 8.69,
+   "size": 6.8,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationStatus#261665006.box",
+   "kind": "box",
+   "x": 286.8,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationStatus#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 298.8,
+   "y": 319.6,
+   "w": 41.58,
+   "size": 6.8,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason.label",
+   "kind": "label",
+   "text": "Motivo dell'ospedalizzazione:",
+   "x": 345.38,
+   "y": 319.6,
+   "w": 87.86,
+   "size": 6.8,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#reported-pathogen.box",
+   "kind": "box",
+   "x": 438.24,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#reported-pathogen.label",
+   "kind": "label",
+   "text": "Chikungunya",
+   "x": 450.24,
+   "y": 319.6,
+   "w": 39.69,
+   "size": 6.8,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#74964007.box",
+   "kind": "box",
+   "x": 494.94,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#74964007.label",
+   "kind": "label",
+   "text": "Altro",
+   "x": 506.94,
+   "y": 319.6,
+   "w": 13.98,
+   "size": 6.8,
+   "bold": false
+  },
+  {
+   "id": "hospitalisationReason#261665006.box",
+   "kind": "box",
+   "x": 525.92,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "hospitalisationReason#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 537.92,
+   "y": 319.6,
+   "w": 41.58,
+   "size": 6.8,
+   "bold": false
+  },
+  {
+   "id": "death.label",
+   "kind": "label",
+   "text": "Stato:",
+   "x": 68.0,
+   "y": 333.6,
+   "w": 18.81,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deceased#true.box",
+   "kind": "box",
+   "x": 129.83,
+   "y": 327.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deceased#true.label",
+   "kind": "label",
+   "text": "deceduto, data:",
+   "x": 141.83,
+   "y": 333.6,
+   "w": 49.64,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 211.67,
+   "y": 334.6,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "deathCause.label",
+   "kind": "label",
+   "text": "Causa del decesso:",
+   "x": 353.95,
+   "y": 333.6,
+   "w": 63.24,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#reported-pathogen.box",
+   "kind": "box",
+   "x": 432.64,
+   "y": 327.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#reported-pathogen.label",
+   "kind": "label",
+   "text": "Chikungunya",
+   "x": 444.64,
+   "y": 333.6,
+   "w": 42.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#74964007.box",
+   "kind": "box",
+   "x": 491.67,
+   "y": 327.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#74964007.label",
+   "kind": "label",
+   "text": "Altro",
+   "x": 503.67,
+   "y": 333.6,
+   "w": 14.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "deathCause#261665006.box",
+   "kind": "box",
+   "x": 523.47,
+   "y": 327.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "deathCause#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 535.47,
+   "y": 333.6,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllness.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 338.6,
+   "w": 512.1
+  },
+  {
+   "id": "previousIllness.title",
+   "kind": "label",
+   "text": "Malattie precedenti",
+   "x": 68.0,
+   "y": 348.4,
+   "w": 65.22,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "previousIllnessStatusDengue.label",
+   "kind": "label",
+   "text": "Dengue:",
+   "x": 68.0,
+   "y": 362.4,
+   "w": 27.22,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessStatusDengue#373066001.box",
+   "kind": "box",
+   "x": 99.22,
+   "y": 355.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "previousIllnessStatusDengue#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 111.22,
+   "y": 362.4,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearDengue.label",
+   "kind": "label",
+   "text": "Anno:",
+   "x": 131.02,
+   "y": 362.4,
+   "w": 18.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearDengue.line",
+   "kind": "line",
+   "format": "text",
+   "x": 153.84,
+   "y": 363.4,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "previousIllnessStatusJapaneseEncephalitis.label",
+   "kind": "label",
+   "text": "Encefalite giapponese:",
+   "x": 193.84,
+   "y": 362.4,
+   "w": 72.85,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessStatusJapaneseEncephalitis#373066001.box",
+   "kind": "box",
+   "x": 270.69,
+   "y": 355.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "previousIllnessStatusJapaneseEncephalitis#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 282.69,
+   "y": 362.4,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearJapaneseEncephalitis.label",
+   "kind": "label",
+   "text": "Anno:",
+   "x": 302.5,
+   "y": 362.4,
+   "w": 18.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearJapaneseEncephalitis.line",
+   "kind": "line",
+   "format": "text",
+   "x": 325.31,
+   "y": 363.4,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "previousIllnessStatusTickBorneEncephalitis.label",
+   "kind": "label",
+   "text": "Encefalite da zecche:",
+   "x": 365.31,
+   "y": 362.4,
+   "w": 68.44,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessStatusTickBorneEncephalitis#373066001.box",
+   "kind": "box",
+   "x": 437.75,
+   "y": 355.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "previousIllnessStatusTickBorneEncephalitis#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 449.75,
+   "y": 362.4,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearTickBorneEncephalitis.label",
+   "kind": "label",
+   "text": "Anno:",
+   "x": 469.56,
+   "y": 362.4,
+   "w": 18.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearTickBorneEncephalitis.line",
+   "kind": "line",
+   "format": "text",
+   "x": 492.37,
+   "y": 363.4,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "previousIllnessStatusWestNile.label",
+   "kind": "label",
+   "text": "Febbre del Nilo occidentale:",
+   "x": 68.0,
+   "y": 376.4,
+   "w": 89.25,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessStatusWestNile#373066001.box",
+   "kind": "box",
+   "x": 161.25,
+   "y": 369.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "previousIllnessStatusWestNile#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 173.25,
+   "y": 376.4,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearWestNile.label",
+   "kind": "label",
+   "text": "Anno:",
+   "x": 193.05,
+   "y": 376.4,
+   "w": 18.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearWestNile.line",
+   "kind": "line",
+   "format": "text",
+   "x": 215.87,
+   "y": 377.4,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "previousIllnessStatusHepatitisC.label",
+   "kind": "label",
+   "text": "Epatite C:",
+   "x": 255.87,
+   "y": 376.4,
+   "w": 31.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessStatusHepatitisC#373066001.box",
+   "kind": "box",
+   "x": 291.49,
+   "y": 369.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "previousIllnessStatusHepatitisC#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 303.49,
+   "y": 376.4,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearHepatitisC.label",
+   "kind": "label",
+   "text": "Anno:",
+   "x": 323.29,
+   "y": 376.4,
+   "w": 18.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearHepatitisC.line",
+   "kind": "line",
+   "format": "text",
+   "x": 346.1,
+   "y": 377.4,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "previousIllnessStatusZika.label",
+   "kind": "label",
+   "text": "Infezione da virus Zika:",
+   "x": 386.1,
+   "y": 376.4,
+   "w": 74.04,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessStatusZika#373066001.box",
+   "kind": "box",
+   "x": 464.14,
+   "y": 369.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "previousIllnessStatusZika#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 476.14,
+   "y": 376.4,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearZika.label",
+   "kind": "label",
+   "text": "Anno:",
+   "x": 495.94,
+   "y": 376.4,
+   "w": 18.82,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "previousIllnessYearZika.line",
+   "kind": "line",
+   "format": "text",
+   "x": 518.76,
+   "y": 377.4,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "immunization.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 381.4,
+   "w": 512.1
+  },
+  {
+   "id": "immunization.title",
+   "kind": "label",
+   "text": "Stato vaccinale",
+   "x": 68.0,
+   "y": 391.2,
+   "w": 52.43,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "immunizationChikungunya.label",
+   "kind": "label",
+   "text": "Vaccinazione contro la chikungunya:",
+   "x": 68.0,
+   "y": 405.2,
+   "w": 116.87,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusChikungunya.label",
+   "kind": "label",
+   "text": "Vaccinato?",
+   "x": 192.87,
+   "y": 405.2,
+   "w": 35.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusChikungunya#373066001.box",
+   "kind": "box",
+   "x": 232.5,
+   "y": 398.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusChikungunya#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 244.5,
+   "y": 405.2,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusChikungunya#373067005.box",
+   "kind": "box",
+   "x": 260.3,
+   "y": 398.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusChikungunya#373067005.label",
+   "kind": "label",
+   "text": "No",
+   "x": 272.3,
+   "y": 405.2,
+   "w": 9.2,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusChikungunya#261665006.box",
+   "kind": "box",
+   "x": 290.5,
+   "y": 398.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusChikungunya#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 302.5,
+   "y": 405.2,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceChikungunya.label",
+   "kind": "label",
+   "text": "Fonte delle informazioni:",
+   "x": 68.0,
+   "y": 419.2,
+   "w": 78.44,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceChikungunya#record.box",
+   "kind": "box",
+   "x": 150.44,
+   "y": 412.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceChikungunya#record.label",
+   "kind": "label",
+   "text": "Libretto delle vaccinazioni",
+   "x": 162.44,
+   "y": 419.2,
+   "w": 82.45,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceChikungunya#recall.box",
+   "kind": "box",
+   "x": 253.89,
+   "y": 412.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceChikungunya#recall.label",
+   "kind": "label",
+   "text": "Anamnesi",
+   "x": 265.89,
+   "y": 419.2,
+   "w": 32.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesChikungunya.label",
+   "kind": "label",
+   "text": "Numero totale di dosi:",
+   "x": 310.91,
+   "y": 419.2,
+   "w": 70.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesChikungunya.line",
+   "kind": "line",
+   "format": "text",
+   "x": 384.94,
+   "y": 420.2,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationLastDoseChikungunya.label",
+   "kind": "label",
+   "text": "Data dell'ultima dose:",
+   "x": 424.94,
+   "y": 419.2,
+   "w": 68.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationLastDoseChikungunya.line",
+   "kind": "line",
+   "format": "date",
+   "x": 497.55,
+   "y": 420.2,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationVaccineChikungunya.label",
+   "kind": "label",
+   "text": "Vaccino — nome commerciale:",
+   "x": 68.0,
+   "y": 433.2,
+   "w": 99.64,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationVaccineChikungunya.line",
+   "kind": "line",
+   "format": "text",
+   "x": 171.64,
+   "y": 434.2,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationDengue.label",
+   "kind": "label",
+   "text": "Vaccinazione contro la dengue:",
+   "x": 68.0,
+   "y": 447.2,
+   "w": 100.47,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusDengue.label",
+   "kind": "label",
+   "text": "Vaccinato?",
+   "x": 176.47,
+   "y": 447.2,
+   "w": 35.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusDengue#373066001.box",
+   "kind": "box",
+   "x": 216.09,
+   "y": 440.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusDengue#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 228.09,
+   "y": 447.2,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusDengue#373067005.box",
+   "kind": "box",
+   "x": 243.9,
+   "y": 440.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusDengue#373067005.label",
+   "kind": "label",
+   "text": "No",
+   "x": 255.9,
+   "y": 447.2,
+   "w": 9.2,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusDengue#261665006.box",
+   "kind": "box",
+   "x": 274.1,
+   "y": 440.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusDengue#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 286.1,
+   "y": 447.2,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceDengue.label",
+   "kind": "label",
+   "text": "Fonte delle informazioni:",
+   "x": 68.0,
+   "y": 461.2,
+   "w": 78.44,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceDengue#record.box",
+   "kind": "box",
+   "x": 150.44,
+   "y": 454.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceDengue#record.label",
+   "kind": "label",
+   "text": "Libretto delle vaccinazioni",
+   "x": 162.44,
+   "y": 461.2,
+   "w": 82.45,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceDengue#recall.box",
+   "kind": "box",
+   "x": 253.89,
+   "y": 454.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceDengue#recall.label",
+   "kind": "label",
+   "text": "Anamnesi",
+   "x": 265.89,
+   "y": 461.2,
+   "w": 32.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesDengue.label",
+   "kind": "label",
+   "text": "Numero totale di dosi:",
+   "x": 310.91,
+   "y": 461.2,
+   "w": 70.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesDengue.line",
+   "kind": "line",
+   "format": "text",
+   "x": 384.94,
+   "y": 462.2,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationLastDoseDengue.label",
+   "kind": "label",
+   "text": "Data dell'ultima dose:",
+   "x": 424.94,
+   "y": 461.2,
+   "w": 68.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationLastDoseDengue.line",
+   "kind": "line",
+   "format": "date",
+   "x": 497.55,
+   "y": 462.2,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationVaccineDengue.label",
+   "kind": "label",
+   "text": "Vaccino — nome commerciale:",
+   "x": 68.0,
+   "y": 475.2,
+   "w": 99.64,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationVaccineDengue.line",
+   "kind": "line",
+   "format": "text",
+   "x": 171.64,
+   "y": 476.2,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationTickBorneEncephalitis.label",
+   "kind": "label",
+   "text": "Vaccinazione contro l'encefalite da zecche:",
+   "x": 68.0,
+   "y": 489.2,
+   "w": 137.46,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusTickBorneEncephalitis.label",
+   "kind": "label",
+   "text": "Vaccinato?",
+   "x": 68.0,
+   "y": 503.2,
+   "w": 35.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusTickBorneEncephalitis#373066001.box",
+   "kind": "box",
+   "x": 107.62,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusTickBorneEncephalitis#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 119.62,
+   "y": 503.2,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusTickBorneEncephalitis#373067005.box",
+   "kind": "box",
+   "x": 135.43,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusTickBorneEncephalitis#373067005.label",
+   "kind": "label",
+   "text": "No",
+   "x": 147.43,
+   "y": 503.2,
+   "w": 9.2,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusTickBorneEncephalitis#261665006.box",
+   "kind": "box",
+   "x": 165.63,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusTickBorneEncephalitis#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 177.63,
+   "y": 503.2,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceTickBorneEncephalitis.label",
+   "kind": "label",
+   "text": "Fonte delle informazioni:",
+   "x": 234.66,
+   "y": 503.2,
+   "w": 78.44,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceTickBorneEncephalitis#record.box",
+   "kind": "box",
+   "x": 317.1,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceTickBorneEncephalitis#record.label",
+   "kind": "label",
+   "text": "Libretto delle vaccinazioni",
+   "x": 329.1,
+   "y": 503.2,
+   "w": 82.45,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceTickBorneEncephalitis#recall.box",
+   "kind": "box",
+   "x": 420.55,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceTickBorneEncephalitis#recall.label",
+   "kind": "label",
+   "text": "Anamnesi",
+   "x": 432.55,
+   "y": 503.2,
+   "w": 32.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesTickBorneEncephalitis.label",
+   "kind": "label",
+   "text": "Numero totale di dosi:",
+   "x": 68.0,
+   "y": 517.2,
+   "w": 70.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesTickBorneEncephalitis.line",
+   "kind": "line",
+   "format": "text",
+   "x": 142.03,
+   "y": 518.2,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationLastDoseTickBorneEncephalitis.label",
+   "kind": "label",
+   "text": "Data dell'ultima dose:",
+   "x": 182.03,
+   "y": 517.2,
+   "w": 68.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationLastDoseTickBorneEncephalitis.line",
+   "kind": "line",
+   "format": "date",
+   "x": 254.65,
+   "y": 518.2,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationVaccineTickBorneEncephalitis.label",
+   "kind": "label",
+   "text": "Vaccino — nome commerciale:",
+   "x": 318.7,
+   "y": 517.2,
+   "w": 99.64,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationVaccineTickBorneEncephalitis.line",
+   "kind": "line",
+   "format": "text",
+   "x": 422.33,
+   "y": 518.2,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationYellowFever.label",
+   "kind": "label",
+   "text": "Vaccinazione contro la febbre gialla:",
+   "x": 68.0,
+   "y": 531.2,
+   "w": 115.67,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusYellowFever.label",
+   "kind": "label",
+   "text": "Vaccinato?",
+   "x": 191.67,
+   "y": 531.2,
+   "w": 35.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusYellowFever#373066001.box",
+   "kind": "box",
+   "x": 231.29,
+   "y": 524.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusYellowFever#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 243.29,
+   "y": 531.2,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusYellowFever#373067005.box",
+   "kind": "box",
+   "x": 259.1,
+   "y": 524.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusYellowFever#373067005.label",
+   "kind": "label",
+   "text": "No",
+   "x": 271.1,
+   "y": 531.2,
+   "w": 9.2,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusYellowFever#261665006.box",
+   "kind": "box",
+   "x": 289.3,
+   "y": 524.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusYellowFever#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 301.3,
+   "y": 531.2,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceYellowFever.label",
+   "kind": "label",
+   "text": "Fonte delle informazioni:",
+   "x": 68.0,
+   "y": 545.2,
+   "w": 78.44,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceYellowFever#record.box",
+   "kind": "box",
+   "x": 150.44,
+   "y": 538.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceYellowFever#record.label",
+   "kind": "label",
+   "text": "Libretto delle vaccinazioni",
+   "x": 162.44,
+   "y": 545.2,
+   "w": 82.45,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceYellowFever#recall.box",
+   "kind": "box",
+   "x": 253.89,
+   "y": 538.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceYellowFever#recall.label",
+   "kind": "label",
+   "text": "Anamnesi",
+   "x": 265.89,
+   "y": 545.2,
+   "w": 32.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesYellowFever.label",
+   "kind": "label",
+   "text": "Numero totale di dosi:",
+   "x": 310.91,
+   "y": 545.2,
+   "w": 70.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesYellowFever.line",
+   "kind": "line",
+   "format": "text",
+   "x": 384.94,
+   "y": 546.2,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationLastDoseYellowFever.label",
+   "kind": "label",
+   "text": "Data dell'ultima dose:",
+   "x": 424.94,
+   "y": 545.2,
+   "w": 68.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationLastDoseYellowFever.line",
+   "kind": "line",
+   "format": "date",
+   "x": 497.55,
+   "y": 546.2,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationVaccineYellowFever.label",
+   "kind": "label",
+   "text": "Vaccino — nome commerciale:",
+   "x": 68.0,
+   "y": 559.2,
+   "w": 99.64,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationVaccineYellowFever.line",
+   "kind": "line",
+   "format": "text",
+   "x": 171.64,
+   "y": 560.2,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationJapaneseEncephalitis.label",
+   "kind": "label",
+   "text": "Vaccinazione contro l'encefalite giapponese:",
+   "x": 68.0,
+   "y": 573.2,
+   "w": 141.87,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusJapaneseEncephalitis.label",
+   "kind": "label",
+   "text": "Vaccinato?",
+   "x": 68.0,
+   "y": 587.2,
+   "w": 35.62,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusJapaneseEncephalitis#373066001.box",
+   "kind": "box",
+   "x": 107.62,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusJapaneseEncephalitis#373066001.label",
+   "kind": "label",
+   "text": "Sì",
+   "x": 119.62,
+   "y": 587.2,
+   "w": 6.8,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusJapaneseEncephalitis#373067005.box",
+   "kind": "box",
+   "x": 135.43,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusJapaneseEncephalitis#373067005.label",
+   "kind": "label",
+   "text": "No",
+   "x": 147.43,
+   "y": 587.2,
+   "w": 9.2,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationStatusJapaneseEncephalitis#261665006.box",
+   "kind": "box",
+   "x": 165.63,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationStatusJapaneseEncephalitis#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 177.63,
+   "y": 587.2,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceJapaneseEncephalitis.label",
+   "kind": "label",
+   "text": "Fonte delle informazioni:",
+   "x": 234.66,
+   "y": 587.2,
+   "w": 78.44,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceJapaneseEncephalitis#record.box",
+   "kind": "box",
+   "x": 317.1,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceJapaneseEncephalitis#record.label",
+   "kind": "label",
+   "text": "Libretto delle vaccinazioni",
+   "x": 329.1,
+   "y": 587.2,
+   "w": 82.45,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationSourceJapaneseEncephalitis#recall.box",
+   "kind": "box",
+   "x": 420.55,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "immunizationSourceJapaneseEncephalitis#recall.label",
+   "kind": "label",
+   "text": "Anamnesi",
+   "x": 432.55,
+   "y": 587.2,
+   "w": 32.02,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesJapaneseEncephalitis.label",
+   "kind": "label",
+   "text": "Numero totale di dosi:",
+   "x": 68.0,
+   "y": 601.2,
+   "w": 70.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationDosesJapaneseEncephalitis.line",
+   "kind": "line",
+   "format": "text",
+   "x": 142.03,
+   "y": 602.2,
+   "w": 28,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationLastDoseJapaneseEncephalitis.label",
+   "kind": "label",
+   "text": "Data dell'ultima dose:",
+   "x": 182.03,
+   "y": 601.2,
+   "w": 68.61,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationLastDoseJapaneseEncephalitis.line",
+   "kind": "line",
+   "format": "date",
+   "x": 254.65,
+   "y": 602.2,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "immunizationVaccineJapaneseEncephalitis.label",
+   "kind": "label",
+   "text": "Vaccino — nome commerciale:",
+   "x": 318.7,
+   "y": 601.2,
+   "w": 99.64,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "immunizationVaccineJapaneseEncephalitis.line",
+   "kind": "line",
+   "format": "text",
+   "x": 422.33,
+   "y": 602.2,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "exposure.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 606.2,
+   "w": 512.1
+  },
+  {
+   "id": "exposure.title",
+   "kind": "label",
+   "text": "Dati relativi all'esposizione",
+   "x": 68.0,
+   "y": 616.0,
+   "w": 91.74,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "exposureWhere.label",
+   "kind": "label",
+   "text": "Quali sono i luoghi di contagio più probabili nei 12 giorni precedenti l'inizio delle manifestazioni? Indicare per primo il luogo più probabile.",
+   "x": 68.0,
+   "y": 630.0,
+   "w": 434.44,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry.label",
+   "kind": "label",
+   "text": "Paese:",
+   "x": 68.0,
+   "y": 644.0,
+   "w": 22.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry.line",
+   "kind": "line",
+   "format": "text",
+   "x": 94.42,
+   "y": 645.0,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation.label",
+   "kind": "label",
+   "text": "Luogo preciso:",
+   "x": 226.42,
+   "y": 644.0,
+   "w": 47.23,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWherePreciseLocation.line",
+   "kind": "line",
+   "format": "text",
+   "x": 277.65,
+   "y": 645.0,
+   "w": 110,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation#261665006.box",
+   "kind": "box",
+   "x": 395.65,
+   "y": 637.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureWherePreciseLocation#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 407.65,
+   "y": 644.0,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry@2.label",
+   "kind": "label",
+   "text": "Paese:",
+   "x": 68.0,
+   "y": 658.0,
+   "w": 22.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry@2.line",
+   "kind": "line",
+   "format": "text",
+   "x": 94.42,
+   "y": 659.0,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation@2.label",
+   "kind": "label",
+   "text": "Luogo preciso:",
+   "x": 226.42,
+   "y": 658.0,
+   "w": 47.23,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWherePreciseLocation@2.line",
+   "kind": "line",
+   "format": "text",
+   "x": 277.65,
+   "y": 659.0,
+   "w": 110,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation@2#261665006.box",
+   "kind": "box",
+   "x": 395.65,
+   "y": 651.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureWherePreciseLocation@2#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 407.65,
+   "y": 658.0,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry@3.label",
+   "kind": "label",
+   "text": "Paese:",
+   "x": 68.0,
+   "y": 672.0,
+   "w": 22.42,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhereCountry@3.line",
+   "kind": "line",
+   "format": "text",
+   "x": 94.42,
+   "y": 673.0,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation@3.label",
+   "kind": "label",
+   "text": "Luogo preciso:",
+   "x": 226.42,
+   "y": 672.0,
+   "w": 47.23,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWherePreciseLocation@3.line",
+   "kind": "line",
+   "format": "text",
+   "x": 277.65,
+   "y": 673.0,
+   "w": 110,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWherePreciseLocation@3#261665006.box",
+   "kind": "box",
+   "x": 395.65,
+   "y": 665.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "exposureWherePreciseLocation@3#261665006.label",
+   "kind": "label",
+   "text": "sconosciuto/a",
+   "x": 407.65,
+   "y": 672.0,
+   "w": 44.03,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhen.label",
+   "kind": "label",
+   "text": "Quando (momento del contagio):",
+   "x": 68.0,
+   "y": 686.0,
+   "w": 105.26,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhenDate.label",
+   "kind": "label",
+   "text": "Quando è avvenuto il momento più probabile del contagio?",
+   "x": 181.26,
+   "y": 686.0,
+   "w": 188.13,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhenDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 373.39,
+   "y": 687.0,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWhenDepartureDate.label",
+   "kind": "label",
+   "text": "Data dell'ultima partenza per l'estero:",
+   "x": 68.0,
+   "y": 700.0,
+   "w": 118.41,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhenDepartureDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 190.41,
+   "y": 701.0,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "exposureWhenEntryDate.label",
+   "kind": "label",
+   "text": "Data di entrata in Svizzera o nel Liechtenstein:",
+   "x": 254.46,
+   "y": 700.0,
+   "w": 148.49,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "exposureWhenEntryDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 406.95,
+   "y": 701.0,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "physician.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 705.0,
+   "w": 512.1
+  },
+  {
+   "id": "physician.title",
+   "kind": "label",
+   "text": "Medico",
+   "x": 68.0,
+   "y": 714.8,
+   "w": 24.8,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "physician.hint.label",
+   "kind": "label",
+   "text": "(nome, indirizzo, tel., e-mail)",
+   "x": 123.5,
+   "y": 714.8,
+   "w": 90.43,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "treatingPhysician.area",
+   "kind": "area",
+   "x": 68.0,
+   "y": 718.8,
+   "w": 510.5,
+   "h": 33.55,
+   "section": "physician"
+  },
+  {
+   "id": "pdf:reportDate.label",
+   "kind": "label",
+   "text": "Data:",
+   "x": 68.0,
+   "y": 766.35,
+   "w": 17.21,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:reportDate.line",
+   "kind": "line",
+   "format": "date",
+   "x": 98.5,
+   "y": 767.35,
+   "w": 52.05,
+   "size": 7.2
+  },
+  {
+   "id": "pdf:signature.label",
+   "kind": "label",
+   "text": "Firma:",
+   "x": 162.9,
+   "y": 766.35,
+   "w": 20.4,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:signature.line",
+   "kind": "line",
+   "format": "text",
+   "x": 208.7,
+   "y": 767.35,
+   "w": 120,
+   "size": 7.2
+  },
+  {
+   "id": "canton.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 773.05,
+   "w": 512.1
+  },
+  {
+   "id": "canton.title",
+   "kind": "label",
+   "text": "Medico cantonale",
+   "x": 68.0,
+   "y": 782.85,
+   "w": 60.41,
+   "size": 7.2,
+   "bold": true
+  },
+  {
+   "id": "pdf:cantonalPhysician.area",
+   "kind": "area",
+   "x": 68.0,
+   "y": 786.85,
+   "w": 510.5,
+   "h": 15.55,
+   "section": "canton"
+  },
+  {
+   "id": "pdf:measures.label",
+   "kind": "label",
+   "text": "Misure:",
+   "x": 68.0,
+   "y": 816.4,
+   "w": 23.6,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measures#no.box",
+   "kind": "box",
+   "x": 123.9,
+   "y": 809.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:measures#no.label",
+   "kind": "label",
+   "text": "no",
+   "x": 135.9,
+   "y": 816.4,
+   "w": 8.01,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measures#yes.box",
+   "kind": "box",
+   "x": 157.8,
+   "y": 809.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  {
+   "id": "pdf:measures#yes.label",
+   "kind": "label",
+   "text": "sì:",
+   "x": 169.8,
+   "y": 816.4,
+   "w": 7.6,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "pdf:measuresText.line",
+   "kind": "line",
+   "format": "text",
+   "x": 185,
+   "y": 817.4,
+   "w": 152,
+   "size": 7.2
+  },
+  {
+   "id": "footnotes.rule",
+   "kind": "rule",
+   "x": 66.7,
+   "y": 820.2,
+   "w": 512.1
+  },
+  {
+   "id": "footnote-a.mark.label",
+   "kind": "label",
+   "text": "a",
+   "x": 68.0,
+   "y": 830.0,
+   "w": 2.78,
+   "size": 5,
+   "bold": false
+  },
+  {
+   "id": "footnote-a.label",
+   "kind": "label",
+   "text": "I formulari attuali possono essere scaricati da https://www.bag.admin.ch/infreporting",
+   "x": 74.8,
+   "y": 830.0,
+   "w": 266.93,
+   "size": 7.2,
+   "bold": false
+  },
+  {
+   "id": "footer.version",
+   "kind": "label",
+   "text": "2027",
+   "x": 565.15,
+   "y": 836.0,
+   "w": 13.35,
+   "size": 6,
+   "bold": false,
+   "align": "right"
+  }
+ ],
+ "fields": {
+  "surname": {
+   "owner": "surname.line",
+   "type": "text",
+   "linkId": "surname",
+   "x": 104.22,
+   "y": 124.3,
+   "w": 167.58,
+   "h": 10
+  },
+  "givenname": {
+   "owner": "givenname.line",
+   "type": "text",
+   "linkId": "givenname",
+   "x": 317.8,
+   "y": 124.3,
+   "w": 148.1,
+   "h": 10
+  },
+  "dateOfBirth#day": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "day",
+   "x": 526.13,
+   "y": 124.3,
+   "w": 12.01,
+   "h": 10
+  },
+  "dateOfBirth#month": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "month",
+   "x": 540.14,
+   "y": 124.3,
+   "w": 12.01,
+   "h": 10
+  },
+  "dateOfBirth#year": {
+   "owner": "dateOfBirth.line",
+   "type": "text",
+   "linkId": "dateOfBirth",
+   "part": "year",
+   "x": 554.15,
+   "y": 124.3,
+   "w": 24.03,
+   "h": 10
+  },
+  "zipCode": {
+   "owner": "zipCity.line",
+   "type": "text",
+   "linkId": "zipCode",
+   "span": [
+    0.0,
+    0.2
+   ],
+   "x": 154.65,
+   "y": 139.3,
+   "w": 24.37,
+   "h": 10
+  },
+  "city": {
+   "owner": "zipCity.line",
+   "type": "text",
+   "linkId": "city",
+   "span": [
+    0.2,
+    0.8
+   ],
+   "x": 179.02,
+   "y": 139.3,
+   "w": 97.48,
+   "h": 10
+  },
+  "canton": {
+   "owner": "canton.line",
+   "type": "text",
+   "linkId": "canton",
+   "x": 313.22,
+   "y": 139.3,
+   "w": 55.78,
+   "h": 10
+  },
+  "country": {
+   "owner": "country.line",
+   "type": "text",
+   "linkId": "country",
+   "x": 480.0,
+   "y": 139.3,
+   "w": 97.5,
+   "h": 10
+  },
+  "phone": {
+   "owner": "phone.line",
+   "type": "text",
+   "linkId": "phone",
+   "x": 101.02,
+   "y": 154.3,
+   "w": 107.98,
+   "h": 10
+  },
+  "email": {
+   "owner": "email.line",
+   "type": "text",
+   "linkId": "email",
+   "x": 239.6,
+   "y": 154.3,
+   "w": 177.4,
+   "h": 10
+  },
+  "nationality": {
+   "owner": "nationality.line",
+   "type": "text",
+   "linkId": "nationality",
+   "x": 462.0,
+   "y": 154.3,
+   "w": 115.7,
+   "h": 10
+  },
+  "administrativeGender#male": {
+   "owner": "administrativeGender#male.box",
+   "type": "check",
+   "linkId": "administrativeGender",
+   "codes": [
+    "male"
+   ],
+   "x": 166.9,
+   "y": 171.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "administrativeGender#female": {
+   "owner": "administrativeGender#female.box",
+   "type": "check",
+   "linkId": "administrativeGender",
+   "codes": [
+    "female"
+   ],
+   "x": 233.12,
+   "y": 171.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationPresent#373066001": {
+   "owner": "manifestationPresent#373066001.box",
+   "type": "check",
+   "linkId": "manifestationPresent",
+   "codes": [
+    "373066001"
+   ],
+   "x": 149.64,
+   "y": 200.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationPresent#373572006": {
+   "owner": "manifestationPresent#373572006.box",
+   "type": "check",
+   "linkId": "manifestationPresent",
+   "codes": [
+    "373572006"
+   ],
+   "x": 177.45,
+   "y": 200.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationPresent#261665006": {
+   "owner": "manifestationPresent#261665006.box",
+   "type": "check",
+   "linkId": "manifestationPresent",
+   "codes": [
+    "261665006"
+   ],
+   "x": 226.86,
+   "y": 200.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#386661006": {
+   "owner": "manifestation#386661006.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "386661006"
+   ],
+   "x": 120.02,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#35678005": {
+   "owner": "manifestation#35678005.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "35678005"
+   ],
+   "x": 163.84,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#68962001": {
+   "owner": "manifestation#68962001.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "68962001"
+   ],
+   "x": 269.26,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#271807003": {
+   "owner": "manifestation#271807003.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "271807003"
+   ],
+   "x": 313.07,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#131148009": {
+   "owner": "manifestation#131148009.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "131148009"
+   ],
+   "x": 390.11,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#25064002": {
+   "owner": "manifestation#25064002.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "25064002"
+   ],
+   "x": 465.13,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestation#74964007": {
+   "owner": "manifestation#74964007.box",
+   "type": "check",
+   "linkId": "manifestation",
+   "codes": [
+    "74964007"
+   ],
+   "x": 510.95,
+   "y": 214.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "manifestationOther": {
+   "owner": "manifestationOther.line",
+   "type": "text",
+   "linkId": "manifestationOther",
+   "x": 136.83,
+   "y": 226.5,
+   "w": 120,
+   "h": 10
+  },
+  "manifestationBeginDate#day": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "day",
+   "x": 156.04,
+   "y": 240.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "manifestationBeginDate#month": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "month",
+   "x": 170.06,
+   "y": 240.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "manifestationBeginDate#year": {
+   "owner": "manifestationBeginDate.line",
+   "type": "text",
+   "linkId": "manifestationBeginDate",
+   "part": "year",
+   "x": 184.07,
+   "y": 240.5,
+   "w": 24.03,
+   "h": 10
+  },
+  "manifestationBeginUnknown#261665006": {
+   "owner": "manifestationBeginUnknown#261665006.box",
+   "type": "check",
+   "linkId": "manifestationBeginUnknown",
+   "codes": [
+    "261665006"
+   ],
+   "x": 220.1,
+   "y": 242.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "labName": {
+   "owner": "laboratory.contact.line",
+   "type": "text",
+   "linkId": "labName",
+   "span": [
+    0.0,
+    0.65
+   ],
+   "x": 110.21,
+   "y": 269.3,
+   "w": 207.86,
+   "h": 10
+  },
+  "labPhone": {
+   "owner": "laboratory.contact.line",
+   "type": "text",
+   "linkId": "labPhone",
+   "span": [
+    0.65,
+    0.35
+   ],
+   "x": 318.07,
+   "y": 269.3,
+   "w": 111.93,
+   "h": 10
+  },
+  "specimenCollectionDate#day": {
+   "owner": "specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "specimenCollectionDate",
+   "part": "day",
+   "x": 520.2,
+   "y": 269.3,
+   "w": 12.01,
+   "h": 10
+  },
+  "specimenCollectionDate#month": {
+   "owner": "specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "specimenCollectionDate",
+   "part": "month",
+   "x": 534.21,
+   "y": 269.3,
+   "w": 12.01,
+   "h": 10
+  },
+  "specimenCollectionDate#year": {
+   "owner": "specimenCollectionDate.line",
+   "type": "text",
+   "linkId": "specimenCollectionDate",
+   "part": "year",
+   "x": 548.23,
+   "y": 269.3,
+   "w": 24.03,
+   "h": 10
+  },
+  "seroconversion#373066001": {
+   "owner": "seroconversion#373066001.box",
+   "type": "check",
+   "linkId": "seroconversion",
+   "codes": [
+    "373066001"
+   ],
+   "x": 190,
+   "y": 285.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "seroconversion#373067005": {
+   "owner": "seroconversion#373067005.box",
+   "type": "check",
+   "linkId": "seroconversion",
+   "codes": [
+    "373067005"
+   ],
+   "x": 217.8,
+   "y": 285.2,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationStatus#373066001": {
+   "owner": "hospitalisationStatus#373066001.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "373066001"
+   ],
+   "x": 128.72,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationAdmissionDate#day": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "day",
+   "x": 206.95,
+   "y": 311.1,
+   "w": 11.35,
+   "h": 10
+  },
+  "hospitalisationAdmissionDate#month": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "month",
+   "x": 220.18,
+   "y": 311.1,
+   "w": 11.35,
+   "h": 10
+  },
+  "hospitalisationAdmissionDate#year": {
+   "owner": "hospitalisationAdmissionDate.line",
+   "type": "text",
+   "linkId": "hospitalisationAdmissionDate",
+   "part": "year",
+   "x": 233.42,
+   "y": 311.1,
+   "w": 22.69,
+   "h": 10
+  },
+  "hospitalisationStatus#373067005": {
+   "owner": "hospitalisationStatus#373067005.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "373067005"
+   ],
+   "x": 261.11,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationStatus#261665006": {
+   "owner": "hospitalisationStatus#261665006.box",
+   "type": "check",
+   "linkId": "hospitalisationStatus",
+   "codes": [
+    "261665006"
+   ],
+   "x": 286.8,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#reported-pathogen": {
+   "owner": "hospitalisationReason#reported-pathogen.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "reported-pathogen"
+   ],
+   "x": 438.24,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#74964007": {
+   "owner": "hospitalisationReason#74964007.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "74964007"
+   ],
+   "x": 494.94,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "hospitalisationReason#261665006": {
+   "owner": "hospitalisationReason#261665006.box",
+   "type": "check",
+   "linkId": "hospitalisationReason",
+   "codes": [
+    "261665006"
+   ],
+   "x": 525.92,
+   "y": 313.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deceased#true": {
+   "owner": "deceased#true.box",
+   "type": "check",
+   "linkId": "deceased",
+   "codes": [
+    "true"
+   ],
+   "x": 129.83,
+   "y": 327.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathDate#day": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "day",
+   "x": 211.67,
+   "y": 325.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "deathDate#month": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "month",
+   "x": 225.68,
+   "y": 325.1,
+   "w": 12.01,
+   "h": 10
+  },
+  "deathDate#year": {
+   "owner": "deathDate.line",
+   "type": "text",
+   "linkId": "deathDate",
+   "part": "year",
+   "x": 239.7,
+   "y": 325.1,
+   "w": 24.03,
+   "h": 10
+  },
+  "deathCause#reported-pathogen": {
+   "owner": "deathCause#reported-pathogen.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "reported-pathogen"
+   ],
+   "x": 432.64,
+   "y": 327.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathCause#74964007": {
+   "owner": "deathCause#74964007.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "74964007"
+   ],
+   "x": 491.67,
+   "y": 327.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "deathCause#261665006": {
+   "owner": "deathCause#261665006.box",
+   "type": "check",
+   "linkId": "deathCause",
+   "codes": [
+    "261665006"
+   ],
+   "x": 523.47,
+   "y": 327.0,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "previousIllnessStatusDengue#373066001": {
+   "owner": "previousIllnessStatusDengue#373066001.box",
+   "type": "check",
+   "linkId": "previousIllnessStatusDengue",
+   "codes": [
+    "373066001"
+   ],
+   "x": 99.22,
+   "y": 355.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "previousIllnessYearDengue": {
+   "owner": "previousIllnessYearDengue.line",
+   "type": "text",
+   "linkId": "previousIllnessYearDengue",
+   "x": 153.84,
+   "y": 353.9,
+   "w": 28,
+   "h": 10
+  },
+  "previousIllnessStatusJapaneseEncephalitis#373066001": {
+   "owner": "previousIllnessStatusJapaneseEncephalitis#373066001.box",
+   "type": "check",
+   "linkId": "previousIllnessStatusJapaneseEncephalitis",
+   "codes": [
+    "373066001"
+   ],
+   "x": 270.69,
+   "y": 355.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "previousIllnessYearJapaneseEncephalitis": {
+   "owner": "previousIllnessYearJapaneseEncephalitis.line",
+   "type": "text",
+   "linkId": "previousIllnessYearJapaneseEncephalitis",
+   "x": 325.31,
+   "y": 353.9,
+   "w": 28,
+   "h": 10
+  },
+  "previousIllnessStatusTickBorneEncephalitis#373066001": {
+   "owner": "previousIllnessStatusTickBorneEncephalitis#373066001.box",
+   "type": "check",
+   "linkId": "previousIllnessStatusTickBorneEncephalitis",
+   "codes": [
+    "373066001"
+   ],
+   "x": 437.75,
+   "y": 355.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "previousIllnessYearTickBorneEncephalitis": {
+   "owner": "previousIllnessYearTickBorneEncephalitis.line",
+   "type": "text",
+   "linkId": "previousIllnessYearTickBorneEncephalitis",
+   "x": 492.37,
+   "y": 353.9,
+   "w": 28,
+   "h": 10
+  },
+  "previousIllnessStatusWestNile#373066001": {
+   "owner": "previousIllnessStatusWestNile#373066001.box",
+   "type": "check",
+   "linkId": "previousIllnessStatusWestNile",
+   "codes": [
+    "373066001"
+   ],
+   "x": 161.25,
+   "y": 369.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "previousIllnessYearWestNile": {
+   "owner": "previousIllnessYearWestNile.line",
+   "type": "text",
+   "linkId": "previousIllnessYearWestNile",
+   "x": 215.87,
+   "y": 367.9,
+   "w": 28,
+   "h": 10
+  },
+  "previousIllnessStatusHepatitisC#373066001": {
+   "owner": "previousIllnessStatusHepatitisC#373066001.box",
+   "type": "check",
+   "linkId": "previousIllnessStatusHepatitisC",
+   "codes": [
+    "373066001"
+   ],
+   "x": 291.49,
+   "y": 369.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "previousIllnessYearHepatitisC": {
+   "owner": "previousIllnessYearHepatitisC.line",
+   "type": "text",
+   "linkId": "previousIllnessYearHepatitisC",
+   "x": 346.1,
+   "y": 367.9,
+   "w": 28,
+   "h": 10
+  },
+  "previousIllnessStatusZika#373066001": {
+   "owner": "previousIllnessStatusZika#373066001.box",
+   "type": "check",
+   "linkId": "previousIllnessStatusZika",
+   "codes": [
+    "373066001"
+   ],
+   "x": 464.14,
+   "y": 369.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "previousIllnessYearZika": {
+   "owner": "previousIllnessYearZika.line",
+   "type": "text",
+   "linkId": "previousIllnessYearZika",
+   "x": 518.76,
+   "y": 367.9,
+   "w": 28,
+   "h": 10
+  },
+  "immunizationStatusChikungunya#373066001": {
+   "owner": "immunizationStatusChikungunya#373066001.box",
+   "type": "check",
+   "linkId": "immunizationStatusChikungunya",
+   "codes": [
+    "373066001"
+   ],
+   "x": 232.5,
+   "y": 398.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusChikungunya#373067005": {
+   "owner": "immunizationStatusChikungunya#373067005.box",
+   "type": "check",
+   "linkId": "immunizationStatusChikungunya",
+   "codes": [
+    "373067005"
+   ],
+   "x": 260.3,
+   "y": 398.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusChikungunya#261665006": {
+   "owner": "immunizationStatusChikungunya#261665006.box",
+   "type": "check",
+   "linkId": "immunizationStatusChikungunya",
+   "codes": [
+    "261665006"
+   ],
+   "x": 290.5,
+   "y": 398.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceChikungunya#record": {
+   "owner": "immunizationSourceChikungunya#record.box",
+   "type": "check",
+   "linkId": "immunizationSourceChikungunya",
+   "codes": [
+    "record"
+   ],
+   "x": 150.44,
+   "y": 412.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceChikungunya#recall": {
+   "owner": "immunizationSourceChikungunya#recall.box",
+   "type": "check",
+   "linkId": "immunizationSourceChikungunya",
+   "codes": [
+    "recall"
+   ],
+   "x": 253.89,
+   "y": 412.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationDosesChikungunya": {
+   "owner": "immunizationDosesChikungunya.line",
+   "type": "text",
+   "linkId": "immunizationDosesChikungunya",
+   "x": 384.94,
+   "y": 410.7,
+   "w": 28,
+   "h": 10
+  },
+  "immunizationLastDoseChikungunya#day": {
+   "owner": "immunizationLastDoseChikungunya.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseChikungunya",
+   "part": "day",
+   "x": 497.55,
+   "y": 410.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseChikungunya#month": {
+   "owner": "immunizationLastDoseChikungunya.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseChikungunya",
+   "part": "month",
+   "x": 511.56,
+   "y": 410.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseChikungunya#year": {
+   "owner": "immunizationLastDoseChikungunya.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseChikungunya",
+   "part": "year",
+   "x": 525.58,
+   "y": 410.7,
+   "w": 24.03,
+   "h": 10
+  },
+  "immunizationVaccineChikungunya": {
+   "owner": "immunizationVaccineChikungunya.line",
+   "type": "text",
+   "linkId": "immunizationVaccineChikungunya",
+   "x": 171.64,
+   "y": 424.7,
+   "w": 120,
+   "h": 10
+  },
+  "immunizationStatusDengue#373066001": {
+   "owner": "immunizationStatusDengue#373066001.box",
+   "type": "check",
+   "linkId": "immunizationStatusDengue",
+   "codes": [
+    "373066001"
+   ],
+   "x": 216.09,
+   "y": 440.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusDengue#373067005": {
+   "owner": "immunizationStatusDengue#373067005.box",
+   "type": "check",
+   "linkId": "immunizationStatusDengue",
+   "codes": [
+    "373067005"
+   ],
+   "x": 243.9,
+   "y": 440.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusDengue#261665006": {
+   "owner": "immunizationStatusDengue#261665006.box",
+   "type": "check",
+   "linkId": "immunizationStatusDengue",
+   "codes": [
+    "261665006"
+   ],
+   "x": 274.1,
+   "y": 440.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceDengue#record": {
+   "owner": "immunizationSourceDengue#record.box",
+   "type": "check",
+   "linkId": "immunizationSourceDengue",
+   "codes": [
+    "record"
+   ],
+   "x": 150.44,
+   "y": 454.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceDengue#recall": {
+   "owner": "immunizationSourceDengue#recall.box",
+   "type": "check",
+   "linkId": "immunizationSourceDengue",
+   "codes": [
+    "recall"
+   ],
+   "x": 253.89,
+   "y": 454.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationDosesDengue": {
+   "owner": "immunizationDosesDengue.line",
+   "type": "text",
+   "linkId": "immunizationDosesDengue",
+   "x": 384.94,
+   "y": 452.7,
+   "w": 28,
+   "h": 10
+  },
+  "immunizationLastDoseDengue#day": {
+   "owner": "immunizationLastDoseDengue.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseDengue",
+   "part": "day",
+   "x": 497.55,
+   "y": 452.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseDengue#month": {
+   "owner": "immunizationLastDoseDengue.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseDengue",
+   "part": "month",
+   "x": 511.56,
+   "y": 452.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseDengue#year": {
+   "owner": "immunizationLastDoseDengue.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseDengue",
+   "part": "year",
+   "x": 525.58,
+   "y": 452.7,
+   "w": 24.03,
+   "h": 10
+  },
+  "immunizationVaccineDengue": {
+   "owner": "immunizationVaccineDengue.line",
+   "type": "text",
+   "linkId": "immunizationVaccineDengue",
+   "x": 171.64,
+   "y": 466.7,
+   "w": 120,
+   "h": 10
+  },
+  "immunizationStatusTickBorneEncephalitis#373066001": {
+   "owner": "immunizationStatusTickBorneEncephalitis#373066001.box",
+   "type": "check",
+   "linkId": "immunizationStatusTickBorneEncephalitis",
+   "codes": [
+    "373066001"
+   ],
+   "x": 107.62,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusTickBorneEncephalitis#373067005": {
+   "owner": "immunizationStatusTickBorneEncephalitis#373067005.box",
+   "type": "check",
+   "linkId": "immunizationStatusTickBorneEncephalitis",
+   "codes": [
+    "373067005"
+   ],
+   "x": 135.43,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusTickBorneEncephalitis#261665006": {
+   "owner": "immunizationStatusTickBorneEncephalitis#261665006.box",
+   "type": "check",
+   "linkId": "immunizationStatusTickBorneEncephalitis",
+   "codes": [
+    "261665006"
+   ],
+   "x": 165.63,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceTickBorneEncephalitis#record": {
+   "owner": "immunizationSourceTickBorneEncephalitis#record.box",
+   "type": "check",
+   "linkId": "immunizationSourceTickBorneEncephalitis",
+   "codes": [
+    "record"
+   ],
+   "x": 317.1,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceTickBorneEncephalitis#recall": {
+   "owner": "immunizationSourceTickBorneEncephalitis#recall.box",
+   "type": "check",
+   "linkId": "immunizationSourceTickBorneEncephalitis",
+   "codes": [
+    "recall"
+   ],
+   "x": 420.55,
+   "y": 496.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationDosesTickBorneEncephalitis": {
+   "owner": "immunizationDosesTickBorneEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationDosesTickBorneEncephalitis",
+   "x": 142.03,
+   "y": 508.7,
+   "w": 28,
+   "h": 10
+  },
+  "immunizationLastDoseTickBorneEncephalitis#day": {
+   "owner": "immunizationLastDoseTickBorneEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseTickBorneEncephalitis",
+   "part": "day",
+   "x": 254.65,
+   "y": 508.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseTickBorneEncephalitis#month": {
+   "owner": "immunizationLastDoseTickBorneEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseTickBorneEncephalitis",
+   "part": "month",
+   "x": 268.66,
+   "y": 508.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseTickBorneEncephalitis#year": {
+   "owner": "immunizationLastDoseTickBorneEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseTickBorneEncephalitis",
+   "part": "year",
+   "x": 282.67,
+   "y": 508.7,
+   "w": 24.03,
+   "h": 10
+  },
+  "immunizationVaccineTickBorneEncephalitis": {
+   "owner": "immunizationVaccineTickBorneEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationVaccineTickBorneEncephalitis",
+   "x": 422.33,
+   "y": 508.7,
+   "w": 120,
+   "h": 10
+  },
+  "immunizationStatusYellowFever#373066001": {
+   "owner": "immunizationStatusYellowFever#373066001.box",
+   "type": "check",
+   "linkId": "immunizationStatusYellowFever",
+   "codes": [
+    "373066001"
+   ],
+   "x": 231.29,
+   "y": 524.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusYellowFever#373067005": {
+   "owner": "immunizationStatusYellowFever#373067005.box",
+   "type": "check",
+   "linkId": "immunizationStatusYellowFever",
+   "codes": [
+    "373067005"
+   ],
+   "x": 259.1,
+   "y": 524.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusYellowFever#261665006": {
+   "owner": "immunizationStatusYellowFever#261665006.box",
+   "type": "check",
+   "linkId": "immunizationStatusYellowFever",
+   "codes": [
+    "261665006"
+   ],
+   "x": 289.3,
+   "y": 524.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceYellowFever#record": {
+   "owner": "immunizationSourceYellowFever#record.box",
+   "type": "check",
+   "linkId": "immunizationSourceYellowFever",
+   "codes": [
+    "record"
+   ],
+   "x": 150.44,
+   "y": 538.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceYellowFever#recall": {
+   "owner": "immunizationSourceYellowFever#recall.box",
+   "type": "check",
+   "linkId": "immunizationSourceYellowFever",
+   "codes": [
+    "recall"
+   ],
+   "x": 253.89,
+   "y": 538.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationDosesYellowFever": {
+   "owner": "immunizationDosesYellowFever.line",
+   "type": "text",
+   "linkId": "immunizationDosesYellowFever",
+   "x": 384.94,
+   "y": 536.7,
+   "w": 28,
+   "h": 10
+  },
+  "immunizationLastDoseYellowFever#day": {
+   "owner": "immunizationLastDoseYellowFever.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseYellowFever",
+   "part": "day",
+   "x": 497.55,
+   "y": 536.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseYellowFever#month": {
+   "owner": "immunizationLastDoseYellowFever.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseYellowFever",
+   "part": "month",
+   "x": 511.56,
+   "y": 536.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseYellowFever#year": {
+   "owner": "immunizationLastDoseYellowFever.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseYellowFever",
+   "part": "year",
+   "x": 525.58,
+   "y": 536.7,
+   "w": 24.03,
+   "h": 10
+  },
+  "immunizationVaccineYellowFever": {
+   "owner": "immunizationVaccineYellowFever.line",
+   "type": "text",
+   "linkId": "immunizationVaccineYellowFever",
+   "x": 171.64,
+   "y": 550.7,
+   "w": 120,
+   "h": 10
+  },
+  "immunizationStatusJapaneseEncephalitis#373066001": {
+   "owner": "immunizationStatusJapaneseEncephalitis#373066001.box",
+   "type": "check",
+   "linkId": "immunizationStatusJapaneseEncephalitis",
+   "codes": [
+    "373066001"
+   ],
+   "x": 107.62,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusJapaneseEncephalitis#373067005": {
+   "owner": "immunizationStatusJapaneseEncephalitis#373067005.box",
+   "type": "check",
+   "linkId": "immunizationStatusJapaneseEncephalitis",
+   "codes": [
+    "373067005"
+   ],
+   "x": 135.43,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationStatusJapaneseEncephalitis#261665006": {
+   "owner": "immunizationStatusJapaneseEncephalitis#261665006.box",
+   "type": "check",
+   "linkId": "immunizationStatusJapaneseEncephalitis",
+   "codes": [
+    "261665006"
+   ],
+   "x": 165.63,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceJapaneseEncephalitis#record": {
+   "owner": "immunizationSourceJapaneseEncephalitis#record.box",
+   "type": "check",
+   "linkId": "immunizationSourceJapaneseEncephalitis",
+   "codes": [
+    "record"
+   ],
+   "x": 317.1,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationSourceJapaneseEncephalitis#recall": {
+   "owner": "immunizationSourceJapaneseEncephalitis#recall.box",
+   "type": "check",
+   "linkId": "immunizationSourceJapaneseEncephalitis",
+   "codes": [
+    "recall"
+   ],
+   "x": 420.55,
+   "y": 580.6,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "immunizationDosesJapaneseEncephalitis": {
+   "owner": "immunizationDosesJapaneseEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationDosesJapaneseEncephalitis",
+   "x": 142.03,
+   "y": 592.7,
+   "w": 28,
+   "h": 10
+  },
+  "immunizationLastDoseJapaneseEncephalitis#day": {
+   "owner": "immunizationLastDoseJapaneseEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseJapaneseEncephalitis",
+   "part": "day",
+   "x": 254.65,
+   "y": 592.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseJapaneseEncephalitis#month": {
+   "owner": "immunizationLastDoseJapaneseEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseJapaneseEncephalitis",
+   "part": "month",
+   "x": 268.66,
+   "y": 592.7,
+   "w": 12.01,
+   "h": 10
+  },
+  "immunizationLastDoseJapaneseEncephalitis#year": {
+   "owner": "immunizationLastDoseJapaneseEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationLastDoseJapaneseEncephalitis",
+   "part": "year",
+   "x": 282.67,
+   "y": 592.7,
+   "w": 24.03,
+   "h": 10
+  },
+  "immunizationVaccineJapaneseEncephalitis": {
+   "owner": "immunizationVaccineJapaneseEncephalitis.line",
+   "type": "text",
+   "linkId": "immunizationVaccineJapaneseEncephalitis",
+   "x": 422.33,
+   "y": 592.7,
+   "w": 120,
+   "h": 10
+  },
+  "exposureWhereCountry": {
+   "owner": "exposureWhereCountry.line",
+   "type": "text",
+   "linkId": "exposureWhereCountry",
+   "x": 94.42,
+   "y": 635.5,
+   "w": 120,
+   "h": 10
+  },
+  "exposureWherePreciseLocation": {
+   "owner": "exposureWherePreciseLocation.line",
+   "type": "text",
+   "linkId": "exposureWherePreciseLocation",
+   "x": 277.65,
+   "y": 635.5,
+   "w": 110,
+   "h": 10
+  },
+  "exposureWherePreciseLocation#261665006": {
+   "owner": "exposureWherePreciseLocation#261665006.box",
+   "type": "check",
+   "linkId": "exposureWherePreciseLocation",
+   "codes": [
+    "261665006"
+   ],
+   "x": 395.65,
+   "y": 637.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureWhereCountry@2": {
+   "owner": "exposureWhereCountry@2.line",
+   "type": "text",
+   "linkId": "exposureWhereCountry@2",
+   "x": 94.42,
+   "y": 649.5,
+   "w": 120,
+   "h": 10
+  },
+  "exposureWherePreciseLocation@2": {
+   "owner": "exposureWherePreciseLocation@2.line",
+   "type": "text",
+   "linkId": "exposureWherePreciseLocation@2",
+   "x": 277.65,
+   "y": 649.5,
+   "w": 110,
+   "h": 10
+  },
+  "exposureWherePreciseLocation@2#261665006": {
+   "owner": "exposureWherePreciseLocation@2#261665006.box",
+   "type": "check",
+   "linkId": "exposureWherePreciseLocation@2",
+   "codes": [
+    "261665006"
+   ],
+   "x": 395.65,
+   "y": 651.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureWhereCountry@3": {
+   "owner": "exposureWhereCountry@3.line",
+   "type": "text",
+   "linkId": "exposureWhereCountry@3",
+   "x": 94.42,
+   "y": 663.5,
+   "w": 120,
+   "h": 10
+  },
+  "exposureWherePreciseLocation@3": {
+   "owner": "exposureWherePreciseLocation@3.line",
+   "type": "text",
+   "linkId": "exposureWherePreciseLocation@3",
+   "x": 277.65,
+   "y": 663.5,
+   "w": 110,
+   "h": 10
+  },
+  "exposureWherePreciseLocation@3#261665006": {
+   "owner": "exposureWherePreciseLocation@3#261665006.box",
+   "type": "check",
+   "linkId": "exposureWherePreciseLocation@3",
+   "codes": [
+    "261665006"
+   ],
+   "x": 395.65,
+   "y": 665.4,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "exposureWhenDate#day": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "day",
+   "x": 373.39,
+   "y": 677.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenDate#month": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "month",
+   "x": 387.4,
+   "y": 677.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenDate#year": {
+   "owner": "exposureWhenDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDate",
+   "part": "year",
+   "x": 401.42,
+   "y": 677.5,
+   "w": 24.03,
+   "h": 10
+  },
+  "exposureWhenDepartureDate#day": {
+   "owner": "exposureWhenDepartureDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDepartureDate",
+   "part": "day",
+   "x": 190.41,
+   "y": 691.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenDepartureDate#month": {
+   "owner": "exposureWhenDepartureDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDepartureDate",
+   "part": "month",
+   "x": 204.42,
+   "y": 691.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenDepartureDate#year": {
+   "owner": "exposureWhenDepartureDate.line",
+   "type": "text",
+   "linkId": "exposureWhenDepartureDate",
+   "part": "year",
+   "x": 218.44,
+   "y": 691.5,
+   "w": 24.03,
+   "h": 10
+  },
+  "exposureWhenEntryDate#day": {
+   "owner": "exposureWhenEntryDate.line",
+   "type": "text",
+   "linkId": "exposureWhenEntryDate",
+   "part": "day",
+   "x": 406.95,
+   "y": 691.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenEntryDate#month": {
+   "owner": "exposureWhenEntryDate.line",
+   "type": "text",
+   "linkId": "exposureWhenEntryDate",
+   "part": "month",
+   "x": 420.96,
+   "y": 691.5,
+   "w": 12.01,
+   "h": 10
+  },
+  "exposureWhenEntryDate#year": {
+   "owner": "exposureWhenEntryDate.line",
+   "type": "text",
+   "linkId": "exposureWhenEntryDate",
+   "part": "year",
+   "x": 434.97,
+   "y": 691.5,
+   "w": 24.03,
+   "h": 10
+  },
+  "treatingPhysician": {
+   "owner": "treatingPhysician.area",
+   "type": "area",
+   "linkId": "treatingPhysician",
+   "covers": [
+    "physicianGivenname",
+    "physicianSurname",
+    "physicianStreetLine",
+    "physicianZipCode",
+    "physicianCity",
+    "physicianPhone",
+    "physicianEmail",
+    "orgName",
+    "orgDepartment",
+    "orgStreetLine",
+    "orgZipCode",
+    "orgCity",
+    "orgPhone",
+    "orgEmail"
+   ],
+   "x": 68.0,
+   "y": 718.8,
+   "w": 510.5,
+   "h": 33.55
+  },
+  "pdf:reportDate#day": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "day",
+   "x": 98.5,
+   "y": 757.85,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:reportDate#month": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "month",
+   "x": 112.51,
+   "y": 757.85,
+   "w": 12.01,
+   "h": 10
+  },
+  "pdf:reportDate#year": {
+   "owner": "pdf:reportDate.line",
+   "type": "text",
+   "linkId": "pdf:reportDate",
+   "from": "authored",
+   "part": "year",
+   "x": 126.53,
+   "y": 757.85,
+   "w": 24.03,
+   "h": 10
+  },
+  "pdf:cantonalPhysician": {
+   "owner": "pdf:cantonalPhysician.area",
+   "type": "area",
+   "linkId": "pdf:cantonalPhysician",
+   "x": 68.0,
+   "y": 786.85,
+   "w": 510.5,
+   "h": 15.55
+  },
+  "pdf:measures#no": {
+   "owner": "pdf:measures#no.box",
+   "type": "check",
+   "linkId": "pdf:measures",
+   "codes": [
+    "no"
+   ],
+   "x": 123.9,
+   "y": 809.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:measures#yes": {
+   "owner": "pdf:measures#yes.box",
+   "type": "check",
+   "linkId": "pdf:measures",
+   "codes": [
+    "yes"
+   ],
+   "x": 157.8,
+   "y": 809.8,
+   "w": 8.5,
+   "h": 8.5
+  },
+  "pdf:measuresText": {
+   "owner": "pdf:measuresText.line",
+   "type": "text",
+   "linkId": "pdf:measuresText",
+   "x": 185,
+   "y": 807.9,
+   "w": 152,
+   "h": 10
+  }
+ },
+ "leftOut": {
+  "ahvn13OrIdn": "requirement of the FOPH: the AHV number is reported electronically only",
+  "streetLine": "the FOPH's forms ask for postal code and city only",
+  "labDepartment": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labStreetLine": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labZipCode": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labCity": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labEmail": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labBer": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "labGln": "requirement of the FOPH: laboratory reduced to name, phone and sampling date",
+  "physicianGln": "requirement of the FOPH: physician as free text; identifiers are for the electronic report",
+  "physicianReference": "hidden system item, no question",
+  "orgBer": "requirement of the FOPH: physician as free text; identifiers are for the electronic report",
+  "orgGln": "requirement of the FOPH: physician as free text; identifiers are for the electronic report"
+ },
+ "questions": {
+  "surname": {
+   "as": "field",
+   "note": ""
+  },
+  "givenname": {
+   "as": "field",
+   "note": ""
+  },
+  "dateOfBirth": {
+   "as": "field",
+   "note": ""
+  },
+  "nationality": {
+   "as": "field",
+   "note": ""
+  },
+  "zipCode": {
+   "as": "field",
+   "note": ""
+  },
+  "city": {
+   "as": "field",
+   "note": ""
+  },
+  "country": {
+   "as": "field",
+   "note": ""
+  },
+  "canton": {
+   "as": "field",
+   "note": ""
+  },
+  "administrativeGender": {
+   "as": "field",
+   "note": ""
+  },
+  "phone": {
+   "as": "field",
+   "note": ""
+  },
+  "email": {
+   "as": "field",
+   "note": ""
+  },
+  "manifestationPresent": {
+   "as": "field",
+   "note": ""
+  },
+  "manifestation": {
+   "as": "field",
+   "note": ""
+  },
+  "manifestationOther": {
+   "as": "field",
+   "note": ""
+  },
+  "manifestationBeginDate": {
+   "as": "field",
+   "note": ""
+  },
+  "manifestationBeginUnknown": {
+   "as": "field",
+   "note": ""
+  },
+  "labName": {
+   "as": "field",
+   "note": ""
+  },
+  "labPhone": {
+   "as": "field",
+   "note": ""
+  },
+  "specimenCollectionDate": {
+   "as": "field",
+   "note": ""
+  },
+  "seroconversion": {
+   "as": "field",
+   "note": ""
+  },
+  "hospitalisationStatus": {
+   "as": "field",
+   "note": ""
+  },
+  "hospitalisationReason": {
+   "as": "field",
+   "note": ""
+  },
+  "hospitalisationAdmissionDate": {
+   "as": "field",
+   "note": ""
+  },
+  "deceased": {
+   "as": "field",
+   "note": ""
+  },
+  "deathDate": {
+   "as": "field",
+   "note": ""
+  },
+  "deathCause": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessStatusDengue": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessYearDengue": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessStatusJapaneseEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessYearJapaneseEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessStatusTickBorneEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessYearTickBorneEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessStatusWestNile": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessYearWestNile": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessStatusHepatitisC": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessYearHepatitisC": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessStatusZika": {
+   "as": "field",
+   "note": ""
+  },
+  "previousIllnessYearZika": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationStatusChikungunya": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationSourceChikungunya": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationDosesChikungunya": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationLastDoseChikungunya": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationVaccineChikungunya": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationStatusDengue": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationSourceDengue": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationDosesDengue": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationLastDoseDengue": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationVaccineDengue": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationStatusTickBorneEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationSourceTickBorneEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationDosesTickBorneEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationLastDoseTickBorneEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationVaccineTickBorneEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationStatusYellowFever": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationSourceYellowFever": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationDosesYellowFever": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationLastDoseYellowFever": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationVaccineYellowFever": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationStatusJapaneseEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationSourceJapaneseEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationDosesJapaneseEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationLastDoseJapaneseEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "immunizationVaccineJapaneseEncephalitis": {
+   "as": "field",
+   "note": ""
+  },
+  "exposureWhereCountry": {
+   "as": "field",
+   "note": "room for 3 entries"
+  },
+  "exposureWherePreciseLocation": {
+   "as": "field",
+   "note": "room for 3 entries"
+  },
+  "exposureWhenDate": {
+   "as": "field",
+   "note": ""
+  },
+  "exposureWhenDepartureDate": {
+   "as": "field",
+   "note": ""
+  },
+  "exposureWhenEntryDate": {
+   "as": "field",
+   "note": ""
+  },
+  "physicianGivenname": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianSurname": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianStreetLine": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianZipCode": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianCity": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianPhone": {
+   "as": "free text",
+   "note": ""
+  },
+  "physicianEmail": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgName": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgDepartment": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgStreetLine": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgZipCode": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgCity": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgPhone": {
+   "as": "free text",
+   "note": ""
+  },
+  "orgEmail": {
+   "as": "free text",
+   "note": ""
+  }
+ },
+ "pdfOnly": {
+  "pdf:reportDate": {
+   "text": {
+    "en": "Date of the report",
+    "de": "Datum der Meldung",
+    "fr": "Date de la déclaration",
+    "it": "Data della dichiarazione"
+   },
+   "note": "Next to the signature. The electronic report has it as `QuestionnaireResponse.authored`."
+  },
+  "pdf:signature": {
+   "text": {
+    "en": "Signature of the physician",
+    "de": "Unterschrift Arzt/Ärztin",
+    "fr": "Signature du médecin",
+    "it": "Firma del medico"
+   },
+   "note": "A line to sign on, no form field."
+  },
+  "pdf:cantonalPhysician": {
+   "text": {
+    "en": "Cantonal physician",
+    "de": "Kantonsarzt/-ärztin",
+    "fr": "Médecin cantonal",
+    "it": "Medico cantonale"
+   },
+   "note": "Filled in by the cantonal physician."
+  },
+  "pdf:measures": {
+   "text": {
+    "en": "Measures: yes / no",
+    "de": "Massnahmen: ja / nein",
+    "fr": "Mesures: oui / non",
+    "it": "Misure: sì / no"
+   },
+   "note": "Filled in by the cantonal physician."
+  },
+  "pdf:measuresText": {
+   "text": {
+    "en": "Measures: which",
+    "de": "Massnahmen: welche",
+    "fr": "Mesures: lesquelles",
+    "it": "Misure: quali"
+   },
+   "note": "Filled in by the cantonal physician."
+  }
+ }
+}

@@ -5,15 +5,18 @@ One row per question (linkId), across all diseases:
   section and question text (en, de, fr, it), linkId, type, when it is asked, the logical-model element
   it is defined by (Questionnaire.item.definition), where it lands in the FHIR document (the
   FHIRPath of the logical model's `Mapping` rules), what an answered "unknown" and an unanswered
-  question produce, and per disease whether the form asks it.
+  question produce, and per disease whether the form asks it and whether it is on the disease's PDF form.
+  After them, the parts that are only on a PDF form (ids starting with `pdf:`).
 
-Sources (run `sushi .` and `scripts/assemble.sh` first):
+Sources (run `sushi .`, `scripts/assemble.sh` and `scripts/pdf/generate_pdf.py` first):
   input/resources/Questionnaire-ChEkmQuestionnaire<Disease>Assembled.json   the forms (one per disease
       with an extraction template) and their -de-CH / -fr-CH / -it-CH versions for the texts
   fsh-generated/resources/StructureDefinition-*.json   the logical models: the Mapping rules
       (language text/fhirpath, comment "Unknown: ..." / "Not answered: ..." for those branches) and
       ElementDefinition.meaningWhenMissing. A model that maps an element replaces the rules of its
       parent model for that element (the most specific model wins).
+  input/pdf/elements/<form>-de.json   what the PDF form has of the questions (`questions`), what it leaves out and
+      why (`leftOut`), and what is only on the PDF (`pdfOnly`). A disease without this file gets a plain tick.
 
 Outputs (committed, regenerate after changing a form or a mapping):
   input/images/ch-ekm-questions.csv / .xlsx   the export (served from the IG root)
@@ -48,7 +51,11 @@ OUT_XLSX = os.path.join(ROOT, 'input', 'images', 'ch-ekm-questions.xlsx')
 OUT_MD = os.path.join(ROOT, 'input', 'includes', 'questions-table.md')
 OUT_REPORT = os.path.join(ROOT, 'temp', 'question-table-report.md')
 EVALUATOR = os.path.join(ROOT, 'scripts', 'extract', 'evaluate-fhirpath.cjs')
+PDF_ELEMENTS = os.path.join(ROOT, 'input', 'pdf', 'elements')
 LANGS = ['de-CH', 'fr-CH', 'it-CH']
+PDF_ONLY_SECTION = {'en': 'Only on the PDF form', 'de': 'Nur auf dem PDF-Formular',
+                    'fr': 'Uniquement sur le formulaire PDF', 'it': 'Solo sul modulo PDF'}
+PDF_ONLY_ASKED = 'Never: the questionnaire does not ask it'
 UNKNOWN = '261665006'
 # A single "Ja" tick box (a `choice` bound to ChEkmYes, e.g. the previous illnesses) is checked like a
 # ticked boolean: the answer is the code for "yes", the FHIRPath finds the resource it produces.
@@ -115,6 +122,10 @@ def ext(item, suffix):
 def discover_diseases():
     """Every assembled root that carries an extraction template is a disease form."""
     out = []
+    pdfs = {}
+    for path in glob.glob(os.path.join(PDF_ELEMENTS, '*-de.json')):
+        elements = load(path)
+        pdfs[elements['questionnaire']] = elements
     for path in sorted(glob.glob(os.path.join(RES, 'Questionnaire-ChEkmQuestionnaire*Assembled.json'))):
         q = load(path)
         if 'templateExtract' not in json.dumps(q):
@@ -125,7 +136,56 @@ def discover_diseases():
         for lang in LANGS:
             lp = os.path.join(RES, f"Questionnaire-ChEkmQuestionnaire{key}-{lang}.json")
             texts[lang] = flatten(load(lp)) if os.path.exists(lp) else {}
-        out.append({'key': key, 'label': label, 'q': q, 'items': flatten(q), 'texts': texts})
+        out.append({'key': key, 'label': label, 'q': q, 'items': flatten(q), 'texts': texts,
+                    'pdf': pdfs.get(f'ChEkmQuestionnaire{key}')})
+    return out
+
+
+def pdf_state(d, link):
+    """(state, note) of a question on the disease's PDF form: `field`, `free text`, `less exact`, `left out`, or
+    None when that is not known (no PDF form, or an element list older than the questionnaire)."""
+    pdf = d['pdf'] or {}
+    if link in pdf.get('leftOut', {}):
+        return 'left out', pdf['leftOut'][link]
+    q = pdf.get('questions', {}).get(link)
+    return (q['as'], q['note']) if q else (None, '')
+
+
+def pdf_detail(d, link):
+    """The cell of the PDF column in the downloads."""
+    state, note = pdf_state(d, link)
+    text = {None: 'not known', 'free text': "in the physician's free text"}.get(state, state) if d['pdf'] else ''
+    if not note:
+        return text
+    return f'field ({note})' if state == 'field' else f'{text}: {note}'
+
+
+def pdf_only_rows(diseases):
+    """[(id, {text, note}, keys of the diseases whose PDF form has it)], in the order of the layout files."""
+    out = OrderedDict()
+    for d in diseases:
+        for link, about in (d['pdf'] or {}).get('pdfOnly', {}).items():
+            out.setdefault(link, (about, []))[1].append(d['key'])
+    # A form lists only its own parts: put those of a later form where they belong.
+    order = []
+    for d in sorted(diseases, key=lambda d: -len((d['pdf'] or {}).get('pdfOnly', {}))):
+        pos = 0
+        for link in (d['pdf'] or {}).get('pdfOnly', {}):
+            if link not in order:
+                order.insert(pos, link)
+            pos = order.index(link) + 1
+    return [(link, *out[link]) for link in order]
+
+
+def pdf_warnings(diseases, rows):
+    out = []
+    for d in diseases:
+        if not d['pdf']:
+            out.append(f"{d['label']}: no element list of a PDF form, plain ticks")
+            continue
+        unknown = [r['linkId'] for r in rows if d['key'] in r['per'] and pdf_state(d, r['linkId'])[0] is None]
+        if unknown:
+            out.append(f"{d['label']}: {', '.join(unknown)} not in the element list, run scripts/pdf/generate_pdf.py")
     return out
 
 
@@ -530,8 +590,18 @@ def export_rows(rows, diseases):
         for d in diseases:
             p = row['per'].get(d['key'])
             values[d['label']] = 'x' if p else ''
+            values[f"PDF form: {d['label']}"] = pdf_detail(d, row['linkId']) if p else ''
         out.append(values)
-    return out, COLUMNS + [d['label'] for d in diseases]
+    for link, about, keys in pdf_only_rows(diseases):
+        values = {f'Section ({l})': t for l, t in PDF_ONLY_SECTION.items()}
+        values |= {f'Question ({l})': t for l, t in about['text'].items()}
+        values |= {'linkId': link, 'Asked when': PDF_ONLY_ASKED}
+        note = about.get('note', '').replace('`', '')
+        for d in diseases:
+            if d['key'] in keys:
+                values[f"PDF form: {d['label']}"] = 'only on the PDF form' + (f': {note}' if note else '')
+        out.append(values)
+    return out, COLUMNS + [d['label'] for d in diseases] + [f"PDF form: {d['label']}" for d in diseases]
 
 
 def write_csv(records, columns):
@@ -553,7 +623,7 @@ def write_xlsx(records, columns):
     for r in records:
         ws.append([r.get(c, '') for c in columns])
     widths = {'Section': 18, 'Question': 34, 'linkId': 26, 'Type': 12, 'Asked when': 28,
-              'Logical model element': 40, 'FHIRPath': 60, 'Answer': 40, 'Not answered': 40}
+              'Logical model element': 40, 'FHIRPath': 60, 'Answer': 40, 'Not answered': 40, 'PDF form': 30}
     for i, c in enumerate(columns, 1):
         ws.column_dimensions[get_column_letter(i)].width = next(
             (w for k, w in widths.items() if c.startswith(k)), 12)
@@ -606,6 +676,20 @@ def code_lines(lines):
                         for m, c in lines) or '–'
 
 
+def mark(symbol, meaning, css=''):
+    """A mark with its meaning as tooltip and for screen readers."""
+    return f'<span role="img" title="{meaning}" aria-label="{meaning}"{css}>{symbol}</span>'
+
+
+def asked_mark(d, link):
+    state, _ = pdf_state(d, link)
+    if state is None:
+        return mark('&#10003;', 'Asked in the form')
+    if state == 'left out':
+        return mark('(&#10003;)', 'Asked in the form, not on the PDF form', ' class="qt-no-pdf"')
+    return mark('&#10003;', 'Asked in the form and on the PDF form')
+
+
 def write_md(rows, diseases):
     out = ['<!-- GENERATED by scripts/generate-question-table.py: do not edit, re-run the script. -->', '']
     out.append('#### Shortcuts')
@@ -648,8 +732,18 @@ def write_md(rows, diseases):
         values = per(s['values'], lambda v: code_lines(v))
         unknown = per(s['unknown'], lambda v: code_lines(v))
         missing = per(s['missing'], lambda v: md_cell(missing_text(v[0], v[1], v[2])) + (('<br/>' + code_lines(v[2])) if v[2] else ''))
-        flags = ['&#10003;' if d['key'] in row['per'] else '' for d in diseases]
+        flags = [asked_mark(d, row['linkId']) if d['key'] in row['per'] else '' for d in diseases]
         out.append('<tr>' + ''.join(f'<td>{c}</td>' for c in [q, elem, values, unknown, missing] + flags) + '</tr>')
+    only = pdf_only_rows(diseases)
+    if only:
+        out.append(f'<tr><td colspan="{len(head) + len(diseases)}" class="qt-section"><b>{PDF_ONLY_SECTION["en"]}</b>: '
+                   'these parts are not questions of the Questionnaire.</td></tr>')
+    for link, about, keys in only:
+        q = f"{md_cell(about['text']['en'])}<br/><code>{md_cell(link)}</code>"
+        if about.get('note'):
+            q += "<br/><span class='qt-note'>" + re.sub(r'`([^`]+)`', r'<code>\1</code>', md_cell(about['note'])) + '</span>'
+        flags = [mark('PDF', 'Only on the PDF form, not asked in the form') if d['key'] in keys else '' for d in diseases]
+        out.append('<tr>' + ''.join(f'<td>{c}</td>' for c in [q] + ['–'] * (len(head) - 1) + flags) + '</tr>')
     out.append('</tbody></table>')
     with open(OUT_MD, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
@@ -670,6 +764,12 @@ def main():
         f.write(report)
     print(f"{len(rows)} questions, {len(diseases)} forms: {', '.join(d['label'] for d in diseases)}")
     print(f"wrote {os.path.relpath(OUT_CSV, ROOT)}, {os.path.relpath(OUT_XLSX, ROOT)}, {os.path.relpath(OUT_MD, ROOT)}")
+    for d in diseases:
+        states = [pdf_state(d, r['linkId'])[0] for r in rows if d['key'] in r['per']]
+        print(f"  {d['label']}: {len(states)} asked, {sum(s not in (None, 'left out') for s in states)} on the PDF form, "
+              f"{states.count('left out')} not on it")
+    for w in pdf_warnings(diseases, rows):
+        print(f'  warning: {w}')
     print('check: ' + ', '.join(f"{v} {k}" for k, v in totals.items() if v) + f"  (details: {os.path.relpath(OUT_REPORT, ROOT)})")
 
 

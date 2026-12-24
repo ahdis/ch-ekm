@@ -1,0 +1,310 @@
+# Parts the PDF forms share: header, blocks, questions left out on every form.
+# The layout language is described in ../README.md. The French and Italian
+# texts of the layout files follow the published forms of the FOPH where those have the same text, the others are
+# draft translations.
+
+header:
+  year: "2027"
+  body: 110.0                      # the first section starts here
+  logo: {de: "Platzhalter Logo Bund", fr: "Emplacement logo Confédération", it: "Segnaposto logo Confederazione"}
+  department:
+    de: Eidgenössisches Departement des Innern EDI
+    fr: Département fédéral de l'intérieur DFI
+    it: Dipartimento federale dell'interno DFI
+  office: {de: Bundesamt für Gesundheit BAG, fr: Office fédéral de la santé publique OFSP, it: Ufficio federale della sanità pubblica UFSP}
+  division: {de: Direktionsbereich Öffentliche Gesundheit, fr: Unité de direction Santé publique, it: Unità di direzione sanità pubblica}
+  subtitle: {de: Meldung zum klinischen Befund, fr: Déclaration des résultats cliniques, it: Dichiarazione del referto clinico}
+  leave-empty: {de: leer lassen, fr: laisser en blanc, it: lasciare libero}
+  deadline:                        # a form with a known deadline replaces this text
+    de: "Bitte ausgefüllt an\nKantonsärztin/-arzt senden\n(nicht direkt ans BAG)."
+    fr: "S.v.p. à renvoyer rempli\nau médecin cantonal\n(pas directement à l'OFSP)."
+    it: "Si prega di rispedire completato\nal medico cantonale\n(non direttamente all'UFSP)."
+  confidential: {de: Vertraulich, fr: Confidentiel, it: Confidenziale}
+  stamp: {de: "ENTWURF / nicht freigegeben", fr: "PROJET / non validé", it: "BOZZA / non approvato"}
+
+blocks:
+  # ---- person --------------------------------------------------------------------------------------
+  person-residence:
+    cells:
+      - {label: zipCity, text: {de: "PLZ / Wohnort:", fr: "NPA / Domicile:", it: "NPA / Luogo di residenza:"}}
+      - {line: zipCity, x: 121.4, to: 276.5, split: {zipCode: 0.2, city: 0.8}}
+      - {label: canton, x: 281}
+      - {line: canton, x: 308, to: 369}
+      - {label: country, x: 374.5, text: {de: "Wohnsitzland, falls nicht CH:", fr: "Pays de résidence, si pas CH:", it: "Paese di residenza, se non CH:"}}
+      - {line: country, x: 480, to: 577.5}
+
+  person-gender:
+    cells:
+      - {label: administrativeGender, text: {de: "Administratives Geschlecht:", fr: "Sexe administratif:", it: "Sesso amministrativo:"}}
+      - {check: administrativeGender#male, x: 166.9}
+      - {check: administrativeGender#female, x: 214.2}
+      - {label: genderIdentity, x: 343.6, optional: true}
+      - {check: genderIdentity#373067005, x: 394.2, optional: true}
+      - {check: genderIdentity#1332083003, x: 427.2, optional: true}
+      - {check: genderIdentity#1332082008, x: 481.8, optional: true}
+
+  person:                          # full name and contact data
+    id: person
+    title: {item: person}
+    rows:
+      - h: 13
+        cells:
+          - {label: surname}
+          - {line: surname, x: 94.2, to: 271.8}
+          - {label: givenname, x: 281.5}
+          - {line: givenname, x: 317.8, to: 465.9}
+          - {label: dateOfBirth, x: 473.5}
+          - {line: dateOfBirth, x: 525.1, format: date}
+      - {h: 15, block: person-residence}
+      - h: 15
+        cells:
+          - {label: phone}
+          - {line: phone, x: 96.6, to: 209}
+          - {label: email, x: 213.1}
+          - {line: email, x: 239.6, to: 417}
+          - {label: nationality, x: 421.1}
+          - {line: nationality, x: 462, to: 577.7}
+      - {h: 15.4, block: person-gender}
+
+  person-initials:                 # initials only, no contact data
+    id: person
+    title: {item: person}
+    rows:
+      - h: 17
+        cells:
+          - {label: surnameInitial}
+          - {line: surnameInitial, x: 115.8, w: 20}
+          - {label: givennameInitial, x: 143.4}
+          - {line: givennameInitial, x: 200.9, w: 20}
+          - {label: dateOfBirth, x: 244.5}
+          - {line: dateOfBirth, x: 295.6, format: date}
+          - {label: nationality, x: 361.9}
+          - {line: nationality, x: 404.9, to: 561}
+      - {h: 17.5, block: person-residence}
+      - {h: 20.9, block: person-gender}
+
+  # ---- manifestation -------------------------------------------------------------------------------
+  manifestation-begin:
+    cells:
+      - {label: manifestationBeginDate}
+      - {label: manifestationBeginDate.date, x: 150, text: {de: "Datum:", fr: "Date:", it: "Data:"}}
+      - {line: manifestationBeginDate, x: 177, format: date}
+      - {check: manifestationBeginUnknown#261665006, x: 242.5}
+
+  # ---- laboratory ----------------------------------------------------------------------------------
+  laboratory-row:                  # with: date, the linkId of the sampling date. Requirement of the FOPH: name, phone and sampling date only
+    cells:
+      - {label: laboratory}
+      - {label: laboratory.contact, x: 110.7, text: {de: "Name / Tel.:", fr: "Nom / Tél.:", it: "Nome / Tel.:"}}
+      - {line: laboratory.contact, x: 153, to: 450.6, split: {labName: 0.65, labPhone: 0.35}}
+      - {label: $(date), x: 460.5, text: {de: "Entnahmedatum:", fr: "Date du prélèvement:", it: "Data del prelievo:"}}
+      - {line: $(date), x: 520.2, format: date}
+
+  laboratory:
+    id: laboratory
+    title: {item: laboratory}
+    rows:
+      - cells:
+          - {label: laboratory.contact, text: {de: "Name / Tel.:", fr: "Nom / Tél.:", it: "Nome / Tel.:"}}
+          - {line: laboratory.contact, x: 110, to: 430, split: {labName: 0.65, labPhone: 0.35}}
+          - {label: specimenCollectionDate, x: 460.5, optional: true}
+          - {line: specimenCollectionDate, x: 520.2, format: date, optional: true}
+      - optional: true
+        cells: [{label: specimenType}, {line: specimenType, x: 110, to: 430}]
+      - optional: true
+        wrap: true
+        cells: [{label: seroconversion}, {check: seroconversion#373066001, x: 190}, {check: seroconversion#373067005}]
+
+  # ---- course --------------------------------------------------------------------------------------
+  course:                          # with: pathogen, the name for "reported pathogen"
+    id: course
+    title: {item: course}
+    rows:
+      - h: 13
+        cells:
+          - {label: hospitalisation}
+          - {check: hospitalisationStatus#373066001, x: 122, text: {de: "ja, Eintrittsdatum:", fr: "oui, date d'entrée:", it: "sì, data del ricovero:"}}
+          - {line: hospitalisationAdmissionDate, x: 196, format: date}
+          - {check: hospitalisationStatus#373067005, x: 254}
+          - {check: hospitalisationStatus#261665006, x: 287}
+          - {label: hospitalisationReason, x: 343}
+          - {check: hospitalisationReason#reported-pathogen, x: 417, text: $(pathogen)}
+          - {check: hospitalisationReason#74964007, x: 500}
+          - {check: hospitalisationReason#261665006, x: 537, text: {de: unbek., fr: Inconnu, it: sconosciuto/a}}
+      - h: 14
+        cells:
+          - {label: death}
+          - {check: deceased#true, x: 122, text: {de: "Tod, Datum:", fr: "décès, date:", it: "deceduto, data:"}}
+          - {line: deathDate, x: 196, format: date}
+          - {label: deathCause, x: 343}
+          - {check: deathCause#reported-pathogen, x: 417, text: $(pathogen)}
+          - {check: deathCause#74964007, x: 500}
+          - {check: deathCause#261665006, x: 537, text: {de: unbek., fr: Inconnu, it: sconosciuto/a}}
+
+  # ---- vaccination of one kind: two rows -----------------------------------------------------------
+  vaccination:                     # with: v (end of the linkIds), name (print label)
+    - h: 17
+      cells:
+        - {label: "immunization$(v)", text: $(name)}
+        - {check: "immunizationStatus$(v)#373066001", x: 144, text: {de: "ja, mit total", fr: "oui, avec", it: "sì, con"}}
+        - {line: "immunizationDoses$(v)", x: 196, w: 24}
+        - {label: "immunizationDoses$(v)", x: 225.5, text: {de: Dosen, fr: doses au total, it: dosi in totale}}
+        - {check: "immunizationStatus$(v)#373067005", x: 294}
+        - {check: "immunizationStatus$(v)#261665006", x: 355}
+    - h: 13.5
+      cells:
+        - {label: "immunizationLastDose$(v)", x: 147.4, text: {de: "Letzte Dosis, Monat/Jahr:", fr: "Dernière dose, mois/année:", it: "Ultima dose, mese/anno:"}}
+        - {line: "immunizationLastDose$(v)", x: 237, format: month-year}
+        - {label: "immunizationVaccine$(v)", x: 295}
+        - {line: "immunizationVaccine$(v)", x: 390, to: 568}
+
+  # ---- exposure: where, when, how --------------------------------------------------------------------
+  exposure-where:                  # one place
+    cells:
+      - {label: exposureWhere, text: {de: "Wo:", fr: "Où:", it: "Dove:"}}
+      - {check: exposureWhereCountry#CH, codes: [CH, LI], x: 143, text: CH/LI}
+      - {check: "pdf:abroad", x: 185, when-line: exposureWhereCountry, text: {de: "Ausland, Land:", fr: "Étranger, pays:", it: "Estero, paese:"}}
+      - {line: exposureWhereCountry, w: 100}
+      - {label: exposureWherePreciseLocation, x: 360}
+      - {line: exposureWherePreciseLocation, to: 520}
+      - {check: exposureWhereCountry#261665006, x: 530}
+
+  exposure-when:
+    cells:
+      - {label: exposureWhen, text: {de: "Wann:", fr: "Quand:", it: "Quando:"}}
+      - {label: exposureWhenDate, x: 143}
+      - {line: exposureWhenDate, format: date}
+
+  exposure-sexual-contact:         # with: x (check box), sex (x of the partner), rel (x of the relationship)
+    - h: 24
+      cells:
+        - {label: exposureHow, text: {de: "Wie:", fr: "Comment:", it: "Come:"}}
+        - check: "pdf:sexualContact"
+          x: $(x)
+          text: {de: "Sexualkontakt mit infizierter Person:", fr: "Contact sexuel avec personne infectée:", it: "Contatto sessuale con persona infetta:"}
+          when: [exposureHowSexualContactPartner, exposureHowRelationshipType]
+        - {check: exposureHowSexualContactPartner#female, x: $(sex), text: {de: Frau, fr: femme, it: donna}}
+        - {check: exposureHowSexualContactPartner#male, text: {de: Mann, fr: homme, it: uomo}}
+        - {check: exposureHowSexualContactPartner#261665006}
+    - h: $(first)
+      cells:
+        - {label: exposureHowRelationshipType, x: $(relLabel)}
+        - {check: exposureHowRelationshipType#steady-partner, x: $(rel)}
+    - {h: $(pitch), cells: [{check: exposureHowRelationshipType#non-steady-partner, x: $(rel)}]}
+    - {h: $(pitch), cells: [{check: exposureHowRelationshipType#offered-paid-sex, x: $(rel)}]}
+    - {h: $(pitch), cells: [{check: exposureHowRelationshipType#used-paid-sex, x: $(rel)}]}
+
+  exposure-other:                  # with: x, h, pitch
+    - h: $(h)
+      cells:
+        - {check: "pdf:otherTransmission", x: $(x), text: {de: "andere:", fr: "autre:", it: "altro:"}, when: [exposureHowOtherTransmission]}
+        - {line: exposureHowOtherTransmission, w: 184}
+    - h: $(pitch)
+      cells:
+        - {check: exposureHowUnknown#true, x: $(x), text: {de: unbekannt, fr: inconnu, it: non noto}}
+
+  # ---- physician, canton, footnotes ----------------------------------------------------------------
+  physician:                       # requirement of the FOPH: one free-text block
+    id: physician
+    title: {de: "Arzt/Ärztin", fr: "Médecin", it: "Medico"}
+    beside:
+      - {label: physician.hint, x: 123.5, text: {de: "(Name, Adresse, Tel., E-Mail)", fr: "(nom, adresse, tél., e-mail)", it: "(nome, indirizzo, tel., e-mail)"}}
+    after: 6.7
+    rows:
+      - {block: physician-area}
+      - {block: signature}
+
+  physician-area:
+    area: treatingPhysician
+    h: 10
+    height: 30
+    stretch: true
+    covers: &physician
+      [physicianGivenname, physicianSurname, physicianStreetLine, physicianZipCode, physicianCity,
+       physicianPhone, physicianEmail, orgName, orgDepartment, orgStreetLine, orgZipCode, orgCity, orgPhone, orgEmail]
+
+  signature:
+    cells:
+      - {label: "pdf:reportDate", text: {de: "Datum:", fr: "Date:", it: "Data:"}}
+      - {line: "pdf:reportDate", x: 98.5, format: date, from: authored}
+      - {label: "pdf:signature", x: 162.9, text: {de: "Unterschrift:", fr: "Signature:", it: "Firma:"}}
+      - {line: "pdf:signature", x: 208.7, w: 120, field: false}
+
+  canton:                          # not in the questionnaire: filled in by the cantonal physician
+    id: canton
+    title: {de: "Kantonsarzt/-ärztin", fr: "Médecin cantonal", it: "Medico cantonale"}
+    after: 3.8
+    rows:
+      - {area: "pdf:cantonalPhysician", h: 10, height: 12, stretch: true}
+      - cells:
+          - {label: "pdf:measures", text: {de: "Massnahmen:", fr: "Mesures:", it: "Misure:"}}
+          - {check: "pdf:measures#no", x: 123.9, text: {de: nein, fr: non, it: "no"}}
+          - {check: "pdf:measures#yes", x: 157.8, text: {de: "ja:", fr: "oui:", it: "sì:"}}
+          - {line: "pdf:measuresText", x: 185, w: 152}
+
+  footnote-forms:
+    cells:
+      - {label: footnote-a.mark, text: a, size: 5}
+      - label: footnote-a
+        x: 74.8
+        text:
+          de: "Aktuelle Formulare abrufbar unter https://www.bag.admin.ch/infreporting"
+          fr: "Formulaires: versions actualisées disponibles sous https://www.bag.admin.ch/infreporting"
+          it: "I formulari attuali possono essere scaricati da https://www.bag.admin.ch/infreporting"
+
+  footnotes:
+    id: footnotes
+    after: 0
+    rows: [{block: footnote-forms}]
+
+# Questions left out on every form, with the reason (shown in the build report).
+omit:
+  ahvn13OrIdn: "requirement of the FOPH: the AHV number is reported electronically only"
+  streetLine: "the FOPH's forms ask for postal code and city only"
+  labDepartment: &lab "requirement of the FOPH: laboratory reduced to name, phone and sampling date"
+  labStreetLine: *lab
+  labZipCode: *lab
+  labCity: *lab
+  labEmail: *lab
+  labBer: *lab
+  labGln: *lab
+  physicianGln: &gln "requirement of the FOPH: physician as free text; identifiers are for the electronic report"
+  orgBer: *gln
+  orgGln: *gln
+  physicianReference: "hidden system item, no question"
+
+# Parts that are only on the PDF: name and explanation for the "Questions" page and its downloads, in this order.
+pdf-only:
+  "pdf:specimenCollectionDate":
+    text: {en: Sampling date, de: Entnahmedatum, fr: Date du prélèvement, it: Data del prelievo}
+    note: "The questionnaires of other diseases ask it as `specimenCollectionDate`."
+  "pdf:abroad":
+    text: {en: "Place of exposure: abroad", de: "Expositionsort: Ausland", fr: "Lieu d'exposition: étranger", it: "Luogo dell'esposizione: estero"}
+    note: "Check box in front of the country, which the questionnaire asks as `exposureWhereCountry`."
+  "pdf:sexualContact":
+    text: {en: Sexual contact with an infected person, de: Sexualkontakt mit infizierter Person, fr: Contact sexuel avec personne infectée, it: Contatto sessuale con persona infetta}
+    note: "Check box in front of `exposureHowSexualContactPartner` and `exposureHowRelationshipType`, which the questionnaire asks."
+  "pdf:otherTransmission":
+    text: {en: Other transmission, de: Andere Übertragung, fr: Autre transmission, it: Altra trasmissione}
+    note: "Check box in front of the text, which the questionnaire asks as `exposureHowOtherTransmission`."
+  "pdf:remarks":
+    text: {en: Remarks, de: Bemerkungen, fr: Remarques, it: Osservazioni}
+  "pdf:reportDate":
+    text: {en: Date of the report, de: Datum der Meldung, fr: Date de la déclaration, it: Data della dichiarazione}
+    note: "Next to the signature. The electronic report has it as `QuestionnaireResponse.authored`."
+  "pdf:signature":
+    text: {en: Signature of the physician, de: Unterschrift Arzt/Ärztin, fr: Signature du médecin, it: Firma del medico}
+    note: "A line to sign on, no form field."
+  "pdf:cantonalPhysician":
+    text: {en: Cantonal physician, de: Kantonsarzt/-ärztin, fr: Médecin cantonal, it: Medico cantonale}
+    note: "Filled in by the cantonal physician."
+  "pdf:measures":
+    text: {en: "Measures: yes / no", de: "Massnahmen: ja / nein", fr: "Mesures: oui / non", it: "Misure: sì / no"}
+    note: "Filled in by the cantonal physician."
+  "pdf:measuresText":
+    text: {en: "Measures: which", de: "Massnahmen: welche", fr: "Mesures: lesquelles", it: "Misure: quali"}
+    note: "Filled in by the cantonal physician."
+
+# Answers a form implies without a check box of their own; set when a filled form is read back.
+implied:
+  - {set: manifestationPresent#373066001, when: [manifestation, manifestationOther]}

@@ -1,0 +1,6 @@
+# Python packages of scripts/pdf (all with permissive licences). Install:
+#   python3 -m venv .venv && .venv/bin/pip install -r scripts/pdf/requirements.txt
+reportlab==5.2.0        # BSD: writes the PDF forms and their form fields
+pypdf==7.4.2            # BSD: reads and fills form fields
+pdfminer.six==20260107  # MIT: reads text positions, colours and drawings (pypdf has no text boxes)
+PyYAML==6.0.5           # MIT: layout files

@@ -63,6 +63,21 @@ All three carry the same pre-population rules and the same extraction template. 
 - each `answerValueSet` is replaced by the `answerOption`s of its expansion in that language, made when this guide was built;
 - items shown as `autocomplete` are shown as `drop-down`, because type-ahead search needs a terminology server.
 
+### PDF forms
+
+For each disease there is also a one-page PDF form, generated from the language-specific Questionnaires in German, French and Italian. The forms are **drafts, not released by the FOPH**, and carry a stamp that says so. The three languages have the same questions and the same form fields; texts and positions differ. Texts that are not in the Questionnaires, for example the header, follow the FOPH's published forms in French and Italian where those have the same text; the others are draft translations.
+
+{:class="table table-bordered"}
+| Disease | PDF form (draft) |
+|---------|----------|
+| Chikungunya | [German](ch-ekm-form-chikungunya-de.pdf), [French](ch-ekm-form-chikungunya-fr.pdf), [Italian](ch-ekm-form-chikungunya-it.pdf) |
+| Gonorrhoea | [German](ch-ekm-form-gonorrhoea-de.pdf), [French](ch-ekm-form-gonorrhoea-fr.pdf), [Italian](ch-ekm-form-gonorrhoea-it.pdf) |
+| Hepatitis C | [German](ch-ekm-form-hepatitisc-de.pdf), [French](ch-ekm-form-hepatitisc-fr.pdf), [Italian](ch-ekm-form-hepatitisc-it.pdf) |
+| Invasive pneumococcal disease | [German](ch-ekm-form-invasivepneumococcaldisease-de.pdf), [French](ch-ekm-form-invasivepneumococcaldisease-fr.pdf), [Italian](ch-ekm-form-invasivepneumococcaldisease-it.pdf) |
+| Mpox | [German](ch-ekm-form-mpox-de.pdf), [French](ch-ekm-form-mpox-fr.pdf), [Italian](ch-ekm-form-mpox-it.pdf) |
+
+The PDF asks less than the Questionnaire: it has no AHV number, of the laboratory only name, phone and sampling date, and the treating physician as one block of free text. It also has parts that are not in the Questionnaire, such as the block for the cantonal physician. The form fields are named after the `linkId` of the Questionnaire item, followed by `#` and the code for the check box of an answer option (for example `manifestation#386661006`), so a form can be filled in from a QuestionnaireResponse.
+
 ### Terminology server
 
 In the modular and the assembled Questionnaires, coded questions reference the value sets of this guide, of [CH Term](https://fhir.ch/ig/ch-term/) and of SNOMED CT (Swiss Extension). The form renderer does not know these value sets itself: for each coded question it calls [`ValueSet/$expand`](https://hl7.org/fhir/R4/valueset-operation-expand.html) on a terminology server, with the language of the form as `displayLanguage`. The terminology server must therefore have

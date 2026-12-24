@@ -1,0 +1,7 @@
+# PDF form generated from the questionnaire alone: shared blocks where there is one for a section, general
+# rules for the others. No deadline is named: it is not known here. Language of this file: ../README.md
+questionnaire: ChEkmQuestionnaireChikungunya
+title: {de: Chikungunya-Fieber, fr: Chikungunya, it: Chikungunya}
+version: "2027"
+copies: {exposureWhere: 3}          # places on the form; the questionnaire has no limit
+sections: auto
