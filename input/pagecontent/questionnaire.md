@@ -65,16 +65,16 @@ All three carry the same pre-population rules and the same extraction template. 
 
 ### PDF forms
 
-For each disease there is also a one-page PDF form, generated from the German Questionnaire. The forms are **drafts, not released by the FOPH**, and carry a stamp that says so. They are currently available in German only.
+For each disease there is also a one-page PDF form, generated from the language-specific Questionnaires in German, French and Italian. The forms are **drafts, not released by the FOPH**, and carry a stamp that says so. The three languages have the same questions and the same form fields; texts and positions differ. Texts that are not in the Questionnaires, for example headings, are draft translations.
 
 {:class="table table-bordered"}
-| Disease | PDF form |
+| Disease | PDF form (draft) |
 |---------|----------|
-| Chikungunya | [ch-ekm-form-chikungunya-de.pdf](ch-ekm-form-chikungunya-de.pdf) |
-| Gonorrhoea | [ch-ekm-form-gonorrhoea-de.pdf](ch-ekm-form-gonorrhoea-de.pdf) |
-| Hepatitis C | [ch-ekm-form-hepatitisc-de.pdf](ch-ekm-form-hepatitisc-de.pdf) |
-| Invasive pneumococcal disease | [ch-ekm-form-invasivepneumococcaldisease-de.pdf](ch-ekm-form-invasivepneumococcaldisease-de.pdf) |
-| Mpox | [ch-ekm-form-mpox-de.pdf](ch-ekm-form-mpox-de.pdf) |
+| Chikungunya | [German](ch-ekm-form-chikungunya-de.pdf), [French](ch-ekm-form-chikungunya-fr.pdf), [Italian](ch-ekm-form-chikungunya-it.pdf) |
+| Gonorrhoea | [German](ch-ekm-form-gonorrhoea-de.pdf), [French](ch-ekm-form-gonorrhoea-fr.pdf), [Italian](ch-ekm-form-gonorrhoea-it.pdf) |
+| Hepatitis C | [German](ch-ekm-form-hepatitisc-de.pdf), [French](ch-ekm-form-hepatitisc-fr.pdf), [Italian](ch-ekm-form-hepatitisc-it.pdf) |
+| Invasive pneumococcal disease | [German](ch-ekm-form-invasivepneumococcaldisease-de.pdf), [French](ch-ekm-form-invasivepneumococcaldisease-fr.pdf), [Italian](ch-ekm-form-invasivepneumococcaldisease-it.pdf) |
+| Mpox | [German](ch-ekm-form-mpox-de.pdf), [French](ch-ekm-form-mpox-fr.pdf), [Italian](ch-ekm-form-mpox-it.pdf) |
 
 The PDF asks less than the Questionnaire: it has no AHV number, of the laboratory only name, phone and sampling date, and the treating physician as one block of free text. It also has parts that are not in the Questionnaire, such as the block for the cantonal physician. The form fields are named after the `linkId` of the Questionnaire item, followed by `#` and the code for the check box of an answer option (for example `manifestation#386661006`), so a form can be filled in from a QuestionnaireResponse.
 

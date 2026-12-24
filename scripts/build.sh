@@ -7,7 +7,7 @@
 #   2. scripts/extract-<disease>.sh    $extract of each disease's example QuestionnaireResponse into
 #                                      the example documents (input/resources/Bundle-ChEkm*-extracted.json)
 #   3. scripts/pdf/generate_pdf.py     the fillable one-page PDF forms (input/images/ch-ekm-form-*.pdf) from the
-#                                      German forms of step 1 and the layout files in input/pdf/, and the list of
+#                                      de / fr / it forms of step 1 and the layout files in input/pdf/, and the list of
 #                                      what is on each form (input/pdf/elements/)
 #   4. scripts/generate-question-table.py
 #                                      the "Questions" page and ch-ekm-questions.csv / .xlsx, with the lists of

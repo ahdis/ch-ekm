@@ -1,7 +1,7 @@
 # PDF forms
 
-`scripts/pdf/generate_pdf.py` makes a fillable one-page PDF per disease from the per-language questionnaire
-(`input/resources/Questionnaire-*-de-CH.json`) and the layout file of this folder. German only for now.
+`scripts/pdf/generate_pdf.py` makes a fillable one-page PDF per disease in German, French and Italian from the per-language questionnaire
+(`input/resources/Questionnaire-*-{de,fr,it}-CH.json`) and the layout file of this folder.
 
 | Path | Content |
 | --- | --- |
@@ -16,7 +16,7 @@ Install once: `python3 -m venv .venv && .venv/bin/pip install -r scripts/pdf/req
 ## Commands
 
 ```bash
-.venv/bin/python scripts/pdf/generate_pdf.py                 # all forms; --guide lists what is left out and why
+.venv/bin/python scripts/pdf/generate_pdf.py                 # all forms and languages; --lang fr for one, --guide lists what is left out and why
 .venv/bin/python scripts/pdf/generate_pdf.py mpox --release --out /tmp   # without the draft stamp
 .venv/bin/python scripts/pdf/fill_pdf.py fill RESPONSE.json -o filled.pdf
 .venv/bin/python scripts/pdf/fill_pdf.py extract filled.pdf -o response.json
@@ -26,6 +26,26 @@ Install once: `python3 -m venv .venv && .venv/bin/pip install -r scripts/pdf/req
 
 The generator writes no PDF when the content does not fit one page, when elements overlap or leave the margins, or when
 a question or answer option of the questionnaire is neither on the form nor listed under `omit` with a reason.
+
+## Languages
+
+A form has one layout file for all languages. Its positions were set for German; where a French or Italian text is
+longer, the generator makes the row fit, in this order:
+
+1. what follows is moved to the right; rows of the same section that use the same `x` move with it
+2. from the right margin back to the left, and write-in lines are shortened (not below 60 % or 30 pt)
+3. a smaller font for the row, from 7.2 pt down to 6.5 pt
+4. the rest of the row continues on a new line
+5. if the page is then too long, all rows move closer, down to 88 % of their distance
+
+In German a row is only changed when elements would touch, so that reviewed positions stay. What still does not fit
+is an error.
+
+A French or Italian form is only written when it has the same questions, parts left out, reasons, form fields and
+`pdf:` parts as the German one. A filled form is read back with the questionnaire of its own language.
+
+Texts that are not in the questionnaires are in the layout files as `{de: , fr: , it: }`. The French and Italian ones
+are drafts. Put `"no"` in quotes: YAML reads it as false otherwise.
 
 ## Taking over an adjusted PDF
 
@@ -37,6 +57,8 @@ A reviewer may move and reword elements in any PDF editor. Then:
    one with `--pair 'manifestation#95324001.label=text in the adjusted PDF'`.
 3. The same command with `--apply` writes position and wording into the `adjust` block of the layout file.
 4. `generate_pdf.py`, then `diff_pdf.py` again: nothing moved or reworded should be left.
+
+An adjusted French or Italian PDF changes that language only: its entries go under `fr` or `it` in the `adjust` block.
 
 Added and removed elements are reported only. A reworded question or answer changes the PDF, not the questionnaire;
 the report marks those texts, because the questionnaire or a value set may have to follow.
