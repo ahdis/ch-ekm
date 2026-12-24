@@ -1,5 +1,5 @@
 {
- "id": "mpox-it-d7b25922c014",
+ "id": "mpox-it-7a03aeaa1436",
  "form": "mpox",
  "language": "it",
  "questionnaire": "ChEkmQuestionnaireMpox",
@@ -76,7 +76,7 @@
   {
    "id": "header.leave-empty",
    "kind": "label",
-   "text": "lasciare vuoto",
+   "text": "lasciare libero",
    "x": 450.5,
    "y": 62.02,
    "w": 37.02,
@@ -462,10 +462,10 @@
   {
    "id": "manifestation.label",
    "kind": "label",
-   "text": "Manifestazione:",
+   "text": "Manifestazioni:",
    "x": 68.0,
    "y": 204.6,
-   "w": 50.43,
+   "w": 48.02,
    "size": 7.2,
    "bold": false
   },
@@ -1018,10 +1018,10 @@
   {
    "id": "deceased#true.label",
    "kind": "label",
-   "text": "deceduto/a, data:",
+   "text": "deceduto, data:",
    "x": 141.83,
    "y": 320.4,
-   "w": 55.65,
+   "w": 49.64,
    "size": 7.2,
    "bold": false
   },
@@ -1182,10 +1182,10 @@
   {
    "id": "immunizationStatusMpox#373066001.label",
    "kind": "label",
-   "text": "sì, in totale",
+   "text": "sì, con",
    "x": 156.0,
    "y": 365.2,
-   "w": 34.82,
+   "w": 21.21,
    "size": 7.2,
    "bold": false
   },
@@ -1201,10 +1201,10 @@
   {
    "id": "immunizationDosesMpox.label",
    "kind": "label",
-   "text": "dosi",
+   "text": "dosi in totale",
    "x": 225.5,
    "y": 365.2,
-   "w": 13.21,
+   "w": 40.43,
    "size": 7.2,
    "bold": false
   },
@@ -1303,10 +1303,10 @@
   {
    "id": "immunizationStatusSmallpox#373066001.label",
    "kind": "label",
-   "text": "sì, in totale",
+   "text": "sì, con",
    "x": 156.0,
    "y": 395.7,
-   "w": 34.82,
+   "w": 21.21,
    "size": 7.2,
    "bold": false
   },
@@ -1322,10 +1322,10 @@
   {
    "id": "immunizationDosesSmallpox.label",
    "kind": "label",
-   "text": "dosi",
+   "text": "dosi in totale",
    "x": 225.5,
    "y": 395.7,
-   "w": 13.21,
+   "w": 40.43,
    "size": 7.2,
    "bold": false
   },
@@ -1423,10 +1423,10 @@
   {
    "id": "exposure.hint.label",
    "kind": "label",
-   "text": "≤ 21 giorni prima dell'inizio della manifestazione (o al momento presunto del contagio)",
+   "text": "≤ 21 giorni prima dell'inizio della manifestazione (oppure al momento del sospetto contagio)",
    "x": 167.74,
    "y": 427.0,
-   "w": 273.47,
+   "w": 291.09,
    "size": 7.2,
    "bold": false
   },
@@ -1469,10 +1469,10 @@
   {
    "id": "pdf:abroad.label",
    "kind": "label",
-   "text": "Estero, Paese:",
+   "text": "Estero, paese:",
    "x": 197.0,
    "y": 442.0,
-   "w": 47.23,
+   "w": 46.43,
    "size": 7.2,
    "bold": false
   },
@@ -1480,7 +1480,7 @@
    "id": "exposureWhereCountry.line",
    "kind": "line",
    "format": "text",
-   "x": 253.23,
+   "x": 252.43,
    "y": 443.0,
    "w": 100.0,
    "size": 7.2
@@ -1572,10 +1572,10 @@
   {
    "id": "pdf:sexualContact.label",
    "kind": "label",
-   "text": "Contatto sessuale con una persona infetta:",
+   "text": "Contatto sessuale con persona infetta:",
    "x": 155.0,
    "y": 483.0,
-   "w": 136.89,
+   "w": 122.88,
    "size": 7.2,
    "bold": false
   },
@@ -1789,10 +1789,10 @@
   {
    "id": "exposureHowUnknown#true.label",
    "kind": "label",
-   "text": "sconosciuto",
+   "text": "non noto",
    "x": 155.0,
    "y": 591.5,
-   "w": 38.02,
+   "w": 28.03,
    "size": 7.2,
    "bold": false
   },
@@ -1863,17 +1863,17 @@
   {
    "id": "close-contact.label",
    "kind": "label",
-   "text": "Contatto stretto dopo l'inizio della manifestazione:",
+   "text": "Contatto stretto con persone dopo l'inizio della manifestazione:",
    "x": 68.0,
    "y": 627.0,
-   "w": 158.27,
+   "w": 199.89,
    "size": 7.2,
    "bold": false
   },
   {
    "id": "close-contact#373066001.box",
    "kind": "box",
-   "x": 250,
+   "x": 270.89,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -1881,10 +1881,10 @@
   {
    "id": "close-contact#373066001.label",
    "kind": "label",
-   "text": "sì, osservazione:",
-   "x": 262.0,
+   "text": "sì, osservazioni:",
+   "x": 282.89,
    "y": 627.0,
-   "w": 54.02,
+   "w": 51.62,
    "size": 7.2,
    "bold": false
   },
@@ -1892,7 +1892,7 @@
    "id": "close-contact-note.line",
    "kind": "line",
    "format": "text",
-   "x": 325.02,
+   "x": 343.51,
    "y": 628.0,
    "w": 130,
    "size": 7.2
@@ -1900,7 +1900,7 @@
   {
    "id": "close-contact#373067005.box",
    "kind": "box",
-   "x": 472,
+   "x": 476.51,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -1909,7 +1909,7 @@
    "id": "close-contact#373067005.label",
    "kind": "label",
    "text": "No",
-   "x": 484.0,
+   "x": 488.51,
    "y": 627.0,
    "w": 9.2,
    "size": 7.2,
@@ -1918,7 +1918,7 @@
   {
    "id": "close-contact#261665006.box",
    "kind": "box",
-   "x": 502.2,
+   "x": 506.72,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -1927,7 +1927,7 @@
    "id": "close-contact#261665006.label",
    "kind": "label",
    "text": "sconosciuto/a",
-   "x": 514.2,
+   "x": 518.72,
    "y": 627.0,
    "w": 44.03,
    "size": 7.2,
@@ -3110,7 +3110,7 @@
    "owner": "exposureWhereCountry.line",
    "type": "text",
    "linkId": "exposureWhereCountry",
-   "x": 253.23,
+   "x": 252.43,
    "y": 433.5,
    "w": 100.0,
    "h": 10
@@ -3369,7 +3369,7 @@
    "codes": [
     "373066001"
    ],
-   "x": 250,
+   "x": 270.89,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -3378,7 +3378,7 @@
    "owner": "close-contact-note.line",
    "type": "text",
    "linkId": "close-contact-note",
-   "x": 325.02,
+   "x": 343.51,
    "y": 618.5,
    "w": 130,
    "h": 10
@@ -3390,7 +3390,7 @@
    "codes": [
     "373067005"
    ],
-   "x": 472,
+   "x": 476.51,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -3402,7 +3402,7 @@
    "codes": [
     "261665006"
    ],
-   "x": 502.2,
+   "x": 506.72,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -3856,7 +3856,7 @@
     "en": "Place of exposure: abroad",
     "de": "Expositionsort: Ausland",
     "fr": "Lieu d'exposition: étranger",
-    "it": "Luogo di esposizione: estero"
+    "it": "Luogo dell'esposizione: estero"
    },
    "note": "Check box in front of the country, which the questionnaire asks as `exposureWhereCountry`."
   },
@@ -3864,8 +3864,8 @@
    "text": {
     "en": "Sexual contact with an infected person",
     "de": "Sexualkontakt mit infizierter Person",
-    "fr": "Contact sexuel avec une personne infectée",
-    "it": "Contatto sessuale con una persona infetta"
+    "fr": "Contact sexuel avec personne infectée",
+    "it": "Contatto sessuale con persona infetta"
    },
    "note": "Check box in front of `exposureHowSexualContactPartner` and `exposureHowRelationshipType`, which the questionnaire asks."
   },

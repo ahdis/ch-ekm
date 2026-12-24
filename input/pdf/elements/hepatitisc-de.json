@@ -2450,7 +2450,7 @@
     "en": "Place of exposure: abroad",
     "de": "Expositionsort: Ausland",
     "fr": "Lieu d'exposition: étranger",
-    "it": "Luogo di esposizione: estero"
+    "it": "Luogo dell'esposizione: estero"
    },
    "note": "Check box in front of the country, which the questionnaire asks as `exposureWhereCountry`."
   },

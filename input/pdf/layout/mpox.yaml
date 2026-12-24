@@ -4,7 +4,7 @@ title: {de: Mpox, fr: Mpox, it: Mpox}
 version: "2027"
 deadline:
   de: "Bitte ausgefüllt innerhalb 24h an\nKantonsärztin/-arzt senden (nicht\ndirekt ans BAG)."
-  fr: "S.v.p. à renvoyer rempli dans\nles 24h au médecin cantonal\n(pas directement à l'OFSP)."
+  fr: "S.v.p. à renvoyer rempli dans les\n24h au médecin cantonal\n(pas directement à l'OFSP)."
   it: "Si prega di rispedire completato\nentro 24 ore al medico cantonale\n(non direttamente all'UFSP)."
 header: {body: 108.6}
 
@@ -17,7 +17,7 @@ sections:
     rows:
       - wrap: true
         cells:
-          - {label: manifestation, text: {de: "Manifestation:", fr: "Manifestation:", it: "Manifestazione:"}}
+          - {label: manifestation, text: {de: "Manifestation:", fr: "Manifestations:", it: "Manifestazioni:"}}
           - {check: "manifestation#95324001:{363698007=280158000}", x: 122}
           - {check: "manifestation#95324001:{363698007=73897004}", x: 250}
           - {check: "manifestation#95324001:{363698007=116370005}", x: 348}
@@ -61,8 +61,8 @@ sections:
       - label: exposure.hint
         text:
           de: "≤ 21 Tage vor Manifestationsbeginn (oder zum vermuteten Ansteckungszeitpunkt)"
-          fr: "≤ 21 jours avant le début de la manifestation (ou au moment présumé de l'infection)"
-          it: "≤ 21 giorni prima dell'inizio della manifestazione (o al momento presunto del contagio)"
+          fr: "≤ 21 jours avant le début des manifestations (ou au moment présumé de l'infection)"
+          it: "≤ 21 giorni prima dell'inizio della manifestazione (oppure al momento del sospetto contagio)"
     rows:
       - {h: 15, block: exposure-where}
       - {h: 17, block: exposure-when}
@@ -78,8 +78,8 @@ sections:
           - {check: exposureHowConfirmedCaseContact#261665006}
       - h: 22
         cells:
-          - {label: close-contact, text: {de: "Enger Personenkontakt nach Manifestationsbeginn:", fr: "Contact étroit après le début de la manifestation:", it: "Contatto stretto dopo l'inizio della manifestazione:"}}
-          - {check: close-contact#373066001, x: 250, text: {de: "ja, Bemerkung:", fr: "oui, remarque:", it: "sì, osservazione:"}}
+          - {label: close-contact, text: {de: "Enger Personenkontakt nach Manifestationsbeginn:", fr: "Contact étroit avec des personnes après le début des manifestations:", it: "Contatto stretto con persone dopo l'inizio della manifestazione:"}}
+          - {check: close-contact#373066001, x: 250, text: {de: "ja, Bemerkung:", fr: "oui, remarque:", it: "sì, osservazioni:"}}
           - {line: close-contact-note, w: 130}
           - {check: close-contact#373067005, x: 472}
           - {check: close-contact#261665006}

@@ -1,5 +1,5 @@
 {
- "id": "mpox-fr-d1cd0dab0b50",
+ "id": "mpox-fr-9c1f49929ba2",
  "form": "mpox",
  "language": "fr",
  "questionnaire": "ChEkmQuestionnaireMpox",
@@ -76,10 +76,10 @@
   {
    "id": "header.leave-empty",
    "kind": "label",
-   "text": "laisser vide",
+   "text": "laisser en blanc",
    "x": 450.5,
-   "y": 58,
-   "w": 30.01,
+   "y": 66.69,
+   "w": 41.69,
    "size": 6,
    "bold": false,
    "rotated": true
@@ -97,30 +97,30 @@
   {
    "id": "header.subtitle",
    "kind": "label",
-   "text": "Déclaration de résultats cliniques",
+   "text": "Déclaration des résultats cliniques",
    "x": 242.1,
    "y": 98.5,
-   "w": 146.74,
+   "w": 151.74,
    "size": 10,
    "bold": false
   },
   {
    "id": "header.deadline-1",
    "kind": "label",
-   "text": "S.v.p. à renvoyer rempli dans",
+   "text": "S.v.p. à renvoyer rempli dans les",
    "x": 453.3,
    "y": 84.0,
-   "w": 104.05,
+   "w": 116.5,
    "size": 8,
    "bold": false
   },
   {
    "id": "header.deadline-2",
    "kind": "label",
-   "text": "les 24h au médecin cantonal",
+   "text": "24h au médecin cantonal",
    "x": 453.3,
    "y": 93.7,
-   "w": 101.85,
+   "w": 89.4,
    "size": 8,
    "bold": false
   },
@@ -462,10 +462,10 @@
   {
    "id": "manifestation.label",
    "kind": "label",
-   "text": "Manifestation:",
+   "text": "Manifestations:",
    "x": 68.0,
    "y": 204.6,
-   "w": 44.82,
+   "w": 48.42,
    "size": 7.2,
    "bold": false
   },
@@ -881,10 +881,10 @@
   {
    "id": "hospitalisationStatus#373066001.label",
    "kind": "label",
-   "text": "oui, date d'admission:",
+   "text": "oui, date d'entrée:",
    "x": 134.0,
    "y": 306.4,
-   "w": 69.42,
+   "w": 57.42,
    "size": 7.2,
    "bold": false
   },
@@ -892,7 +892,7 @@
    "id": "hospitalisationAdmissionDate.line",
    "kind": "line",
    "format": "date",
-   "x": 208.42,
+   "x": 196.42,
    "y": 307.4,
    "w": 52.05,
    "size": 7.2
@@ -900,7 +900,7 @@
   {
    "id": "hospitalisationStatus#373067005.box",
    "kind": "box",
-   "x": 263.47,
+   "x": 254,
    "y": 299.8,
    "w": 8.5,
    "h": 8.5
@@ -909,7 +909,7 @@
    "id": "hospitalisationStatus#373067005.label",
    "kind": "label",
    "text": "Non",
-   "x": 275.47,
+   "x": 266.0,
    "y": 306.4,
    "w": 13.21,
    "size": 7.2,
@@ -918,7 +918,7 @@
   {
    "id": "hospitalisationStatus#261665006.box",
    "kind": "box",
-   "x": 293.68,
+   "x": 287,
    "y": 299.8,
    "w": 8.5,
    "h": 8.5
@@ -927,7 +927,7 @@
    "id": "hospitalisationStatus#261665006.label",
    "kind": "label",
    "text": "Inconnu",
-   "x": 305.68,
+   "x": 299.0,
    "y": 306.4,
    "w": 25.62,
    "size": 7.2,
@@ -1029,7 +1029,7 @@
    "id": "deathDate.line",
    "kind": "line",
    "format": "date",
-   "x": 208.42,
+   "x": 196.42,
    "y": 321.4,
    "w": 52.05,
    "size": 7.2
@@ -1182,10 +1182,10 @@
   {
    "id": "immunizationStatusMpox#373066001.label",
    "kind": "label",
-   "text": "oui, au total",
+   "text": "oui, avec",
    "x": 156.0,
    "y": 365.2,
-   "w": 37.23,
+   "w": 28.82,
    "size": 7.2,
    "bold": false
   },
@@ -1193,7 +1193,7 @@
    "id": "immunizationDosesMpox.line",
    "kind": "line",
    "format": "text",
-   "x": 198.23,
+   "x": 196,
    "y": 366.2,
    "w": 24,
    "size": 7.2
@@ -1201,10 +1201,10 @@
   {
    "id": "immunizationDosesMpox.label",
    "kind": "label",
-   "text": "doses",
+   "text": "doses au total",
    "x": 225.5,
    "y": 365.2,
-   "w": 19.21,
+   "w": 44.83,
    "size": 7.2,
    "bold": false
   },
@@ -1303,10 +1303,10 @@
   {
    "id": "immunizationStatusSmallpox#373066001.label",
    "kind": "label",
-   "text": "oui, au total",
+   "text": "oui, avec",
    "x": 156.0,
    "y": 395.7,
-   "w": 37.23,
+   "w": 28.82,
    "size": 7.2,
    "bold": false
   },
@@ -1314,7 +1314,7 @@
    "id": "immunizationDosesSmallpox.line",
    "kind": "line",
    "format": "text",
-   "x": 198.23,
+   "x": 196,
    "y": 396.7,
    "w": 24,
    "size": 7.2
@@ -1322,10 +1322,10 @@
   {
    "id": "immunizationDosesSmallpox.label",
    "kind": "label",
-   "text": "doses",
+   "text": "doses au total",
    "x": 225.5,
    "y": 395.7,
-   "w": 19.21,
+   "w": 44.83,
    "size": 7.2,
    "bold": false
   },
@@ -1423,10 +1423,10 @@
   {
    "id": "exposure.hint.label",
    "kind": "label",
-   "text": "≤ 21 jours avant le début de la manifestation (ou au moment présumé de l'infection)",
+   "text": "≤ 21 jours avant le début des manifestations (ou au moment présumé de l'infection)",
    "x": 185.35,
    "y": 427.0,
-   "w": 265.88,
+   "w": 265.47,
    "size": 7.2,
    "bold": false
   },
@@ -1572,10 +1572,10 @@
   {
    "id": "pdf:sexualContact.label",
    "kind": "label",
-   "text": "Contact sexuel avec une personne infectée:",
+   "text": "Contact sexuel avec personne infectée:",
    "x": 155.0,
    "y": 483.0,
-   "w": 140.09,
+   "w": 126.08,
    "size": 7.2,
    "bold": false
   },
@@ -1863,17 +1863,17 @@
   {
    "id": "close-contact.label",
    "kind": "label",
-   "text": "Contact étroit après le début de la manifestation:",
+   "text": "Contact étroit avec des personnes après le début des manifestations:",
    "x": 68.0,
    "y": 627.0,
-   "w": 154.89,
+   "w": 220.93,
    "size": 7.2,
    "bold": false
   },
   {
    "id": "close-contact#373066001.box",
    "kind": "box",
-   "x": 250,
+   "x": 291.93,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -1882,7 +1882,7 @@
    "id": "close-contact#373066001.label",
    "kind": "label",
    "text": "oui, remarque:",
-   "x": 262.0,
+   "x": 303.93,
    "y": 627.0,
    "w": 46.42,
    "size": 7.2,
@@ -1892,7 +1892,7 @@
    "id": "close-contact-note.line",
    "kind": "line",
    "format": "text",
-   "x": 317.42,
+   "x": 359.35,
    "y": 628.0,
    "w": 130,
    "size": 7.2
@@ -1900,7 +1900,7 @@
   {
    "id": "close-contact#373067005.box",
    "kind": "box",
-   "x": 472,
+   "x": 492.35,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -1909,7 +1909,7 @@
    "id": "close-contact#373067005.label",
    "kind": "label",
    "text": "Non",
-   "x": 484.0,
+   "x": 504.35,
    "y": 627.0,
    "w": 13.21,
    "size": 7.2,
@@ -1918,7 +1918,7 @@
   {
    "id": "close-contact#261665006.box",
    "kind": "box",
-   "x": 506.21,
+   "x": 526.56,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -1927,7 +1927,7 @@
    "id": "close-contact#261665006.label",
    "kind": "label",
    "text": "Inconnu",
-   "x": 518.21,
+   "x": 538.56,
    "y": 627.0,
    "w": 25.62,
    "size": 7.2,
@@ -2739,7 +2739,7 @@
    "type": "text",
    "linkId": "hospitalisationAdmissionDate",
    "part": "day",
-   "x": 208.42,
+   "x": 196.42,
    "y": 297.9,
    "w": 12.01,
    "h": 10
@@ -2749,7 +2749,7 @@
    "type": "text",
    "linkId": "hospitalisationAdmissionDate",
    "part": "month",
-   "x": 222.43,
+   "x": 210.43,
    "y": 297.9,
    "w": 12.01,
    "h": 10
@@ -2759,7 +2759,7 @@
    "type": "text",
    "linkId": "hospitalisationAdmissionDate",
    "part": "year",
-   "x": 236.44,
+   "x": 224.44,
    "y": 297.9,
    "w": 24.03,
    "h": 10
@@ -2771,7 +2771,7 @@
    "codes": [
     "373067005"
    ],
-   "x": 263.47,
+   "x": 254,
    "y": 299.8,
    "w": 8.5,
    "h": 8.5
@@ -2783,7 +2783,7 @@
    "codes": [
     "261665006"
    ],
-   "x": 293.68,
+   "x": 287,
    "y": 299.8,
    "w": 8.5,
    "h": 8.5
@@ -2841,7 +2841,7 @@
    "type": "text",
    "linkId": "deathDate",
    "part": "day",
-   "x": 208.42,
+   "x": 196.42,
    "y": 311.9,
    "w": 12.01,
    "h": 10
@@ -2851,7 +2851,7 @@
    "type": "text",
    "linkId": "deathDate",
    "part": "month",
-   "x": 222.43,
+   "x": 210.43,
    "y": 311.9,
    "w": 12.01,
    "h": 10
@@ -2861,7 +2861,7 @@
    "type": "text",
    "linkId": "deathDate",
    "part": "year",
-   "x": 236.44,
+   "x": 224.44,
    "y": 311.9,
    "w": 24.03,
    "h": 10
@@ -2948,7 +2948,7 @@
    "owner": "immunizationDosesMpox.line",
    "type": "text",
    "linkId": "immunizationDosesMpox",
-   "x": 198.23,
+   "x": 196,
    "y": 356.7,
    "w": 24,
    "h": 10
@@ -3022,7 +3022,7 @@
    "owner": "immunizationDosesSmallpox.line",
    "type": "text",
    "linkId": "immunizationDosesSmallpox",
-   "x": 198.23,
+   "x": 196,
    "y": 387.2,
    "w": 24,
    "h": 10
@@ -3369,7 +3369,7 @@
    "codes": [
     "373066001"
    ],
-   "x": 250,
+   "x": 291.93,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -3378,7 +3378,7 @@
    "owner": "close-contact-note.line",
    "type": "text",
    "linkId": "close-contact-note",
-   "x": 317.42,
+   "x": 359.35,
    "y": 618.5,
    "w": 130,
    "h": 10
@@ -3390,7 +3390,7 @@
    "codes": [
     "373067005"
    ],
-   "x": 472,
+   "x": 492.35,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -3402,7 +3402,7 @@
    "codes": [
     "261665006"
    ],
-   "x": 506.21,
+   "x": 526.56,
    "y": 620.4,
    "w": 8.5,
    "h": 8.5
@@ -3856,7 +3856,7 @@
     "en": "Place of exposure: abroad",
     "de": "Expositionsort: Ausland",
     "fr": "Lieu d'exposition: étranger",
-    "it": "Luogo di esposizione: estero"
+    "it": "Luogo dell'esposizione: estero"
    },
    "note": "Check box in front of the country, which the questionnaire asks as `exposureWhereCountry`."
   },
@@ -3864,8 +3864,8 @@
    "text": {
     "en": "Sexual contact with an infected person",
     "de": "Sexualkontakt mit infizierter Person",
-    "fr": "Contact sexuel avec une personne infectée",
-    "it": "Contatto sessuale con una persona infetta"
+    "fr": "Contact sexuel avec personne infectée",
+    "it": "Contatto sessuale con persona infetta"
    },
    "note": "Check box in front of `exposureHowSexualContactPartner` and `exposureHowRelationshipType`, which the questionnaire asks."
   },

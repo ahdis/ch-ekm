@@ -1,5 +1,5 @@
 {
- "id": "gonorrhoea-fr-46e9162136fa",
+ "id": "gonorrhoea-fr-c04ce9e06adc",
  "form": "gonorrhoea",
  "language": "fr",
  "questionnaire": "ChEkmQuestionnaireGonorrhoea",
@@ -68,10 +68,10 @@
   {
    "id": "header.leave-empty",
    "kind": "label",
-   "text": "laisser vide",
+   "text": "laisser en blanc",
    "x": 450.5,
-   "y": 58,
-   "w": 30.01,
+   "y": 66.69,
+   "w": 41.69,
    "size": 6,
    "bold": false,
    "rotated": true
@@ -89,10 +89,10 @@
   {
    "id": "header.subtitle",
    "kind": "label",
-   "text": "Déclaration de résultats cliniques",
+   "text": "Déclaration des résultats cliniques",
    "x": 242.1,
    "y": 98.5,
-   "w": 146.74,
+   "w": 151.74,
    "size": 10,
    "bold": false
   },
@@ -416,10 +416,10 @@
   {
    "id": "manifestation.label",
    "kind": "label",
-   "text": "Manifestation:",
+   "text": "Manifestations:",
    "x": 68.0,
    "y": 239.3,
-   "w": 44.82,
+   "w": 48.42,
    "size": 7.2,
    "bold": false
   },
@@ -536,10 +536,10 @@
   {
    "id": "exposure.hint.label",
    "kind": "label",
-   "text": "(du point de vue du médecin; indiquer la possibilité la plus probable)",
+   "text": "(merci d'indiquer la réponse la plus probable du point de vue du médecin)",
    "x": 185.35,
    "y": 367.1,
-   "w": 216.94,
+   "w": 234.32,
    "size": 7.2,
    "bold": false
   },
@@ -564,10 +564,10 @@
   {
    "id": "pdf:sexualContact.label",
    "kind": "label",
-   "text": "Contact sexuel avec une personne infectée:",
+   "text": "Contact sexuel avec personne infectée:",
    "x": 187.7,
    "y": 391.1,
-   "w": 140.09,
+   "w": 126.08,
    "size": 7.2,
    "bold": false
   },
@@ -1607,8 +1607,8 @@
    "text": {
     "en": "Sexual contact with an infected person",
     "de": "Sexualkontakt mit infizierter Person",
-    "fr": "Contact sexuel avec une personne infectée",
-    "it": "Contatto sessuale con una persona infetta"
+    "fr": "Contact sexuel avec personne infectée",
+    "it": "Contatto sessuale con persona infetta"
    },
    "note": "Check box in front of `exposureHowSexualContactPartner` and `exposureHowRelationshipType`, which the questionnaire asks."
   },

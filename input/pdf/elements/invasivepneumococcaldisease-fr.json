@@ -1,5 +1,5 @@
 {
- "id": "invasivepneumococcaldisease-fr-7765197b73a5",
+ "id": "invasivepneumococcaldisease-fr-f661cb823ccf",
  "form": "invasivepneumococcaldisease",
  "language": "fr",
  "questionnaire": "ChEkmQuestionnaireInvasivePneumococcalDisease",
@@ -76,10 +76,10 @@
   {
    "id": "header.leave-empty",
    "kind": "label",
-   "text": "laisser vide",
+   "text": "laisser en blanc",
    "x": 450.5,
-   "y": 58,
-   "w": 30.01,
+   "y": 66.69,
+   "w": 41.69,
    "size": 6,
    "bold": false,
    "rotated": true
@@ -90,17 +90,17 @@
    "text": "Maladie invasive à pneumocoques",
    "x": 66.6,
    "y": 98.5,
-   "w": 221.96,
-   "size": 13.54,
+   "w": 216.96,
+   "size": 13.23,
    "bold": true
   },
   {
    "id": "header.subtitle",
    "kind": "label",
-   "text": "Déclaration de résultats cliniques",
-   "x": 298.56,
+   "text": "Déclaration des résultats cliniques",
+   "x": 293.56,
    "y": 98.5,
-   "w": 146.74,
+   "w": 151.74,
    "size": 10,
    "bold": false
   },
@@ -671,10 +671,10 @@
   {
    "id": "hospitalisationStatus#373066001.label",
    "kind": "label",
-   "text": "oui, date d'admission:",
+   "text": "oui, date d'entrée:",
    "x": 134.0,
    "y": 302.6,
-   "w": 69.42,
+   "w": 57.42,
    "size": 7.2,
    "bold": false
   },
@@ -682,7 +682,7 @@
    "id": "hospitalisationAdmissionDate.line",
    "kind": "line",
    "format": "date",
-   "x": 208.42,
+   "x": 196.42,
    "y": 303.6,
    "w": 52.05,
    "size": 7.2
@@ -690,7 +690,7 @@
   {
    "id": "hospitalisationStatus#373067005.box",
    "kind": "box",
-   "x": 263.47,
+   "x": 254,
    "y": 296.0,
    "w": 8.5,
    "h": 8.5
@@ -699,7 +699,7 @@
    "id": "hospitalisationStatus#373067005.label",
    "kind": "label",
    "text": "Non",
-   "x": 275.47,
+   "x": 266.0,
    "y": 302.6,
    "w": 13.21,
    "size": 7.2,
@@ -708,7 +708,7 @@
   {
    "id": "hospitalisationStatus#261665006.box",
    "kind": "box",
-   "x": 293.68,
+   "x": 287,
    "y": 296.0,
    "w": 8.5,
    "h": 8.5
@@ -717,7 +717,7 @@
    "id": "hospitalisationStatus#261665006.label",
    "kind": "label",
    "text": "Inconnu",
-   "x": 305.68,
+   "x": 299.0,
    "y": 302.6,
    "w": 25.62,
    "size": 7.2,
@@ -819,7 +819,7 @@
    "id": "deathDate.line",
    "kind": "line",
    "format": "date",
-   "x": 208.42,
+   "x": 196.42,
    "y": 317.6,
    "w": 52.05,
    "size": 7.2
@@ -1731,7 +1731,7 @@
    "type": "text",
    "linkId": "hospitalisationAdmissionDate",
    "part": "day",
-   "x": 208.42,
+   "x": 196.42,
    "y": 294.1,
    "w": 12.01,
    "h": 10
@@ -1741,7 +1741,7 @@
    "type": "text",
    "linkId": "hospitalisationAdmissionDate",
    "part": "month",
-   "x": 222.43,
+   "x": 210.43,
    "y": 294.1,
    "w": 12.01,
    "h": 10
@@ -1751,7 +1751,7 @@
    "type": "text",
    "linkId": "hospitalisationAdmissionDate",
    "part": "year",
-   "x": 236.44,
+   "x": 224.44,
    "y": 294.1,
    "w": 24.03,
    "h": 10
@@ -1763,7 +1763,7 @@
    "codes": [
     "373067005"
    ],
-   "x": 263.47,
+   "x": 254,
    "y": 296.0,
    "w": 8.5,
    "h": 8.5
@@ -1775,7 +1775,7 @@
    "codes": [
     "261665006"
    ],
-   "x": 293.68,
+   "x": 287,
    "y": 296.0,
    "w": 8.5,
    "h": 8.5
@@ -1833,7 +1833,7 @@
    "type": "text",
    "linkId": "deathDate",
    "part": "day",
-   "x": 208.42,
+   "x": 196.42,
    "y": 308.1,
    "w": 12.01,
    "h": 10
@@ -1843,7 +1843,7 @@
    "type": "text",
    "linkId": "deathDate",
    "part": "month",
-   "x": 222.43,
+   "x": 210.43,
    "y": 308.1,
    "w": 12.01,
    "h": 10
@@ -1853,7 +1853,7 @@
    "type": "text",
    "linkId": "deathDate",
    "part": "year",
-   "x": 236.44,
+   "x": 224.44,
    "y": 308.1,
    "w": 24.03,
    "h": 10

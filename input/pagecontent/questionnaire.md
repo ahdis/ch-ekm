@@ -65,7 +65,7 @@ All three carry the same pre-population rules and the same extraction template. 
 
 ### PDF forms
 
-For each disease there is also a one-page PDF form, generated from the language-specific Questionnaires in German, French and Italian. The forms are **drafts, not released by the FOPH**, and carry a stamp that says so. The three languages have the same questions and the same form fields; texts and positions differ. Texts that are not in the Questionnaires, for example headings, are draft translations.
+For each disease there is also a one-page PDF form, generated from the language-specific Questionnaires in German, French and Italian. The forms are **drafts, not released by the FOPH**, and carry a stamp that says so. The three languages have the same questions and the same form fields; texts and positions differ. Texts that are not in the Questionnaires, for example the header, follow the FOPH's published forms in French and Italian where those have the same text; the others are draft translations.
 
 {:class="table table-bordered"}
 | Disease | PDF form (draft) |

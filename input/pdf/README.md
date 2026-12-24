@@ -45,7 +45,8 @@ A French or Italian form is only written when it has the same questions, parts l
 `pdf:` parts as the German one. A filled form is read back with the questionnaire of its own language.
 
 Texts that are not in the questionnaires are in the layout files as `{de: , fr: , it: }`. The French and Italian ones
-are drafts. Put `"no"` in quotes: YAML reads it as false otherwise.
+follow the FOPH's published forms (https://www.bag.admin.ch/infreporting) where those have the same text; the others are
+draft translations. Put `"no"` in quotes: YAML reads it as false otherwise.
 
 ## Taking over an adjusted PDF
 

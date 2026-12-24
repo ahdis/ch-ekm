@@ -1,6 +1,7 @@
 # Parts the PDF forms share: header, blocks, questions left out on every form.
 # The layout language is described in ../README.md. The French and Italian
-# texts of the layout files are drafts.
+# texts of the layout files follow the published forms of the FOPH where those have the same text, the others are
+# draft translations.
 
 header:
   year: "2027"
@@ -12,8 +13,8 @@ header:
     it: Dipartimento federale dell'interno DFI
   office: {de: Bundesamt für Gesundheit BAG, fr: Office fédéral de la santé publique OFSP, it: Ufficio federale della sanità pubblica UFSP}
   division: {de: Direktionsbereich Öffentliche Gesundheit, fr: Unité de direction Santé publique, it: Unità di direzione sanità pubblica}
-  subtitle: {de: Meldung zum klinischen Befund, fr: Déclaration de résultats cliniques, it: Dichiarazione del referto clinico}
-  leave-empty: {de: leer lassen, fr: laisser vide, it: lasciare vuoto}
+  subtitle: {de: Meldung zum klinischen Befund, fr: Déclaration des résultats cliniques, it: Dichiarazione del referto clinico}
+  leave-empty: {de: leer lassen, fr: laisser en blanc, it: lasciare libero}
   deadline:                        # a form with a known deadline replaces this text
     de: "Bitte ausgefüllt an\nKantonsärztin/-arzt senden\n(nicht direkt ans BAG)."
     fr: "S.v.p. à renvoyer rempli\nau médecin cantonal\n(pas directement à l'OFSP)."
@@ -122,7 +123,7 @@ blocks:
       - h: 13
         cells:
           - {label: hospitalisation}
-          - {check: hospitalisationStatus#373066001, x: 122, text: {de: "ja, Eintrittsdatum:", fr: "oui, date d'admission:", it: "sì, data del ricovero:"}}
+          - {check: hospitalisationStatus#373066001, x: 122, text: {de: "ja, Eintrittsdatum:", fr: "oui, date d'entrée:", it: "sì, data del ricovero:"}}
           - {line: hospitalisationAdmissionDate, x: 196, format: date}
           - {check: hospitalisationStatus#373067005, x: 254}
           - {check: hospitalisationStatus#261665006, x: 287}
@@ -133,7 +134,7 @@ blocks:
       - h: 14
         cells:
           - {label: death}
-          - {check: deceased#true, x: 122, text: {de: "Tod, Datum:", fr: "décès, date:", it: "deceduto/a, data:"}}
+          - {check: deceased#true, x: 122, text: {de: "Tod, Datum:", fr: "décès, date:", it: "deceduto, data:"}}
           - {line: deathDate, x: 196, format: date}
           - {label: deathCause, x: 343}
           - {check: deathCause#reported-pathogen, x: 417, text: $(pathogen)}
@@ -145,9 +146,9 @@ blocks:
     - h: 17
       cells:
         - {label: "immunization$(v)", text: $(name)}
-        - {check: "immunizationStatus$(v)#373066001", x: 144, text: {de: "ja, mit total", fr: "oui, au total", it: "sì, in totale"}}
+        - {check: "immunizationStatus$(v)#373066001", x: 144, text: {de: "ja, mit total", fr: "oui, avec", it: "sì, con"}}
         - {line: "immunizationDoses$(v)", x: 196, w: 24}
-        - {label: "immunizationDoses$(v)", x: 225.5, text: {de: Dosen, fr: doses, it: dosi}}
+        - {label: "immunizationDoses$(v)", x: 225.5, text: {de: Dosen, fr: doses au total, it: dosi in totale}}
         - {check: "immunizationStatus$(v)#373067005", x: 294}
         - {check: "immunizationStatus$(v)#261665006", x: 355}
     - h: 13.5
@@ -162,7 +163,7 @@ blocks:
     cells:
       - {label: exposureWhere, text: {de: "Wo:", fr: "Où:", it: "Dove:"}}
       - {check: exposureWhereCountry#CH, codes: [CH, LI], x: 143, text: CH/LI}
-      - {check: "pdf:abroad", x: 185, when-line: exposureWhereCountry, text: {de: "Ausland, Land:", fr: "Étranger, pays:", it: "Estero, Paese:"}}
+      - {check: "pdf:abroad", x: 185, when-line: exposureWhereCountry, text: {de: "Ausland, Land:", fr: "Étranger, pays:", it: "Estero, paese:"}}
       - {line: exposureWhereCountry, w: 100}
       - {label: exposureWherePreciseLocation, x: 360}
       - {line: exposureWherePreciseLocation, to: 520}
@@ -180,7 +181,7 @@ blocks:
         - {label: exposureHow, text: {de: "Wie:", fr: "Comment:", it: "Come:"}}
         - check: "pdf:sexualContact"
           x: $(x)
-          text: {de: "Sexualkontakt mit infizierter Person:", fr: "Contact sexuel avec une personne infectée:", it: "Contatto sessuale con una persona infetta:"}
+          text: {de: "Sexualkontakt mit infizierter Person:", fr: "Contact sexuel avec personne infectée:", it: "Contatto sessuale con persona infetta:"}
           when: [exposureHowSexualContactPartner, exposureHowRelationshipType]
         - {check: exposureHowSexualContactPartner#female, x: $(sex), text: {de: Frau, fr: femme, it: donna}}
         - {check: exposureHowSexualContactPartner#male, text: {de: Mann, fr: homme, it: uomo}}
@@ -200,7 +201,7 @@ blocks:
         - {line: exposureHowOtherTransmission, w: 184}
     - h: $(pitch)
       cells:
-        - {check: exposureHowUnknown#true, x: $(x), text: {de: unbekannt, fr: inconnu, it: sconosciuto}}
+        - {check: exposureHowUnknown#true, x: $(x), text: {de: unbekannt, fr: inconnu, it: non noto}}
 
   # ---- physician, canton, footnotes ----------------------------------------------------------------
   physician:                       # requirement of the FOPH: one free-text block
@@ -278,10 +279,10 @@ pdf-only:
     text: {en: Sampling date, de: Entnahmedatum, fr: Date du prélèvement, it: Data del prelievo}
     note: "The questionnaires of other diseases ask it as `specimenCollectionDate`."
   "pdf:abroad":
-    text: {en: "Place of exposure: abroad", de: "Expositionsort: Ausland", fr: "Lieu d'exposition: étranger", it: "Luogo di esposizione: estero"}
+    text: {en: "Place of exposure: abroad", de: "Expositionsort: Ausland", fr: "Lieu d'exposition: étranger", it: "Luogo dell'esposizione: estero"}
     note: "Check box in front of the country, which the questionnaire asks as `exposureWhereCountry`."
   "pdf:sexualContact":
-    text: {en: Sexual contact with an infected person, de: Sexualkontakt mit infizierter Person, fr: Contact sexuel avec une personne infectée, it: Contatto sessuale con una persona infetta}
+    text: {en: Sexual contact with an infected person, de: Sexualkontakt mit infizierter Person, fr: Contact sexuel avec personne infectée, it: Contatto sessuale con persona infetta}
     note: "Check box in front of `exposureHowSexualContactPartner` and `exposureHowRelationshipType`, which the questionnaire asks."
   "pdf:otherTransmission":
     text: {en: Other transmission, de: Andere Übertragung, fr: Autre transmission, it: Altra trasmissione}

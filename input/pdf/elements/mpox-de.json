@@ -3856,7 +3856,7 @@
     "en": "Place of exposure: abroad",
     "de": "Expositionsort: Ausland",
     "fr": "Lieu d'exposition: étranger",
-    "it": "Luogo di esposizione: estero"
+    "it": "Luogo dell'esposizione: estero"
    },
    "note": "Check box in front of the country, which the questionnaire asks as `exposureWhereCountry`."
   },
@@ -3864,8 +3864,8 @@
    "text": {
     "en": "Sexual contact with an infected person",
     "de": "Sexualkontakt mit infizierter Person",
-    "fr": "Contact sexuel avec une personne infectée",
-    "it": "Contatto sessuale con una persona infetta"
+    "fr": "Contact sexuel avec personne infectée",
+    "it": "Contatto sessuale con persona infetta"
    },
    "note": "Check box in front of `exposureHowSexualContactPartner` and `exposureHowRelationshipType`, which the questionnaire asks."
   },
