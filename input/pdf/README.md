@@ -7,7 +7,7 @@
 | --- | --- |
 | `layout/<form>.yaml` | one form: title, sections, questions left out, adjustments |
 | `layout/shared.yaml` | header, blocks used by several forms, questions left out on all forms |
-| `elements/<form>-<lang>.json` | generated: every element with id, text and position, and the form fields with their linkId. Needed to read a filled or an adjusted PDF; commit it together with the PDF |
+| `elements/<form>-<lang>.json` | generated: every element with id, text and position, and the form fields with their linkId. Needed to read a filled or an adjusted PDF, and for the "Questions" page (`questions`, `leftOut`, `pdfOnly`); commit it together with the PDF |
 | `fonts/` | Liberation Sans (SIL Open Font License), same widths as Arial |
 | `../images/ch-ekm-form-<form>-<lang>.pdf` | generated: the form, served from the root of the IG |
 
@@ -61,6 +61,7 @@ Positions are points from the top left of the page (A4: 595 x 842); `y` of a tex
 - **Texts** come from the questionnaire. Texts that are only on the PDF have `{de: , fr: , it: }`.
 - Keys starting with `pdf:` are not in the questionnaire (cantonal physician, signature date, ...). They can be filled in, but
   they are not part of a QuestionnaireResponse.
-- `omit`: linkId or `linkId#code` with the reason. `implied`: an answer that follows from others.
+- `pdf-only`: name (en, de, fr, it) and optional `note` of every `pdf:` part, for the "Questions" page. Required.
+- `omit`: linkId or `linkId#code` with the reason, which the downloads of the "Questions" page show. `implied`: an answer that follows from others.
 - `adjust`: per language and element id, `at: [x, y]`, `text`, `w`. Written by `diff_pdf.py`, may be corrected by hand; it must
   stay the last block of the file.

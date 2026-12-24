@@ -272,6 +272,38 @@ omit:
   orgGln: *gln
   physicianReference: "hidden system item, no question"
 
+# Parts that are only on the PDF: name and explanation for the "Questions" page and its downloads, in this order.
+pdf-only:
+  "pdf:specimenCollectionDate":
+    text: {en: Sampling date, de: Entnahmedatum, fr: Date du prélèvement, it: Data del prelievo}
+    note: "The questionnaires of other diseases ask it as `specimenCollectionDate`."
+  "pdf:abroad":
+    text: {en: "Place of exposure: abroad", de: "Expositionsort: Ausland", fr: "Lieu d'exposition: étranger", it: "Luogo di esposizione: estero"}
+    note: "Check box in front of the country, which the questionnaire asks as `exposureWhereCountry`."
+  "pdf:sexualContact":
+    text: {en: Sexual contact with an infected person, de: Sexualkontakt mit infizierter Person, fr: Contact sexuel avec une personne infectée, it: Contatto sessuale con una persona infetta}
+    note: "Check box in front of `exposureHowSexualContactPartner` and `exposureHowRelationshipType`, which the questionnaire asks."
+  "pdf:otherTransmission":
+    text: {en: Other transmission, de: Andere Übertragung, fr: Autre transmission, it: Altra trasmissione}
+    note: "Check box in front of the text, which the questionnaire asks as `exposureHowOtherTransmission`."
+  "pdf:remarks":
+    text: {en: Remarks, de: Bemerkungen, fr: Remarques, it: Osservazioni}
+  "pdf:reportDate":
+    text: {en: Date of the report, de: Datum der Meldung, fr: Date de la déclaration, it: Data della dichiarazione}
+    note: "Next to the signature. The electronic report has it as `QuestionnaireResponse.authored`."
+  "pdf:signature":
+    text: {en: Signature of the physician, de: Unterschrift Arzt/Ärztin, fr: Signature du médecin, it: Firma del medico}
+    note: "A line to sign on, no form field."
+  "pdf:cantonalPhysician":
+    text: {en: Cantonal physician, de: Kantonsarzt/-ärztin, fr: Médecin cantonal, it: Medico cantonale}
+    note: "Filled in by the cantonal physician."
+  "pdf:measures":
+    text: {en: "Measures: yes / no", de: "Massnahmen: ja / nein", fr: "Mesures: oui / non", it: "Provvedimenti: sì / no"}
+    note: "Filled in by the cantonal physician."
+  "pdf:measuresText":
+    text: {en: "Measures: which", de: "Massnahmen: welche", fr: "Mesures: lesquelles", it: "Provvedimenti: quali"}
+    note: "Filled in by the cantonal physician."
+
 # Answers a form implies without a check box of their own; set when a filled form is read back.
 implied:
   - {set: manifestationPresent#373066001, when: [manifestation, manifestationOther]}

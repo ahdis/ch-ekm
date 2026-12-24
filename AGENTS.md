@@ -383,9 +383,9 @@ Terminology expansion uses the SNOMED CT Swiss Extension via `expansion-params.j
   element REPLACES its parent's rules for that element, so restate all of them (incl. `Unknown:`).
   From these, `scripts/generate-question-table.py` generates the "Questions" page
   (`input/includes/questions-table.md`) and `input/images/ch-ekm-questions.csv` / `.xlsx` (one row
-  per linkId, texts in en/de/fr/it, one column per disease), and CHECKS every FHIRPath against the
+  per linkId, texts in en/de/fr/it, two columns per disease: asked, and on the PDF form), and CHECKS every FHIRPath against the
   extracted example documents (report: `temp/question-table-report.md`; it never fails).
-  `scripts/build.sh` runs it after the `extract-*.sh` scripts; after editing only a mapping, run
+  `scripts/build.sh` runs it after the `extract-*.sh` scripts and `scripts/pdf/generate_pdf.py`; after editing only a mapping, run
   `sushi .` and the script. Commit the regenerated files.
 - The two overview figures on `profiles.md` — `input/images/ekm-resource-relationships.svg` (how the
   resources reference each other, top down from the Composition) and `ekm-document-bundle.svg` (the
@@ -398,7 +398,7 @@ Terminology expansion uses the SNOMED CT Swiss Extension via `expansion-params.j
 ## Build & validation
 
 **Which scripts to run, in which order, after which change: see the "Building" section of
-`README.md`** (`./scripts/build.sh` runs the whole chain: assemble, extract, question table, PDF forms, IG Publisher).
+`README.md`** (`./scripts/build.sh` runs the whole chain: assemble, extract, PDF forms, question table, IG Publisher).
 
 SUSHI compiles `input/fsh/**` → `fsh-generated/resources/`; the HL7 **IG Publisher**
 renders the IG into `output/`.
@@ -406,7 +406,7 @@ renders the IG into `output/`.
 ```bash
 sushi .                 # compile FSH → fsh-generated/ (syntax + basic checks)
 
-# Everything: assemble, extract, question table, PDF forms, IG Publisher. PUBLISHER_JAR names the Publisher jar;
+# Everything: assemble, extract, PDF forms, question table, IG Publisher. PUBLISHER_JAR names the Publisher jar;
 # without it the script looks for input-cache/publisher.jar, then for the jar of the VS Code FHIR
 # Tools extension.
 PUBLISHER_JAR=/path/to/publisher.jar ./scripts/build.sh
@@ -612,4 +612,7 @@ Each disease also has a fillable one-page PDF, `input/images/ch-ekm-form-<form>-
   federal logo is a placeholder.
 - The FOPH's own PDF files do not belong in this repository, nor images or test data made from them. Tests use generated
   forms only (`scripts/pdf/test_feedback.py`).
-- Commit the PDF, its file in `input/pdf/elements/` and the layout file together.
+- The "Questions" page shows which questions are on each PDF form. It reads `questions`, `leftOut` and `pdfOnly` of
+  `input/pdf/elements/<form>-de.json`, so run `scripts/generate-question-table.py` after `generate_pdf.py`. The reasons
+  under `omit` and the notes under `pdf-only` are published there: write them for readers of the IG.
+- Commit the PDF, its file in `input/pdf/elements/`, the layout file and the regenerated question table together.

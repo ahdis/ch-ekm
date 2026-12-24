@@ -6,11 +6,13 @@
 #                                      per-language (de-CH / fr-CH / it-CH) forms
 #   2. scripts/extract-<disease>.sh    $extract of each disease's example QuestionnaireResponse into
 #                                      the example documents (input/resources/Bundle-ChEkm*-extracted.json)
-#   3. scripts/generate-question-table.py
-#                                      the "Questions" page and ch-ekm-questions.csv / .xlsx, checked
-#                                      against the documents of step 2 (report: temp/question-table-report.md)
-#   4. scripts/pdf/generate_pdf.py     the fillable one-page PDF forms (input/images/ch-ekm-form-*.pdf) from the
-#                                      German forms of step 1 and the layout files in input/pdf/
+#   3. scripts/pdf/generate_pdf.py     the fillable one-page PDF forms (input/images/ch-ekm-form-*.pdf) from the
+#                                      German forms of step 1 and the layout files in input/pdf/, and the list of
+#                                      what is on each form (input/pdf/elements/)
+#   4. scripts/generate-question-table.py
+#                                      the "Questions" page and ch-ekm-questions.csv / .xlsx, with the lists of
+#                                      step 3, checked against the documents of step 2 (report:
+#                                      temp/question-table-report.md)
 #   5. IG Publisher                    output/, incl. output/qa.html and output/package.tgz
 #
 # Each step reads what the previous one wrote, so run them in this order (README.md lists which
@@ -20,7 +22,7 @@
 # The Publisher jar is the first of: $PUBLISHER_JAR, input-cache/publisher.jar, the one shipped with
 # the VS Code FHIR Tools extension.
 #
-# Step 4 needs the Python packages of scripts/pdf/requirements.txt. It uses the first of: $PDF_PYTHON,
+# Step 3 needs the Python packages of scripts/pdf/requirements.txt. It uses the first of: $PDF_PYTHON,
 # .venv/bin/python, python3.
 #
 # Usage:
@@ -72,11 +74,11 @@ for script in scripts/extract-*.sh; do
   "$script"
 done
 
-step "3/5 Question table"
-python3 scripts/generate-question-table.py
-
-step "4/5 PDF forms"
+step "3/5 PDF forms"
 "$PDF_PYTHON" scripts/pdf/generate_pdf.py
+
+step "4/5 Question table"
+python3 scripts/generate-question-table.py
 
 if [ "$PUBLISH" -eq 0 ]; then
   echo

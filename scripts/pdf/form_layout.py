@@ -160,6 +160,7 @@ class Compiler:
         self.header = {**shared["header"], **self.layout.get("header", {})}
         self.omit_shared = shared.get("omit", {})
         self.omit = self.layout.get("omit") or {}
+        self.pdf_only_texts = {**shared.get("pdf-only", {}), **(self.layout.get("pdf-only") or {})}
         self.implied = [i for i in shared.get("implied", []) + self.layout.get("implied", [])
                         if i["set"].split("#")[0] in self.q.items]
         self.adjust = (self.layout.get("adjust") or {}).get(lang) or {}
@@ -489,6 +490,8 @@ class Compiler:
         self.place_fields()
         self.check_coverage()
         self.check_geometry()
+        self.questions = {} if self.errors else self.on_form()
+        self.only_on_pdf = self.pdf_only()
 
     def apply_adjustments(self):
         """`adjust`: what was taken over from an adjusted PDF, by atom id, for this language."""
@@ -616,6 +619,55 @@ class Compiler:
 
     # ---- result
 
+    def on_form(self):
+        """{linkId: {as, note}} of every question on the form: as a `field`, as `free text` (part of a block of text) or
+        `less exact` than the questionnaire asks it (the note says how). Read by generate-question-table.py."""
+        out, fields = {}, list(self.fields.values())
+        for link in self.q.leaves():
+            if link in self.left_out:
+                continue
+            own = [f for f in fields if f["linkId"].split("@")[0] == link]
+            boxes = [f for f in fields if any(k.split("#")[0] == link for k in f.get("also", []))]
+            less, notes = [], []
+            if not own and not boxes:
+                block = [f for f in fields if link in f.get("covers", [])]
+                if block:
+                    out[link] = {"as": "free text", "note": ""}
+                else:
+                    self.errors.append(f"{link}: on the form, but no form field holds its answer")
+                continue
+            parts = {f["part"] for f in own if "part" in f}
+            if parts and "day" not in parts:
+                less.append("month and year only")
+            others = sorted({k.split("#")[0] for f in own for k in f.get("also", [])} | {f["linkId"] for f in boxes})
+            if others:
+                less.append(f"one check box for this question and {', '.join(others)}")
+            for codes in dict.fromkeys(tuple(f["codes"]) for f in own if len(f.get("codes", [])) > 1):
+                less.append(f"one check box for {' and '.join(codes)}")
+            missing = [k.split("#")[1] for k in self.left_out if k.startswith(link + "#")]
+            if missing:
+                less.append(f"without the answer options {', '.join(missing)}")
+            for i in self.implied:
+                k, _, c = i["set"].partition("#")
+                if k == link and not any(c in f.get("codes", []) for f in own):
+                    display = next(o["valueCoding"].get("display", c) for o in self.q.items[k]["answerOption"]
+                                   if o.get("valueCoding", {}).get("code") == c)
+                    notes.append(f"no check box for '{display}', it follows from {' or '.join(i['when'])}")
+            if any(self.q.items[p].get("repeats") for p in self.q.parents[link]):
+                places = len({f["linkId"] for f in own})
+                notes.append(f"room for {places} {'entry' if places == 1 else 'entries'}")
+            out[link] = {"as": "less exact" if less else "field", "note": "; ".join(less + notes)}
+        return out
+
+    def pdf_only(self):
+        """{pdf: id: {text, note}} of what can be filled in on the PDF and is not in the questionnaire."""
+        ids = {f["linkId"] for f in self.fields.values()}
+        ids |= {i.rsplit(".", 1)[0] for i, a in self.atoms.items() if a["kind"] == "line"}      # signature: no form field
+        ids = {i for i in ids if i.startswith("pdf:")}
+        for i in sorted(ids - set(self.pdf_only_texts)):
+            self.errors.append(f"{i}: only on the PDF, but not described under `pdf-only` in the layout file")
+        return {i: d for i, d in self.pdf_only_texts.items() if i in ids}
+
     def sidecar(self):
         elements = []
         for a in self.atoms.values():
@@ -626,4 +678,5 @@ class Compiler:
         body = dict(form=self.name, language=self.lang, questionnaire=self.layout["questionnaire"],
                     implied=self.implied, elements=elements, fields=fields, leftOut=self.left_out)
         digest = hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
-        return {"id": f"{self.name}-{self.lang}-{digest}", **body}
+        # Outside the digest: they describe the form for the question table and do not change the PDF.
+        return {"id": f"{self.name}-{self.lang}-{digest}", **body, "questions": self.questions, "pdfOnly": self.only_on_pdf}
